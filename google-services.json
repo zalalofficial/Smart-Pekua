@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "605347445387",
+    "project_id": "smart-pekua-abb44",
+    "storage_bucket": "smart-pekua-abb44.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605347445387:android:9a64e6db2de04a8f8e728e",
+        "android_client_info": {
+          "package_name": "com.smartpekua.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-cGJcrdfKJBE5kom5HIuDOEBKZNLAfYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
