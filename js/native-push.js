@@ -1,28 +1,54 @@
+
 /* Smart Pekua native Android FCM bridge.
- * Web/PWA push code is not modified. This bridge runs only inside Capacitor Android.
+ * Android uses Firebase Anonymous Auth for token registration.
+ * Existing Web/PWA App Check remains unchanged.
  */
+
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
-import { FirebaseAppCheck } from '@capacitor-firebase/app-check';
+
+import { initializeApp } from 'firebase/app';
+import {
+  getAuth,
+  signInAnonymously,
+  getIdToken
+} from 'firebase/auth';
 
 const SITE_URL = 'https://smartpekua.netlify.app';
 const REGISTER_URL = `${SITE_URL}/.netlify/functions/register-push-token`;
 const CHANNEL_ID = 'smart-pekua-updates';
 
+const firebaseConfig = {
+  apiKey: 'AIzaSyCmt2XwFwU0ZQf55XFViIUCZVCjdY1yxcQ',
+  authDomain: 'smart-pekua-abb44.firebaseapp.com',
+  projectId: 'smart-pekua-abb44',
+  storageBucket: 'smart-pekua-abb44.firebasestorage.app',
+  messagingSenderId: '605347445387',
+  appId: '1:605347445387:web:016b6e99b6de8daa8e728e'
+};
+
 if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
   let registrationInProgress = false;
+  let nativeAuth;
+  let anonymousUser;
 
   const registerTokenOnServer = async (token) => {
-    if (!token?.value) throw new Error('FCM registration token পাওয়া যায়নি।');
+    if (!token?.value) {
+      throw new Error('FCM registration token পাওয়া যায়নি।');
+    }
 
-    const appCheckResult = await FirebaseAppCheck.getToken({ forceRefresh: false });
-    if (!appCheckResult?.token) throw new Error('Android App Check token পাওয়া যায়নি।');
+    if (!anonymousUser) {
+      const credential = await signInAnonymously(nativeAuth);
+      anonymousUser = credential.user;
+    }
+
+    const idToken = await getIdToken(anonymousUser, true);
 
     const response = await fetch(REGISTER_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Firebase-AppCheck': appCheckResult.token
+        'Authorization': `Bearer ${idToken}`
       },
       body: JSON.stringify({
         token: token.value,
@@ -32,20 +58,39 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
     });
 
     let result;
-    try { result = await response.json(); }
-    catch { throw new Error(`Token নিবন্ধন সার্ভারের উত্তর পাওয়া যায়নি (HTTP ${response.status})।`); }
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || `Android token নিবন্ধন ব্যর্থ (HTTP ${response.status})।`);
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        `সার্ভারের উত্তর পাওয়া যায়নি (HTTP ${response.status})।`
+      );
     }
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || `Token নিবন্ধন ব্যর্থ (HTTP ${response.status})।`
+      );
+    }
+
     console.log('Smart Pekua Android FCM token registered.');
   };
 
   const startNativePush = async () => {
     if (registrationInProgress) return;
+
     registrationInProgress = true;
+
     try {
-      // Native Android provider uses Firebase App Check Play Integrity.
-      await FirebaseAppCheck.initialize({ isTokenAutoRefreshEnabled: true });
+      const nativeApp = initializeApp(
+        firebaseConfig,
+        'smart-pekua-native-auth'
+      );
+
+      nativeAuth = getAuth(nativeApp);
+
+      const credential = await signInAnonymously(nativeAuth);
+      anonymousUser = credential.user;
 
       await PushNotifications.createChannel({
         id: CHANNEL_ID,
@@ -57,43 +102,75 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
         vibration: true
       });
 
-      await PushNotifications.addListener('registration', async (token) => {
-        try { await registerTokenOnServer(token); }
-        catch (error) { console.error('Smart Pekua token save failed:', error); }
-      });
-
-      await PushNotifications.addListener('registrationError', (error) => {
-        console.error('Smart Pekua native FCM registration failed:', error);
-      });
-
-      await PushNotifications.addListener('pushNotificationReceived', (notification) => {
-        // The admin message is also stored in Firestore and appears in the app inbox.
-        console.log('Smart Pekua notification received in foreground:', notification);
-      });
-
-      await PushNotifications.addListener('pushNotificationActionPerformed', (action) => {
-        const target = action.notification?.data?.url || '/notices.html';
-        if (typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') && !target.includes('\\')) {
-          window.location.href = target;
+      await PushNotifications.addListener(
+        'registration',
+        async (token) => {
+          try {
+            await registerTokenOnServer(token);
+          } catch (error) {
+            console.error('Smart Pekua token save failed:', error);
+          }
         }
-      });
+      );
+
+      await PushNotifications.addListener(
+        'registrationError',
+        (error) => {
+          console.error('Smart Pekua FCM registration failed:', error);
+        }
+      );
+
+      await PushNotifications.addListener(
+        'pushNotificationReceived',
+        (notification) => {
+          console.log('Smart Pekua notification received:', notification);
+        }
+      );
+
+      await PushNotifications.addListener(
+        'pushNotificationActionPerformed',
+        (action) => {
+          const target =
+            action.notification?.data?.url || '/notices.html';
+
+          if (
+            typeof target === 'string' &&
+            target.startsWith('/') &&
+            !target.startsWith('//') &&
+            !target.includes('\\')
+          ) {
+            window.location.href = target;
+          }
+        }
+      );
 
       let permission = await PushNotifications.checkPermissions();
-      if (permission.receive !== 'granted') permission = await PushNotifications.requestPermissions();
+
+      if (permission.receive !== 'granted') {
+        permission = await PushNotifications.requestPermissions();
+      }
+
       if (permission.receive === 'granted') {
         await PushNotifications.register();
       } else {
         console.warn('Smart Pekua notification permission was not granted.');
       }
     } catch (error) {
-      console.error('Could not initialize Smart Pekua native notifications:', error);
+      console.error(
+        'Could not initialize Smart Pekua native notifications:',
+        error
+      );
     } finally {
       registrationInProgress = false;
     }
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startNativePush, { once: true });
+    document.addEventListener(
+      'DOMContentLoaded',
+      startNativePush,
+      { once: true }
+    );
   } else {
     startNativePush();
   }
