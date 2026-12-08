@@ -1,18 +1,23 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
 
 const androidDir = path.join(root, 'android');
-const appGradle = path.join(androidDir, 'app/build.gradle');
+const appDir = path.join(androidDir, 'app');
+const resDir = path.join(appDir, 'src/main/res');
+
+const appGradle = path.join(appDir, 'build.gradle');
 const rootGradle = path.join(androidDir, 'build.gradle');
-const manifestFile = path.join(
-  androidDir,
-  'app/src/main/AndroidManifest.xml'
-);
+const manifestFile = path.join(appDir, 'src/main/AndroidManifest.xml');
 const htmlFile = path.join(root, 'www/index.html');
 const googleJson = path.join(root, 'google-services.json');
+
+// =========================================
+// REQUIRED FILE CHECK
+// =========================================
 
 for (const file of [
   appGradle,
@@ -30,9 +35,7 @@ for (const file of [
 // FIREBASE ANDROID CONFIGURATION
 // =========================================
 
-const config = JSON.parse(
-  fs.readFileSync(googleJson, 'utf8')
-);
+const config = JSON.parse(fs.readFileSync(googleJson, 'utf8'));
 
 const androidClient = config.client?.find(
   c =>
@@ -48,7 +51,7 @@ if (!androidClient) {
 
 fs.copyFileSync(
   googleJson,
-  path.join(androidDir, 'app/google-services.json')
+  path.join(appDir, 'google-services.json')
 );
 
 // =========================================
@@ -111,12 +114,119 @@ if (
 fs.writeFileSync(manifestFile, manifest);
 
 // =========================================
+// SMART PEKUA APP ICON
+// =========================================
+
+const logoCandidates = [
+  path.join(root, 'www/images/logo.png'),
+  path.join(root, 'www/assets/images/logo.png'),
+  path.join(root, 'www/img/logo.png'),
+  path.join(root, 'www/logo.png')
+];
+
+const logoFile = logoCandidates.find(file => fs.existsSync(file));
+
+if (!logoFile) {
+  throw new Error(
+    'Smart Pekua logo not found. Expected www/images/logo.png or another supported logo path.'
+  );
+}
+
+// GitHub Ubuntu runner provides ImageMagick.
+let imageTool = 'convert';
+
+try {
+  execFileSync('magick', ['-version'], { stdio: 'ignore' });
+  imageTool = 'magick';
+} catch {
+  try {
+    execFileSync('convert', ['-version'], { stdio: 'ignore' });
+  } catch {
+    throw new Error('ImageMagick is required to generate Android launcher icons.');
+  }
+}
+
+const iconSizes = {
+  'mipmap-mdpi': 48,
+  'mipmap-hdpi': 72,
+  'mipmap-xhdpi': 96,
+  'mipmap-xxhdpi': 144,
+  'mipmap-xxxhdpi': 192
+};
+
+for (const [folder, size] of Object.entries(iconSizes)) {
+  const dir = path.join(resDir, folder);
+  fs.mkdirSync(dir, { recursive: true });
+
+  for (const iconName of ['ic_launcher.png', 'ic_launcher_round.png']) {
+    execFileSync(imageTool, [
+      logoFile,
+      '-thumbnail', `${Math.round(size * 0.78)}x${Math.round(size * 0.78)}`,
+      '-background', '#075e3b',
+      '-gravity', 'center',
+      '-extent', `${size}x${size}`,
+      path.join(dir, iconName)
+    ]);
+  }
+
+  // Transparent foreground image for Android adaptive icons.
+  execFileSync(imageTool, [
+    logoFile,
+    '-thumbnail', '260x260',
+    '-background', 'none',
+    '-gravity', 'center',
+    '-extent', '432x432',
+    path.join(dir, 'ic_launcher_foreground.png')
+  ]);
+}
+
+// Adaptive icon background color.
+const valuesDir = path.join(resDir, 'values');
+fs.mkdirSync(valuesDir, { recursive: true });
+
+const colorsFile = path.join(valuesDir, 'colors.xml');
+let colorsXml = fs.existsSync(colorsFile)
+  ? fs.readFileSync(colorsFile, 'utf8')
+  : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n';
+
+if (!colorsXml.includes('name="ic_launcher_background"')) {
+  colorsXml = colorsXml.replace(
+    '</resources>',
+    '    <color name="ic_launcher_background">#075E3B</color>\n</resources>'
+  );
+}
+
+fs.writeFileSync(colorsFile, colorsXml);
+
+// Android 8+ adaptive launcher icons.
+const adaptiveDir = path.join(resDir, 'mipmap-anydpi-v26');
+fs.mkdirSync(adaptiveDir, { recursive: true });
+
+const adaptiveIcon = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>
+`;
+
+fs.writeFileSync(
+  path.join(adaptiveDir, 'ic_launcher.xml'),
+  adaptiveIcon
+);
+
+fs.writeFileSync(
+  path.join(adaptiveDir, 'ic_launcher_round.xml'),
+  adaptiveIcon
+);
+
+console.log(`Smart Pekua launcher icon generated from: ${logoFile}`);
+
+// =========================================
 // INJECT NATIVE PUSH BRIDGE BEFORE WEB PUSH
 // =========================================
 
 let html = fs.readFileSync(htmlFile, 'utf8');
 
-// Remove any previous native bridge script injection.
 html = html.replace(
   /[ \t]*<script\b[^>]*src=["'](?:\.\/)?js\/native-push\.bundle\.js["'][^>]*>\s*<\/script>/gi,
   ''
@@ -125,22 +235,13 @@ html = html.replace(
 const nativeScript =
   '    <script type="module" src="js/native-push.bundle.js"></script>\n';
 
-// Find the existing Web/PWA push script.
 const webPushPattern =
   /<script\b(?=[^>]*src=["'](?:\.\/)?js\/push-notification\.js["'])[^>]*>\s*<\/script>/i;
 
 if (webPushPattern.test(html)) {
-  // Native bridge must load before push-notification.js.
-  html = html.replace(
-    webPushPattern,
-    match => nativeScript + match
-  );
+  html = html.replace(webPushPattern, match => nativeScript + match);
 } else if (/<\/body>/i.test(html)) {
-  // Fallback if the Web Push script is absent.
-  html = html.replace(
-    /<\/body>/i,
-    nativeScript + '</body>'
-  );
+  html = html.replace(/<\/body>/i, nativeScript + '</body>');
 } else {
   throw new Error(
     'Cannot find push-notification.js or closing body tag in www/index.html.'
@@ -150,7 +251,7 @@ if (webPushPattern.test(html)) {
 fs.writeFileSync(htmlFile, html);
 
 console.log(
-  'Android Firebase configuration and Native FCM Bridge prepared successfully.'
+  'Android Firebase configuration, launcher icon and Native FCM Bridge prepared successfully.'
 );
 
 console.log(
