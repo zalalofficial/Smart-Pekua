@@ -1,13 +1,14 @@
 
-/* Smart Pekua native Android FCM bridge.
- * Android uses Firebase Anonymous Auth for token registration.
- * Existing Web/PWA App Check remains unchanged.
+/* Smart Pekua Native Android FCM Bridge
+ * Connects Android Firebase Push Notifications
+ * with the existing Netlify token registration function.
  */
 
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 
 import { initializeApp } from 'firebase/app';
+
 import {
   getAuth,
   signInAnonymously,
@@ -15,7 +16,10 @@ import {
 } from 'firebase/auth';
 
 const SITE_URL = 'https://smartpekua.netlify.app';
-const REGISTER_URL = `${SITE_URL}/.netlify/functions/register-push-token`;
+
+const REGISTER_URL =
+  `${SITE_URL}/.netlify/functions/register-push-token`;
+
 const CHANNEL_ID = 'smart-pekua-updates';
 
 const firebaseConfig = {
@@ -31,35 +35,66 @@ if (
   Capacitor.isNativePlatform() &&
   Capacitor.getPlatform() === 'android'
 ) {
-  let registrationInProgress = false;
-  let nativeAuth;
+  let nativeAuth = null;
+  let startPromise = null;
+  let listenersReady = false;
 
-  const getAnonymousUser = async () => {
-    // Wait until Firebase restores any previously saved session.
+  const state = {
+    started: false,
+    registered: false,
+    success: false,
+    message: 'Android নোটিফিকেশন চালু করতে প্রস্তুত।'
+  };
+
+  function updateStatus(message, success = false) {
+    state.message = message;
+    state.success = success;
+
+    window.dispatchEvent(
+      new CustomEvent('smartpekua-native-push-status', {
+        detail: {
+          ...state
+        }
+      })
+    );
+  }
+
+  async function getAnonymousUser() {
     await nativeAuth.authStateReady();
 
     if (nativeAuth.currentUser) {
       return nativeAuth.currentUser;
     }
 
-    const credential = await signInAnonymously(nativeAuth);
-    return credential.user;
-  };
+    const credential =
+      await signInAnonymously(nativeAuth);
 
-  const registerTokenOnServer = async (token) => {
+    return credential.user;
+  }
+
+  async function registerTokenOnServer(token) {
     if (!token?.value) {
-      throw new Error('FCM registration token পাওয়া যায়নি।');
+      throw new Error(
+        'FCM registration token পাওয়া যায়নি।'
+      );
     }
 
-    const anonymousUser = await getAnonymousUser();
-    const idToken = await getIdToken(anonymousUser, true);
+    updateStatus(
+      'FCM Token পাওয়া গেছে। সার্ভারে নিবন্ধন হচ্ছে...'
+    );
+
+    const user = await getAnonymousUser();
+
+    const idToken = await getIdToken(user, true);
 
     const response = await fetch(REGISTER_URL, {
       method: 'POST',
+
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${idToken}`
       },
+
       body: JSON.stringify({
         token: token.value,
         platform: 'android-apk',
@@ -84,117 +119,184 @@ if (
       );
     }
 
-    console.log('Smart Pekua Android FCM token registered.');
-  };
+    state.registered = true;
 
-  const startNativePush = async () => {
-    if (registrationInProgress) return;
+    updateStatus(
+      '✅ Android নোটিফিকেশন সফলভাবে চালু হয়েছে।',
+      true
+    );
 
-    registrationInProgress = true;
+    console.log(
+      'Smart Pekua Android FCM registration successful.'
+    );
+  }
 
-    try {
-      const nativeApp = initializeApp(
-        firebaseConfig,
-        'smart-pekua-native-auth'
-      );
+  async function setupListeners() {
+    if (listenersReady) return;
 
-      nativeAuth = getAuth(nativeApp);
-
-      await getAnonymousUser();
-
-      await PushNotifications.createChannel({
-        id: CHANNEL_ID,
-        name: 'Smart Pekua Updates',
-        description: 'Smart Pekua notices and app updates',
-        importance: 5,
-        visibility: 1,
-        sound: 'default',
-        vibration: true
-      });
-
-      await PushNotifications.addListener(
-        'registration',
-        async (token) => {
-          try {
-            await registerTokenOnServer(token);
-          } catch (error) {
-            console.error(
-              'Smart Pekua token save failed:',
-              error
-            );
-          }
-        }
-      );
-
-      await PushNotifications.addListener(
-        'registrationError',
-        (error) => {
+    await PushNotifications.addListener(
+      'registration',
+      async (token) => {
+        try {
+          await registerTokenOnServer(token);
+        } catch (error) {
           console.error(
-            'Smart Pekua FCM registration failed:',
+            'Smart Pekua token registration error:',
             error
           );
-        }
-      );
 
-      await PushNotifications.addListener(
-        'pushNotificationReceived',
-        (notification) => {
-          console.log(
-            'Smart Pekua notification received:',
-            notification
+          updateStatus(
+            'Token নিবন্ধন সমস্যা: ' + error.message
           );
         }
-      );
-
-      await PushNotifications.addListener(
-        'pushNotificationActionPerformed',
-        (action) => {
-          const target =
-            action.notification?.data?.url || '/notices.html';
-
-          if (
-            typeof target === 'string' &&
-            target.startsWith('/') &&
-            !target.startsWith('//') &&
-            !target.includes('\\')
-          ) {
-            window.location.href = target;
-          }
-        }
-      );
-
-      let permission =
-        await PushNotifications.checkPermissions();
-
-      if (permission.receive !== 'granted') {
-        permission =
-          await PushNotifications.requestPermissions();
       }
+    );
 
-      if (permission.receive === 'granted') {
-        await PushNotifications.register();
-      } else {
-        console.warn(
-          'Smart Pekua notification permission was not granted.'
+    await PushNotifications.addListener(
+      'registrationError',
+      (error) => {
+        console.error(
+          'Smart Pekua FCM registration failed:',
+          error
+        );
+
+        updateStatus(
+          'FCM Registration সমস্যা: ' +
+          (error?.message || 'অজানা সমস্যা')
         );
       }
-    } catch (error) {
-      console.error(
-        'Could not initialize Smart Pekua native notifications:',
-        error
-      );
-    } finally {
-      registrationInProgress = false;
+    );
+
+    await PushNotifications.addListener(
+      'pushNotificationReceived',
+      (notification) => {
+        console.log(
+          'Smart Pekua notification received:',
+          notification
+        );
+      }
+    );
+
+    await PushNotifications.addListener(
+      'pushNotificationActionPerformed',
+      (action) => {
+        const target =
+          action.notification?.data?.url ||
+          '/notices.html';
+
+        if (
+          typeof target === 'string' &&
+          target.startsWith('/') &&
+          !target.startsWith('//') &&
+          !target.includes('\\')
+        ) {
+          window.location.href = target;
+        }
+      }
+    );
+
+    listenersReady = true;
+  }
+
+  async function startNativePush() {
+    if (state.success) return true;
+
+    if (startPromise) {
+      return startPromise;
     }
+
+    startPromise = (async () => {
+      try {
+        updateStatus(
+          'Android নোটিফিকেশন প্রস্তুত করা হচ্ছে...'
+        );
+
+        const nativeApp = initializeApp(
+          firebaseConfig,
+          'smart-pekua-native-auth'
+        );
+
+        nativeAuth = getAuth(nativeApp);
+
+        await getAnonymousUser();
+
+        await PushNotifications.createChannel({
+          id: CHANNEL_ID,
+          name: 'Smart Pekua Updates',
+          description: 'Smart Pekua notices and app updates',
+          importance: 5,
+          visibility: 1,
+          sound: 'default',
+          vibration: true
+        });
+
+        await setupListeners();
+
+        let permission =
+          await PushNotifications.checkPermissions();
+
+        if (permission.receive !== 'granted') {
+          updateStatus(
+            'নোটিফিকেশন অনুমতি চাওয়া হচ্ছে...'
+          );
+
+          permission =
+            await PushNotifications.requestPermissions();
+        }
+
+        if (permission.receive !== 'granted') {
+          throw new Error(
+            'নোটিফিকেশন অনুমতি দেওয়া হয়নি।'
+          );
+        }
+
+        state.started = true;
+
+        updateStatus(
+          'অনুমতি পাওয়া গেছে। FCM Token তৈরি হচ্ছে...'
+        );
+
+        await PushNotifications.register();
+
+        return true;
+
+      } catch (error) {
+        console.error(
+          'Smart Pekua Native Push Error:',
+          error
+        );
+
+        updateStatus(
+          'সমস্যা: ' + error.message
+        );
+
+        return false;
+
+      } finally {
+        startPromise = null;
+      }
+    })();
+
+    return startPromise;
+  }
+
+  // Public bridge for push-notification.js
+  window.SmartPekuaNativePush = {
+    isNativeAndroid: true,
+
+    start: startNativePush,
+
+    getStatus: () => ({
+      ...state
+    })
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded',
-      startNativePush,
-      { once: true }
-    );
-  } else {
-    startNativePush();
-  }
+  // Notify the website that the native bridge is ready.
+  window.dispatchEvent(
+    new Event('smartpekua-native-push-ready')
+  );
+
+  console.log(
+    'Smart Pekua Native FCM Bridge is ready.'
+  );
 }
