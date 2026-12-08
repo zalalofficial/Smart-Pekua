@@ -27,21 +27,31 @@ const firebaseConfig = {
   appId: '1:605347445387:web:016b6e99b6de8daa8e728e'
 };
 
-if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
+if (
+  Capacitor.isNativePlatform() &&
+  Capacitor.getPlatform() === 'android'
+) {
   let registrationInProgress = false;
   let nativeAuth;
-  let anonymousUser;
+
+  const getAnonymousUser = async () => {
+    // Wait until Firebase restores any previously saved session.
+    await nativeAuth.authStateReady();
+
+    if (nativeAuth.currentUser) {
+      return nativeAuth.currentUser;
+    }
+
+    const credential = await signInAnonymously(nativeAuth);
+    return credential.user;
+  };
 
   const registerTokenOnServer = async (token) => {
     if (!token?.value) {
       throw new Error('FCM registration token পাওয়া যায়নি।');
     }
 
-    if (!anonymousUser) {
-      const credential = await signInAnonymously(nativeAuth);
-      anonymousUser = credential.user;
-    }
-
+    const anonymousUser = await getAnonymousUser();
     const idToken = await getIdToken(anonymousUser, true);
 
     const response = await fetch(REGISTER_URL, {
@@ -69,7 +79,8 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
 
     if (!response.ok || !result.success) {
       throw new Error(
-        result.message || `Token নিবন্ধন ব্যর্থ (HTTP ${response.status})।`
+        result.message ||
+        `Token নিবন্ধন ব্যর্থ (HTTP ${response.status})।`
       );
     }
 
@@ -89,8 +100,7 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
 
       nativeAuth = getAuth(nativeApp);
 
-      const credential = await signInAnonymously(nativeAuth);
-      anonymousUser = credential.user;
+      await getAnonymousUser();
 
       await PushNotifications.createChannel({
         id: CHANNEL_ID,
@@ -108,7 +118,10 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
           try {
             await registerTokenOnServer(token);
           } catch (error) {
-            console.error('Smart Pekua token save failed:', error);
+            console.error(
+              'Smart Pekua token save failed:',
+              error
+            );
           }
         }
       );
@@ -116,14 +129,20 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
       await PushNotifications.addListener(
         'registrationError',
         (error) => {
-          console.error('Smart Pekua FCM registration failed:', error);
+          console.error(
+            'Smart Pekua FCM registration failed:',
+            error
+          );
         }
       );
 
       await PushNotifications.addListener(
         'pushNotificationReceived',
         (notification) => {
-          console.log('Smart Pekua notification received:', notification);
+          console.log(
+            'Smart Pekua notification received:',
+            notification
+          );
         }
       );
 
@@ -144,16 +163,20 @@ if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
         }
       );
 
-      let permission = await PushNotifications.checkPermissions();
+      let permission =
+        await PushNotifications.checkPermissions();
 
       if (permission.receive !== 'granted') {
-        permission = await PushNotifications.requestPermissions();
+        permission =
+          await PushNotifications.requestPermissions();
       }
 
       if (permission.receive === 'granted') {
         await PushNotifications.register();
       } else {
-        console.warn('Smart Pekua notification permission was not granted.');
+        console.warn(
+          'Smart Pekua notification permission was not granted.'
+        );
       }
     } catch (error) {
       console.error(
