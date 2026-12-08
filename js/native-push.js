@@ -159,6 +159,7 @@ if (
       }
     );
 
+
     // Open the exact notification details when tapped.
     await PushNotifications.addListener(
       'pushNotificationActionPerformed',
