@@ -9,9 +9,19 @@ const ADMIN_EMAILS = new Set(["jkrrony77@gmail.com"]);
 const DEFAULT_SITE_URL = "https://smartpekua.netlify.app";
 const recentSends = new Map();
 
+const ALLOWED_TYPES = new Set([
+  "general",
+  "emergency",
+  "lost_found",
+  "blood_request",
+  "app_update",
+  "awareness",
+  "other"
+]);
+
 function getAdminApp() {
   const existing = getApps().find(
-    (app) => app.name === "smart-pekua-netlify-admin"
+    app => app.name === "smart-pekua-netlify-admin"
   );
 
   if (existing) return existing;
@@ -63,7 +73,6 @@ function cleanText(value, maxLength) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
-// Optional link: blank, internal path, or HTTPS URL.
 function cleanTargetUrl(value) {
   const target = cleanText(value, 1000);
 
@@ -92,6 +101,183 @@ function cleanTargetUrl(value) {
     );
   }
 }
+
+function cleanPhone(value) {
+  const phone = cleanText(value, 20);
+
+  if (!/^[0-9+()\-\s]{7,20}$/.test(phone)) {
+    throw new Error("যোগাযোগের মোবাইল নম্বর সঠিক নয়।");
+  }
+
+  return phone;
+}
+
+function requireDetailsObject(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("বিজ্ঞপ্তির অতিরিক্ত তথ্য সঠিক নয়।");
+  }
+
+  return value;
+}
+
+
+/* =====================================
+   BLOOD REQUEST
+===================================== */
+
+function cleanBloodRequest(value) {
+  const data = requireDetailsObject(value);
+
+  const allowedGroups = new Set([
+    "A+", "A-",
+    "B+", "B-",
+    "AB+", "AB-",
+    "O+", "O-"
+  ]);
+
+  const bloodGroup = cleanText(data.bloodGroup, 3).toUpperCase();
+  const units = Number(data.units);
+  const patientName = cleanText(data.patientName, 100);
+
+  // Support both old and new field names.
+  const hospital = cleanText(
+    data.hospitalName ?? data.hospital,
+    200
+  );
+
+  const contactPhone = cleanPhone(data.contactPhone);
+
+  if (!allowedGroups.has(bloodGroup)) {
+    throw new Error("রক্তের গ্রুপ সঠিকভাবে নির্বাচন করুন।");
+  }
+
+  if (!Number.isInteger(units) || units < 1 || units > 50) {
+    throw new Error("রক্তের ব্যাগের সংখ্যা সঠিক নয়।");
+  }
+
+  if (!patientName || !hospital) {
+    throw new Error("রোগীর নাম ও হাসপাতালের তথ্য পূরণ করুন।");
+  }
+
+  return {
+    bloodGroup,
+    units,
+    patientName,
+    hospitalName: hospital,
+    contactPhone
+  };
+}
+
+
+/* =====================================
+   EMERGENCY NOTICE
+===================================== */
+
+function cleanEmergencyDetails(value) {
+  const data = requireDetailsObject(value);
+
+  const location = cleanText(data.location, 200);
+  const contactPhone = cleanPhone(data.contactPhone);
+
+  if (!location) {
+    throw new Error("জরুরি ঘটনার স্থান লিখুন।");
+  }
+
+  return {
+    location,
+    contactPhone
+  };
+}
+
+
+/* =====================================
+   LOST AND FOUND
+===================================== */
+
+function cleanLostFoundDetails(value) {
+  const data = requireDetailsObject(value);
+
+  const status = cleanText(data.status, 30);
+  const item = cleanText(data.item, 150);
+  const location = cleanText(data.location, 200);
+  const contactPhone = cleanPhone(data.contactPhone);
+
+  if (!["হারানো", "পাওয়া গেছে"].includes(status)) {
+    throw new Error("হারানো অথবা পাওয়া গেছে নির্বাচন করুন।");
+  }
+
+  if (!item || !location) {
+    throw new Error("হারানো/পাওয়া বিষয় ও স্থান লিখুন।");
+  }
+
+  return {
+    status,
+    item,
+    location,
+    contactPhone
+  };
+}
+
+
+/* =====================================
+   APP UPDATE
+===================================== */
+
+function cleanAppUpdateDetails(value) {
+  const data = requireDetailsObject(value);
+
+  const appVersion = cleanText(data.appVersion, 30);
+  const updateNotes = cleanText(data.updateNotes, 500);
+  const updateUrl = cleanTargetUrl(data.updateUrl);
+
+  if (!appVersion || !updateUrl || !updateUrl.startsWith("https://")) {
+    throw new Error("অ্যাপ ভার্সন ও সঠিক HTTPS APK লিংক প্রয়োজন।");
+  }
+
+  return {
+    appVersion,
+    updateNotes,
+    updateUrl
+  };
+}
+
+
+/* =====================================
+   CATEGORY DETAILS
+===================================== */
+
+function cleanNotificationDetails(type, input) {
+  const source = input.details || (
+    type === "blood_request" ? input.bloodRequest : {}
+  );
+
+  switch (type) {
+    case "blood_request":
+      return cleanBloodRequest(source);
+
+    case "emergency":
+      return cleanEmergencyDetails(source);
+
+    case "lost_found":
+      return cleanLostFoundDetails(source);
+
+    case "app_update":
+      return cleanAppUpdateDetails(source);
+
+    case "general":
+    case "awareness":
+    case "other":
+      return {};
+
+    default:
+      throw new Error("নোটিফিকেশনের ক্যাটাগরি সঠিক নয়।");
+  }
+}
+
+
+/* =====================================
+   MAIN HANDLER
+===================================== */
 
 export default async function handler(request, context) {
   const origin = request.headers.get("origin") || "";
@@ -127,6 +313,8 @@ export default async function handler(request, context) {
   }
 
   try {
+    /* AUTHENTICATION */
+
     const authorization =
       request.headers.get("authorization") || "";
 
@@ -163,6 +351,9 @@ export default async function handler(request, context) {
       );
     }
 
+
+    /* INPUT */
+
     let input;
 
     try {
@@ -180,9 +371,8 @@ export default async function handler(request, context) {
 
     const title = cleanText(input.title, 80);
     const body = cleanText(input.body, 240);
-    const targetUrl = cleanTargetUrl(
-      input.targetUrl ?? input.url ?? ""
-    );
+
+    const type = cleanText(input.type || "general", 30);
 
     if (!title || !body) {
       return jsonResponse(
@@ -195,7 +385,30 @@ export default async function handler(request, context) {
       );
     }
 
-    const db = getFirestore(app);
+    if (!ALLOWED_TYPES.has(type)) {
+      return jsonResponse(
+        400,
+        {
+          success: false,
+          message: "নোটিফিকেশনের ক্যাটাগরি অনুমোদিত নয়।"
+        },
+        allowedOrigin
+      );
+    }
+
+    const details = cleanNotificationDetails(type, input);
+
+    let targetUrl = cleanTargetUrl(
+      input.targetUrl ?? input.url ?? ""
+    );
+
+    // App update link is also the default notification link.
+    if (type === "app_update" && !targetUrl) {
+      targetUrl = details.updateUrl;
+    }
+
+
+    /* RATE LIMIT */
 
     const lastSendAt = recentSends.get(decoded.uid) || 0;
 
@@ -212,26 +425,43 @@ export default async function handler(request, context) {
 
     recentSends.set(decoded.uid, Date.now());
 
+
+    /* FIRESTORE */
+
+    const db = getFirestore(app);
+
     const siteUrl = (
       process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
     ).replace(/\/$/, "");
 
-    // Create notification first so its ID can be included in FCM data.
     const noticeRef = db.collection("notifications").doc();
 
     const homeUrl =
       `${siteUrl}/?notificationId=${encodeURIComponent(noticeRef.id)}`;
 
-    await noticeRef.set({
+    const notificationData = {
       title,
       body,
+      type,
+      details,
       url: homeUrl,
       targetUrl,
+      status: "active",
       createdAt: FieldValue.serverTimestamp(),
       createdBy: email,
       pushSuccessCount: 0,
       pushFailureCount: 0
-    });
+    };
+
+    // Preserve compatibility with existing blood notification clients.
+    if (type === "blood_request") {
+      notificationData.bloodRequest = details;
+    }
+
+    await noticeRef.set(notificationData);
+
+
+    /* ACTIVE DEVICE TOKENS */
 
     const tokenSnapshot = await db
       .collection("push_notification_tokens")
@@ -239,25 +469,28 @@ export default async function handler(request, context) {
       .get();
 
     const tokenEntries = tokenSnapshot.docs
-      .map((doc) => ({
-        token: doc.data().token,
-        key: doc.id
+      .map(document => ({
+        token: document.data().token,
+        key: document.id
       }))
-      .filter(
-        (entry) =>
-          typeof entry.token === "string" &&
-          entry.token.length > 20
+      .filter(entry =>
+        typeof entry.token === "string" &&
+        entry.token.length > 20
       );
 
     let successCount = 0;
     let failureCount = 0;
+
     const staleRefs = [];
+
+
+    /* SEND FCM */
 
     for (let index = 0; index < tokenEntries.length; index += 500) {
       const batch = tokenEntries.slice(index, index + 500);
 
       const result = await getMessaging(app).sendEachForMulticast({
-        tokens: batch.map((entry) => entry.token),
+        tokens: batch.map(entry => entry.token),
 
         notification: {
           title,
@@ -265,11 +498,12 @@ export default async function handler(request, context) {
         },
 
         data: {
-          title,
-          body,
-          url: homeUrl,
-          notificationId: noticeRef.id,
-          targetUrl
+          title: String(title),
+          body: String(body),
+          url: String(homeUrl),
+          notificationId: String(noticeRef.id),
+          targetUrl: String(targetUrl),
+          type: String(type)
         },
 
         android: {
@@ -313,10 +547,13 @@ export default async function handler(request, context) {
       });
     }
 
+
+    /* CLEAN INVALID TOKENS */
+
     if (staleRefs.length) {
       const batch = db.batch();
 
-      staleRefs.forEach((key) => {
+      staleRefs.forEach(key => {
         batch.set(
           db.collection("push_notification_tokens").doc(key),
           {
@@ -330,10 +567,16 @@ export default async function handler(request, context) {
       await batch.commit();
     }
 
+
+    /* UPDATE DELIVERY COUNTS */
+
     await noticeRef.update({
       pushSuccessCount: successCount,
       pushFailureCount: failureCount
     });
+
+
+    /* SUCCESS RESPONSE */
 
     return jsonResponse(
       200,
@@ -354,16 +597,33 @@ export default async function handler(request, context) {
   } catch (error) {
     console.error("Smart Pekua send-push error:", error);
 
+    const knownMessages = [
+      "FIREBASE_SERVICE_ACCOUNT_JSON",
+      "Service account JSON",
+      "লিংক সঠিক নয়",
+      "রক্তের",
+      "ব্যাগের",
+      "রোগীর",
+      "যোগাযোগের",
+      "জরুরি",
+      "ঘটনার স্থান",
+      "হারানো",
+      "পাওয়া",
+      "অ্যাপ ভার্সন",
+      "নোটিফিকেশনের অতিরিক্ত তথ্য"
+    ];
+
+    const safeMessage = knownMessages.some(message =>
+      error.message?.includes(message)
+    )
+      ? error.message
+      : "সার্ভার থেকে নোটিফিকেশন পাঠানো যায়নি। Netlify Functions runtime ও Firebase service account সেটিং পরীক্ষা করুন।";
+
     return jsonResponse(
       Number(error.statusCode) || 500,
       {
         success: false,
-        message:
-          error.message?.includes("FIREBASE_SERVICE_ACCOUNT_JSON") ||
-          error.message?.includes("Service account JSON") ||
-          error.message?.includes("লিংক সঠিক নয়")
-            ? error.message
-            : "সার্ভার থেকে নোটিফিকেশন পাঠানো যায়নি। Netlify Functions runtime ও Firebase service account সেটিং পরীক্ষা করুন।"
+        message: safeMessage
       },
       allowedOrigin
     );
