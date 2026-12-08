@@ -84,11 +84,13 @@ jobs:
       - name: Bundle native push bridge
         run: npm run build:native-push
 
-      - name: Generate Android project
+      - name: Generate Android project and prepare native push
         run: |
           npx cap add android
-          npx cap sync android
           node scripts/prepare-android.mjs
+          npx cap sync android
+          test -f www/js/native-push.bundle.js
+          grep -q 'native-push.bundle.js' www/index.html
 
       - name: Build debug APK
         run: |
