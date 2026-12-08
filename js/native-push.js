@@ -83,10 +83,14 @@ if (
       'FCM Token পাওয়া গেছে। সার্ভারে নিবন্ধন হচ্ছে...'
     );
 
+    updateStatus('Firebase Anonymous Login হচ্ছে...');
+    
     const user = await getAnonymousUser();
 
     const idToken = await getIdToken(user, true);
 
+    updateStatus('Firebase Login সফল। Netlify সার্ভারে Token পাঠানো হচ্ছে...');
+    
     const response = await fetch(REGISTER_URL, {
       method: 'POST',
 
