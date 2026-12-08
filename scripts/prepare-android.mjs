@@ -88,7 +88,7 @@ if (!appText.includes('com.google.gms.google-services')) {
 }
 
 // =========================================
-// ANDROID NOTIFICATION PERMISSION
+// ANDROID NOTIFICATION PERMISSION + ICON
 // =========================================
 
 let manifest = fs.readFileSync(manifestFile, 'utf8');
@@ -104,6 +104,9 @@ if (!manifest.includes('android.permission.POST_NOTIFICATIONS')) {
 const channelMeta =
   '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="smart-pekua-updates" />';
 
+const iconMeta =
+  '<meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_smartpekua" />';
+
 if (!manifest.includes(
   'com.google.firebase.messaging.default_notification_channel_id'
 )) {
@@ -113,10 +116,19 @@ if (!manifest.includes(
   );
 }
 
+if (!manifest.includes(
+  'com.google.firebase.messaging.default_notification_icon'
+)) {
+  manifest = manifest.replace(
+    /<application\b[^>]*>/,
+    match => `${match}\n        ${iconMeta}`
+  );
+}
+
 fs.writeFileSync(manifestFile, manifest);
 
 // =========================================
-// SMART PEKUA APP ICON
+// IMAGE TOOL
 // =========================================
 
 const logoCandidates = [
@@ -146,6 +158,10 @@ try {
     throw new Error('ImageMagick is required to generate Android icons.');
   }
 }
+
+// =========================================
+// SMART PEKUA APP ICON
+// =========================================
 
 const iconSizes = {
   'mipmap-mdpi': 48,
@@ -184,9 +200,40 @@ for (const [folder, size] of Object.entries(iconSizes)) {
 }
 
 // =========================================
-// ADAPTIVE ICON BACKGROUND
+// SMART PEKUA NOTIFICATION SMALL ICON
+// White monochrome logo on transparent background
 // =========================================
 
+const notificationSizes = {
+  'drawable-mdpi': 24,
+  'drawable-hdpi': 36,
+  'drawable-xhdpi': 48,
+  'drawable-xxhdpi': 72,
+  'drawable-xxxhdpi': 96
+};
+
+for (const [folder, size] of Object.entries(notificationSizes)) {
+  const dir = path.join(resDir, folder);
+  fs.mkdirSync(dir, { recursive: true });
+
+  execFileSync(imageTool, [
+    logoFile,
+    '-thumbnail', `${size}x${size}`,
+    '-background', 'none',
+    '-gravity', 'center',
+    '-extent', `${size}x${size}`,
+    '-colorspace', 'gray',
+    '-threshold', '50%',
+    '-fill', 'white',
+    '-colorize', '100',
+    '-define', 'png:color-type=6',
+    path.join(dir, 'ic_stat_smartpekua.png')
+  ]);
+}
+
+// =========================================
+// ADAPTIVE ICON BACKGROUND
+// =========================================
 
 const valuesDir = path.join(resDir, 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
@@ -197,7 +244,6 @@ const backgroundColorFile = path.join(
   'ic_launcher_background.xml'
 );
 
-// Remove duplicate background color resource files.
 if (fs.existsSync(backgroundColorFile)) {
   fs.unlinkSync(backgroundColorFile);
 }
@@ -236,6 +282,7 @@ fs.writeFileSync(
 );
 
 console.log(`App icon generated from: ${logoFile}`);
+console.log('Smart Pekua notification icons generated.');
 
 // =========================================
 // ANDROID SPLASH SCREEN REDIRECT
@@ -278,7 +325,6 @@ const splashBootstrap = `${startMarker}
 </script>
 ${endMarker}`;
 
-// Remove previous injected copy, if any.
 const markerPattern =
   /<!-- SMART PEKUA ANDROID SPLASH START -->[\s\S]*?<!-- SMART PEKUA ANDROID SPLASH END -->/g;
 
@@ -338,6 +384,10 @@ if (!finalHtml.includes(startMarker)) {
 
 if (!finalHtml.includes('native-push.bundle.js')) {
   throw new Error('Native FCM Bridge injection failed.');
+}
+
+if (!manifest.includes('ic_stat_smartpekua')) {
+  throw new Error('Notification icon manifest configuration failed.');
 }
 
 console.log('Smart Pekua Android preparation completed successfully.');
