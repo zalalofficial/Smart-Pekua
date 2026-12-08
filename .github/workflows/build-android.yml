@@ -91,7 +91,9 @@ jobs:
           npx cap sync android
           test -f www/js/native-push.bundle.js
           grep -q 'native-push.bundle.js' www/index.html
-
+          test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          
       - name: Build debug APK
         run: |
           cd android
