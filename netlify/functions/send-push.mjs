@@ -13,14 +13,19 @@ function getAdminApp() {
   const existing = getApps().find(
     (app) => app.name === "smart-pekua-netlify-admin"
   );
+
   if (existing) return existing;
 
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
   if (!raw) {
-    throw new Error("Netlify environment variable FIREBASE_SERVICE_ACCOUNT_JSON সেট করা হয়নি।");
+    throw new Error(
+      "Netlify environment variable FIREBASE_SERVICE_ACCOUNT_JSON সেট করা হয়নি।"
+    );
   }
 
   let serviceAccount;
+
   try {
     serviceAccount = JSON.parse(raw);
   } catch {
@@ -58,32 +63,52 @@ function cleanText(value, maxLength) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
-function cleanInternalPath(value) {
-  const path = cleanText(value, 300) || "/notifications.html";
+// Optional link: blank, internal path, or HTTPS URL.
+function cleanTargetUrl(value) {
+  const target = cleanText(value, 1000);
+
+  if (!target) return "";
 
   if (
-    !path.startsWith("/") ||
-    path.startsWith("//") ||
-    path.includes("\\") ||
-    /[\r\n]/.test(path)
+    target.startsWith("/") &&
+    !target.startsWith("//") &&
+    !target.includes("\\") &&
+    !/[\r\n]/.test(target)
   ) {
-    throw new Error("লিংকটি সঠিক নয়। সাইটের ভেতরের path দিন।");
+    return target;
   }
 
-  return path;
+  try {
+    const parsed = new URL(target);
+
+    if (parsed.protocol !== "https:") {
+      throw new Error();
+    }
+
+    return parsed.href;
+  } catch {
+    throw new Error(
+      "লিংক সঠিক নয়। সাইটের path অথবা HTTPS লিংক দিন।"
+    );
+  }
 }
 
 export default async function handler(request, context) {
   const origin = request.headers.get("origin") || "";
+
   const allowedOrigin = (
     process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
   ).replace(/\/$/, "");
 
   if (origin !== allowedOrigin) {
-    return jsonResponse(403, {
-      success: false,
-      message: "এই ওয়েবসাইট থেকে অনুরোধ অনুমোদিত নয়।"
-    }, allowedOrigin);
+    return jsonResponse(
+      403,
+      {
+        success: false,
+        message: "এই ওয়েবসাইট থেকে অনুরোধ অনুমোদিত নয়।"
+      },
+      allowedOrigin
+    );
   }
 
   if (request.method === "OPTIONS") {
@@ -91,36 +116,51 @@ export default async function handler(request, context) {
   }
 
   if (request.method !== "POST") {
-    return jsonResponse(405, {
-      success: false,
-      message: "শুধু POST request গ্রহণযোগ্য।"
-    }, allowedOrigin);
+    return jsonResponse(
+      405,
+      {
+        success: false,
+        message: "শুধু POST request গ্রহণযোগ্য।"
+      },
+      allowedOrigin
+    );
   }
 
-  let db;
-  let noticeRef;
-
   try {
-    const authorization = request.headers.get("authorization") || "";
+    const authorization =
+      request.headers.get("authorization") || "";
+
     const match = authorization.match(/^Bearer\s+(.+)$/i);
 
     if (!match) {
-      return jsonResponse(401, {
-        success: false,
-        message: "অ্যাডমিন লগইন প্রয়োজন।"
-      }, allowedOrigin);
+      return jsonResponse(
+        401,
+        {
+          success: false,
+          message: "অ্যাডমিন লগইন প্রয়োজন।"
+        },
+        allowedOrigin
+      );
     }
 
     const app = getAdminApp();
 
-    const decoded = await getAuth(app).verifyIdToken(match[1], true);
+    const decoded = await getAuth(app).verifyIdToken(
+      match[1],
+      true
+    );
+
     const email = String(decoded.email || "").toLowerCase();
 
     if (!ADMIN_EMAILS.has(email)) {
-      return jsonResponse(403, {
-        success: false,
-        message: "এই অ্যাকাউন্টের নোটিফিকেশন পাঠানোর অনুমতি নেই।"
-      }, allowedOrigin);
+      return jsonResponse(
+        403,
+        {
+          success: false,
+          message: "এই অ্যাকাউন্টের নোটিফিকেশন পাঠানোর অনুমতি নেই।"
+        },
+        allowedOrigin
+      );
     }
 
     let input;
@@ -128,56 +168,71 @@ export default async function handler(request, context) {
     try {
       input = await request.json();
     } catch {
-      return jsonResponse(400, {
-        success: false,
-        message: "অনুরোধের তথ্য সঠিক JSON নয়।"
-      }, allowedOrigin);
+      return jsonResponse(
+        400,
+        {
+          success: false,
+          message: "অনুরোধের তথ্য সঠিক JSON নয়।"
+        },
+        allowedOrigin
+      );
     }
 
     const title = cleanText(input.title, 80);
     const body = cleanText(input.body, 240);
-    const targetUrl = cleanInternalPath(input.url);
+    const targetUrl = cleanTargetUrl(
+      input.targetUrl ?? input.url ?? ""
+    );
 
     if (!title || !body) {
-      return jsonResponse(400, {
-        success: false,
-        message: "শিরোনাম ও বার্তা লিখুন।"
-      }, allowedOrigin);
+      return jsonResponse(
+        400,
+        {
+          success: false,
+          message: "শিরোনাম ও বার্তা লিখুন।"
+        },
+        allowedOrigin
+      );
     }
 
-    db = getFirestore(app);
+    const db = getFirestore(app);
 
     const lastSendAt = recentSends.get(decoded.uid) || 0;
 
     if (Date.now() - lastSendAt < 15000) {
-      return jsonResponse(429, {
-        success: false,
-        message: "একটু অপেক্ষা করে আবার চেষ্টা করুন।"
-      }, allowedOrigin);
+      return jsonResponse(
+        429,
+        {
+          success: false,
+          message: "একটু অপেক্ষা করে আবার চেষ্টা করুন।"
+        },
+        allowedOrigin
+      );
     }
 
     recentSends.set(decoded.uid, Date.now());
 
-    // Create notification record BEFORE sending push.
-    noticeRef = db.collection("notifications").doc();
+    const siteUrl = (
+      process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
+    ).replace(/\/$/, "");
 
-    const notificationUrl =
-      `/notifications.html?id=${encodeURIComponent(noticeRef.id)}`;
+    // Create notification first so its ID can be included in FCM data.
+    const noticeRef = db.collection("notifications").doc();
+
+    const homeUrl =
+      `${siteUrl}/?notificationId=${encodeURIComponent(noticeRef.id)}`;
 
     await noticeRef.set({
       title,
       body,
-      url: notificationUrl,
+      url: homeUrl,
       targetUrl,
       createdAt: FieldValue.serverTimestamp(),
       createdBy: email,
-      pushStatus: "sending",
-      tokenCount: 0,
       pushSuccessCount: 0,
       pushFailureCount: 0
     });
 
-    // Read active registered devices.
     const tokenSnapshot = await db
       .collection("push_notification_tokens")
       .where("active", "==", true)
@@ -193,10 +248,6 @@ export default async function handler(request, context) {
           typeof entry.token === "string" &&
           entry.token.length > 20
       );
-
-    const siteUrl = (
-      process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
-    ).replace(/\/$/, "");
 
     let successCount = 0;
     let failureCount = 0;
@@ -216,7 +267,7 @@ export default async function handler(request, context) {
         data: {
           title,
           body,
-          url: notificationUrl,
+          url: homeUrl,
           notificationId: noticeRef.id,
           targetUrl
         },
@@ -233,15 +284,13 @@ export default async function handler(request, context) {
           headers: {
             TTL: "86400"
           },
-
           notification: {
             icon: `${siteUrl}/images/icon-192.png`,
             badge: `${siteUrl}/images/icon-192.png`,
             tag: `smart-pekua-${noticeRef.id}`
           },
-
           fcmOptions: {
-            link: `${siteUrl}${notificationUrl}`
+            link: homeUrl
           }
         }
       });
@@ -264,7 +313,6 @@ export default async function handler(request, context) {
       });
     }
 
-    // Deactivate invalid tokens.
     if (staleRefs.length) {
       const batch = db.batch();
 
@@ -282,52 +330,42 @@ export default async function handler(request, context) {
       await batch.commit();
     }
 
-    // Update delivery report.
     await noticeRef.update({
-      pushStatus: tokenEntries.length
-        ? (failureCount === 0 ? "sent" : successCount > 0 ? "partial" : "failed")
-        : "no_devices",
-
-      tokenCount: tokenEntries.length,
       pushSuccessCount: successCount,
-      pushFailureCount: failureCount,
-      removedInvalidTokens: staleRefs.length,
-      sentAt: FieldValue.serverTimestamp()
+      pushFailureCount: failureCount
     });
 
-    return jsonResponse(200, {
-      success: true,
-      notificationId: noticeRef.id,
-      tokenCount: tokenEntries.length,
-      successCount,
-      failureCount,
-      removedInvalidTokens: staleRefs.length,
-      message: tokenEntries.length
-        ? "নোটিফিকেশন পাঠানোর কাজ শেষ হয়েছে।"
-        : "বার্তাটি সংরক্ষিত হয়েছে; কোনো ডিভাইস এখনো Push চালু করেনি।"
-    }, allowedOrigin);
+    return jsonResponse(
+      200,
+      {
+        success: true,
+        notificationId: noticeRef.id,
+        tokenCount: tokenEntries.length,
+        successCount,
+        failureCount,
+        removedInvalidTokens: staleRefs.length,
+        message: tokenEntries.length
+          ? "নোটিফিকেশন পাঠানোর কাজ শেষ হয়েছে।"
+          : "বার্তাটি সংরক্ষিত হয়েছে; কোনো ডিভাইস এখনো Push চালু করেনি।"
+      },
+      allowedOrigin
+    );
 
   } catch (error) {
     console.error("Smart Pekua send-push error:", error);
 
-    if (db && noticeRef) {
-      try {
-        await noticeRef.update({
-          pushStatus: "failed",
-          errorAt: FieldValue.serverTimestamp()
-        });
-      } catch (updateError) {
-        console.error("Notification status update failed:", updateError);
-      }
-    }
-
-    return jsonResponse(Number(error.statusCode) || 500, {
-      success: false,
-      message:
-        error.message?.includes("FIREBASE_SERVICE_ACCOUNT_JSON") ||
-        error.message?.includes("Service account JSON")
-          ? error.message
-          : "সার্ভার থেকে নোটিফিকেশন পাঠানো যায়নি। Netlify Functions runtime ও Firebase service account সেটিং পরীক্ষা করুন।"
-    }, allowedOrigin);
+    return jsonResponse(
+      Number(error.statusCode) || 500,
+      {
+        success: false,
+        message:
+          error.message?.includes("FIREBASE_SERVICE_ACCOUNT_JSON") ||
+          error.message?.includes("Service account JSON") ||
+          error.message?.includes("লিংক সঠিক নয়")
+            ? error.message
+            : "সার্ভার থেকে নোটিফিকেশন পাঠানো যায়নি। Netlify Functions runtime ও Firebase service account সেটিং পরীক্ষা করুন।"
+      },
+      allowedOrigin
+    );
   }
 }
