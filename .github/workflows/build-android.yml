@@ -1,0 +1,85 @@
+
+name: Build Smart Pekua Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [android-fcm]
+    paths:
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'js/native-push.js'
+      - 'scripts/**'
+      - '.github/workflows/build-android.yml'
+      - 'google-services.json'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Android build setup
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download Smart Pekua website source
+        run: |
+          mkdir -p source
+          curl -fL 'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' -o source/SmartPekua.zip
+          unzip -q source/SmartPekua.zip -d source
+          test -f source/SmartPekua/public/index.html
+          mkdir -p www
+          cp -a source/SmartPekua/public/. www/
+
+      - name: Verify downloaded website
+        run: |
+          test -f www/index.html
+          test -d www/js
+          test -f google-services.json
+
+      - name: Install Capacitor and native plugins
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle native push bridge
+        run: npm run build:native-push
+
+      - name: Generate Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+          node scripts/prepare-android.mjs
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Smart-Pekua-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
