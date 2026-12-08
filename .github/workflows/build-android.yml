@@ -84,6 +84,11 @@ jobs:
       - name: Bundle native push bridge
         run: npm run build:native-push
 
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          
       - name: Generate Android project and prepare native push
         run: |
           npx cap add android
