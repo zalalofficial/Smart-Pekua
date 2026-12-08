@@ -44,14 +44,27 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+
       - name: Download Smart Pekua website source
         run: |
           mkdir -p source
-          curl -fL 'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' -o source/SmartPekua.zip
-          unzip -q source/SmartPekua.zip -d source
-          test -f source/SmartPekua/public/index.html
+          curl --retry 3 --retry-delay 5 -fL 'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' -o source/SmartPekua.zip
+          unzip -q source/SmartPekua.zip -d source/extracted
+
+          echo "Checking extracted ZIP structure..."
+          find source/extracted -maxdepth 4 -name index.html
+
+          INDEX_FILE=$(find source/extracted -type f -path '*/public/index.html' -print -quit)
+
+          if [ -z "$INDEX_FILE" ]; then
+            echo "ERROR: public/index.html was not found in ZIP."
+            exit 1
+          fi
+
+          PUBLIC_DIR="${INDEX_FILE%/index.html}"
           mkdir -p www
-          cp -a source/SmartPekua/public/. www/
+          cp -a "$PUBLIC_DIR/." www/
+
 
       - name: Verify downloaded website
         run: |
