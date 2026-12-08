@@ -42,7 +42,15 @@ function jsonResponse(status, payload, origin) {
 export default async function handler(request) {
   const requestOrigin = request.headers.get('origin') || '';
   const siteOrigin = new URL((process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')).origin;
-  const allowedOrigins = new Set([siteOrigin, 'http://localhost']);
+const ANDROID_ORIGINS = new Set([
+  'https://localhost',
+  'http://localhost'
+]);
+
+const allowedOrigins = new Set([
+  siteOrigin,
+  ...ANDROID_ORIGINS
+]);
   if (!allowedOrigins.has(requestOrigin)) {
     return jsonResponse(403, { success: false, message: 'এই উৎস থেকে অনুরোধ অনুমোদিত নয়।' }, siteOrigin);
   }
@@ -70,7 +78,7 @@ export default async function handler(request) {
       return jsonResponse(400, { success: false, message: 'FCM registration token সঠিক নয়।' }, requestOrigin);
     }
 
-    const isAndroid = requestOrigin === 'http://localhost';
+const isAndroid = ANDROID_ORIGINS.has(requestOrigin);
     const platform = isAndroid ? 'android-apk' : (input.platform === 'web-pwa' ? 'web-pwa' : 'web');
     const userAgent = String(input.userAgent || '').slice(0, 350);
     const key = createHash('sha256').update(token).digest('hex');
