@@ -13,6 +13,8 @@ const appGradle = path.join(appDir, 'build.gradle');
 const rootGradle = path.join(androidDir, 'build.gradle');
 const manifestFile = path.join(appDir, 'src/main/AndroidManifest.xml');
 const htmlFile = path.join(root, 'www/index.html');
+const splashFile = path.join(root, 'www/splash.html');
+const splashJsFile = path.join(root, 'www/js/splash.js');
 const googleJson = path.join(root, 'google-services.json');
 
 // =========================================
@@ -24,10 +26,12 @@ for (const file of [
   rootGradle,
   manifestFile,
   htmlFile,
+  splashFile,
+  splashJsFile,
   googleJson
 ]) {
   if (!fs.existsSync(file)) {
-    throw new Error(`Required Android build file missing: ${file}`);
+    throw new Error(`Required build file missing: ${file}`);
   }
 }
 
@@ -63,7 +67,7 @@ let rootText = fs.readFileSync(rootGradle, 'utf8');
 if (!rootText.includes('com.google.gms:google-services')) {
   if (!/dependencies\s*\{/.test(rootText)) {
     throw new Error(
-      'Cannot find root Gradle buildscript dependencies block for Google Services plugin.'
+      'Cannot find root Gradle buildscript dependencies block.'
     );
   }
 
@@ -100,11 +104,9 @@ if (!manifest.includes('android.permission.POST_NOTIFICATIONS')) {
 const channelMeta =
   '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="smart-pekua-updates" />';
 
-if (
-  !manifest.includes(
-    'com.google.firebase.messaging.default_notification_channel_id'
-  )
-) {
+if (!manifest.includes(
+  'com.google.firebase.messaging.default_notification_channel_id'
+)) {
   manifest = manifest.replace(
     /<application\b[^>]*>/,
     match => `${match}\n        ${channelMeta}`
@@ -128,11 +130,10 @@ const logoFile = logoCandidates.find(file => fs.existsSync(file));
 
 if (!logoFile) {
   throw new Error(
-    'Smart Pekua logo not found. Expected www/images/logo.png or another supported logo path.'
+    'Smart Pekua logo not found. Check the logo.png location inside public.'
   );
 }
 
-// GitHub Ubuntu runner provides ImageMagick.
 let imageTool = 'convert';
 
 try {
@@ -142,7 +143,7 @@ try {
   try {
     execFileSync('convert', ['-version'], { stdio: 'ignore' });
   } catch {
-    throw new Error('ImageMagick is required to generate Android launcher icons.');
+    throw new Error('ImageMagick is required to generate Android icons.');
   }
 }
 
@@ -158,7 +159,10 @@ for (const [folder, size] of Object.entries(iconSizes)) {
   const dir = path.join(resDir, folder);
   fs.mkdirSync(dir, { recursive: true });
 
-  for (const iconName of ['ic_launcher.png', 'ic_launcher_round.png']) {
+  for (const iconName of [
+    'ic_launcher.png',
+    'ic_launcher_round.png'
+  ]) {
     execFileSync(imageTool, [
       logoFile,
       '-thumbnail', `${Math.round(size * 0.78)}x${Math.round(size * 0.78)}`,
@@ -169,7 +173,6 @@ for (const [folder, size] of Object.entries(iconSizes)) {
     ]);
   }
 
-  // Transparent foreground image for Android adaptive icons.
   execFileSync(imageTool, [
     logoFile,
     '-thumbnail', '260x260',
@@ -180,11 +183,15 @@ for (const [folder, size] of Object.entries(iconSizes)) {
   ]);
 }
 
-// Adaptive icon background color.
+// =========================================
+// ADAPTIVE ICON BACKGROUND
+// =========================================
+
 const valuesDir = path.join(resDir, 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
 
 const colorsFile = path.join(valuesDir, 'colors.xml');
+
 let colorsXml = fs.existsSync(colorsFile)
   ? fs.readFileSync(colorsFile, 'utf8')
   : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n';
@@ -198,7 +205,6 @@ if (!colorsXml.includes('name="ic_launcher_background"')) {
 
 fs.writeFileSync(colorsFile, colorsXml);
 
-// Android 8+ adaptive launcher icons.
 const adaptiveDir = path.join(resDir, 'mipmap-anydpi-v26');
 fs.mkdirSync(adaptiveDir, { recursive: true });
 
@@ -219,13 +225,73 @@ fs.writeFileSync(
   adaptiveIcon
 );
 
-console.log(`Smart Pekua launcher icon generated from: ${logoFile}`);
+console.log(`App icon generated from: ${logoFile}`);
 
 // =========================================
-// INJECT NATIVE PUSH BRIDGE BEFORE WEB PUSH
+// ANDROID SPLASH SCREEN REDIRECT
 // =========================================
 
 let html = fs.readFileSync(htmlFile, 'utf8');
+
+const startMarker = '<!-- SMART PEKUA ANDROID SPLASH START -->';
+const endMarker = '<!-- SMART PEKUA ANDROID SPLASH END -->';
+
+const splashBootstrap = `${startMarker}
+<script>
+(function () {
+  try {
+    var capacitor = window.Capacitor;
+
+    var isAndroid =
+      capacitor &&
+      (
+        capacitor.getPlatform?.() === 'android' ||
+        (
+          capacitor.isNativePlatform?.() === true &&
+          /Android/i.test(navigator.userAgent)
+        )
+      );
+
+    var splashKey = 'smart_pekua_android_splash_shown';
+
+    if (
+      isAndroid &&
+      sessionStorage.getItem(splashKey) !== '1'
+    ) {
+      sessionStorage.setItem(splashKey, '1');
+      window.location.replace('splash.html');
+    }
+  } catch (error) {
+    console.error('Smart Pekua splash redirect:', error);
+  }
+})();
+</script>
+${endMarker}`;
+
+// Remove previous injected copy, if any.
+const markerPattern =
+  /<!-- SMART PEKUA ANDROID SPLASH START -->[\s\S]*?<!-- SMART PEKUA ANDROID SPLASH END -->/g;
+
+html = html.replace(markerPattern, '');
+
+if (!/<\/head>/i.test(html)) {
+  throw new Error('Cannot find closing head tag in www/index.html.');
+}
+
+html = html.replace(
+  /<\/head>/i,
+  `${splashBootstrap}\n</head>`
+);
+
+fs.writeFileSync(htmlFile, html);
+
+console.log('Android Splash Screen redirect prepared.');
+
+// =========================================
+// NATIVE PUSH BRIDGE INJECTION
+// =========================================
+
+html = fs.readFileSync(htmlFile, 'utf8');
 
 html = html.replace(
   /[ \t]*<script\b[^>]*src=["'](?:\.\/)?js\/native-push\.bundle\.js["'][^>]*>\s*<\/script>/gi,
@@ -244,16 +310,25 @@ if (webPushPattern.test(html)) {
   html = html.replace(/<\/body>/i, nativeScript + '</body>');
 } else {
   throw new Error(
-    'Cannot find push-notification.js or closing body tag in www/index.html.'
+    'Cannot find push-notification.js or closing body tag.'
   );
 }
 
 fs.writeFileSync(htmlFile, html);
 
-console.log(
-  'Android Firebase configuration, launcher icon and Native FCM Bridge prepared successfully.'
-);
+// =========================================
+// FINAL CHECKS
+// =========================================
 
-console.log(
-  `Firebase Android App ID: ${androidClient.client_info.mobilesdk_app_id}`
-);
+const finalHtml = fs.readFileSync(htmlFile, 'utf8');
+
+if (!finalHtml.includes(startMarker)) {
+  throw new Error('Android Splash redirect injection failed.');
+}
+
+if (!finalHtml.includes('native-push.bundle.js')) {
+  throw new Error('Native FCM Bridge injection failed.');
+}
+
+console.log('Smart Pekua Android preparation completed successfully.');
+console.log(`Firebase Android App ID: ${androidClient.client_info.mobilesdk_app_id}`);
