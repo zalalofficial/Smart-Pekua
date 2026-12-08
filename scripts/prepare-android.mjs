@@ -187,10 +187,20 @@ for (const [folder, size] of Object.entries(iconSizes)) {
 // ADAPTIVE ICON BACKGROUND
 // =========================================
 
+
 const valuesDir = path.join(resDir, 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
 
 const colorsFile = path.join(valuesDir, 'colors.xml');
+const backgroundColorFile = path.join(
+  valuesDir,
+  'ic_launcher_background.xml'
+);
+
+// Remove duplicate background color resource files.
+if (fs.existsSync(backgroundColorFile)) {
+  fs.unlinkSync(backgroundColorFile);
+}
 
 let colorsXml = fs.existsSync(colorsFile)
   ? fs.readFileSync(colorsFile, 'utf8')
