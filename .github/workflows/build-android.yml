@@ -45,6 +45,7 @@ jobs:
           java-version: '21'
 
 
+
       - name: Download Smart Pekua website source
         run: |
           mkdir -p source
@@ -52,18 +53,22 @@ jobs:
           unzip -q source/SmartPekua.zip -d source/extracted
 
           echo "Checking extracted ZIP structure..."
-          find source/extracted -maxdepth 4 -name index.html
+          find source/extracted -maxdepth 5 -name index.html
 
-          INDEX_FILE=$(find source/extracted -type f -path '*/public/index.html' -print -quit)
+          INDEX_FILE=$(find source/extracted -type f -name index.html -print -quit)
 
           if [ -z "$INDEX_FILE" ]; then
-            echo "ERROR: public/index.html was not found in ZIP."
+            echo "ERROR: index.html was not found in ZIP."
             exit 1
           fi
 
-          PUBLIC_DIR="${INDEX_FILE%/index.html}"
+          WEBSITE_DIR="${INDEX_FILE%/index.html}"
           mkdir -p www
-          cp -a "$PUBLIC_DIR/." www/
+          cp -a "$WEBSITE_DIR/." www/
+
+          echo "Website source copied successfully."
+          test -f www/index.html
+
 
 
       - name: Verify downloaded website
