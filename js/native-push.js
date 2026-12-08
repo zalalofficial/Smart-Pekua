@@ -165,34 +165,43 @@ if (
       (action) => {
         const data = action.notification?.data || {};
 
-        const notificationId = data.notificationId;
+        let notificationId =
+          typeof data.notificationId === 'string'
+            ? data.notificationId
+            : '';
+
+        // If notificationId is missing, try extracting it from data.url.
+        if (!notificationId && typeof data.url === 'string') {
+          try {
+            const parsedUrl = new URL(data.url, SITE_URL);
+            notificationId = parsedUrl.searchParams.get('id') || '';
+          } catch (error) {
+            console.error('Notification URL parse error:', error);
+          }
+        }
 
         let target;
 
         if (
-          typeof notificationId === 'string' &&
+          notificationId &&
           /^[a-zA-Z0-9_-]{10,150}$/.test(notificationId)
         ) {
           target =
-            '/notifications.html?id=' +
-            encodeURIComponent(notificationId);
+            `${SITE_URL}/notifications.html?id=${encodeURIComponent(notificationId)}`;
         } else {
-          target = data.url || '/notifications.html';
+          target = `${SITE_URL}/notifications.html`;
         }
 
-        if (
-          typeof target === 'string' &&
-          target.startsWith('/') &&
-          !target.startsWith('//') &&
-          !target.includes('\\') &&
-          !/[\r\n]/.test(target)
-        ) {
-          window.location.href = target;
-        } else {
-          window.location.href = '/notifications.html';
-        }
+        console.log(
+          'Smart Pekua notification clicked:',
+          data,
+          target
+        );
+
+        window.location.href = target;
       }
     );
+
 
     listenersReady = true;
   }
