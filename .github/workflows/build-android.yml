@@ -62,35 +62,18 @@ jobs:
 
           unzip -q source/SmartPekua.zip -d source/extracted
 
-          echo "Searching for the correct Smart Pekua website folder..."
+          WEBSITE_DIR="source/extracted/SmartPekua/public"
 
-          WEBSITE_DIR=""
-
-          while IFS= read -r INDEX_FILE; do
-            CANDIDATE_DIR="${INDEX_FILE%/index.html}"
-
-            if [ -d "$CANDIDATE_DIR/js" ] &&
-               [ -f "$CANDIDATE_DIR/more.html" ] &&
-               [ -f "$CANDIDATE_DIR/js/app-version-public.js" ]; then
-
-              WEBSITE_DIR="$CANDIDATE_DIR"
-              break
-            fi
-          done < <(find source/extracted -type f -name index.html)
-
-          if [ -z "$WEBSITE_DIR" ]; then
-            echo "ERROR: Correct Smart Pekua website folder not found."
-            echo "Extracted ZIP structure:"
-            find source/extracted -maxdepth 5 -print
+          if [ ! -d "$WEBSITE_DIR" ]; then
+            echo "ERROR: SmartPekua/public folder not found."
+            find source/extracted -maxdepth 4 -type d
             exit 1
           fi
-
-          echo "Selected website folder: $WEBSITE_DIR"
 
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
 
-          echo "Checking copied website files..."
+          echo "Checking website files..."
 
           test -f www/index.html
           test -d www/js
