@@ -73,7 +73,23 @@ jobs:
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
 
+          
           echo "Checking website files..."
+
+          echo "Checking index.html:"
+          ls -l www/index.html || true
+
+          echo "Checking js folder:"
+          ls -ld www/js || true
+
+          echo "Checking more.html:"
+          ls -l www/more.html || true
+
+          echo "Checking app-version-public.js:"
+          ls -l www/js/app-version-public.js || true
+
+          echo "Website folder contents:"
+          find www -maxdepth 3 -type f | head -100
 
           test -f www/index.html
           test -d www/js
