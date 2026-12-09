@@ -48,8 +48,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      
       - name: Download Smart Pekua website source
+        shell: bash
         run: |
+          set -e
+
           mkdir -p source
 
           curl --retry 3 --retry-delay 5 -fL \
@@ -58,23 +62,42 @@ jobs:
 
           unzip -q source/SmartPekua.zip -d source/extracted
 
-          echo "Checking extracted ZIP structure..."
-          find source/extracted -maxdepth 5 -name index.html
+          echo "Searching for the correct Smart Pekua website folder..."
 
-          INDEX_FILE=$(find source/extracted -type f -name index.html -print -quit)
+          WEBSITE_DIR=""
 
-          if [ -z "$INDEX_FILE" ]; then
-            echo "ERROR: index.html was not found in ZIP."
+          while IFS= read -r INDEX_FILE; do
+            CANDIDATE_DIR="${INDEX_FILE%/index.html}"
+
+            if [ -d "$CANDIDATE_DIR/js" ] &&
+               [ -f "$CANDIDATE_DIR/more.html" ] &&
+               [ -f "$CANDIDATE_DIR/js/app-version-public.js" ]; then
+
+              WEBSITE_DIR="$CANDIDATE_DIR"
+              break
+            fi
+          done < <(find source/extracted -type f -name index.html)
+
+          if [ -z "$WEBSITE_DIR" ]; then
+            echo "ERROR: Correct Smart Pekua website folder not found."
+            echo "Extracted ZIP structure:"
+            find source/extracted -maxdepth 5 -print
             exit 1
           fi
 
-          WEBSITE_DIR="${INDEX_FILE%/index.html}"
+          echo "Selected website folder: $WEBSITE_DIR"
 
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
 
-          echo "Website source copied successfully."
+          echo "Checking copied website files..."
+
           test -f www/index.html
+          test -d www/js
+          test -f www/more.html
+          test -f www/js/app-version-public.js
+
+          echo "Smart Pekua website source copied successfully."
 
       - name: Verify downloaded website
         run: |
