@@ -30,8 +30,8 @@ for (const file of [
   splashFile,
   splashJsFile,
   googleJson,
-  versionFile
-    path.join(root, 'www/js/app-version-public.js'),
+  versionFile,
+  path.join(root, 'www/js/app-version-public.js'),
   path.join(root, 'www/more.html'),
 ]) {
   if (!fs.existsSync(file)) {
