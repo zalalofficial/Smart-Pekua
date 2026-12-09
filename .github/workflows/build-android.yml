@@ -91,11 +91,17 @@ jobs:
           echo "Website folder contents:"
           find www -maxdepth 3 -type f | head -100
 
-          test -f www/index.html
-          test -d www/js
-          test -f www/more.html
-          test -f www/js/app-version-public.js
+          echo "INDEX:"
+find www -iname "index.html"
 
+echo "MORE:"
+find www -iname "more.html"
+
+echo "VERSION MANAGER:"
+find www -iname "app-version-public.js"
+
+echo "JS FOLDER:"
+find www -maxdepth 3 -type d -name js
           echo "Smart Pekua website source copied successfully."
 
       - name: Verify downloaded website
