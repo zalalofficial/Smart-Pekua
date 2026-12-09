@@ -3,10 +3,12 @@ name: Build Smart Pekua Android APK
 
 on:
   workflow_dispatch:
+
   push:
     branches: [android-fcm]
     paths:
       - 'package.json'
+      - 'package-lock.json'
       - 'capacitor.config.json'
       - 'js/native-push.js'
       - 'js/native-app-info.js'
@@ -49,7 +51,11 @@ jobs:
       - name: Download Smart Pekua website source
         run: |
           mkdir -p source
-          curl --retry 3 --retry-delay 5 -fL 'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' -o source/SmartPekua.zip
+
+          curl --retry 3 --retry-delay 5 -fL \
+            'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' \
+            -o source/SmartPekua.zip
+
           unzip -q source/SmartPekua.zip -d source/extracted
 
           echo "Checking extracted ZIP structure..."
@@ -63,6 +69,7 @@ jobs:
           fi
 
           WEBSITE_DIR="${INDEX_FILE%/index.html}"
+
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
 
@@ -73,9 +80,15 @@ jobs:
         run: |
           test -f www/index.html
           test -d www/js
+          test -f www/more.html
+          test -f www/js/app-version-public.js
           test -f google-services.json
           test -f scripts/fetch-app-version.mjs
           test -f scripts/prepare-android.mjs
+
+          grep -q 'app-version-public.js' www/more.html
+
+          echo "Website files and version manager verified."
 
       - name: Install Capacitor and native plugins
         run: npm install --no-audit --no-fund
@@ -104,9 +117,12 @@ jobs:
           npx cap add android
           node scripts/prepare-android.mjs
           npx cap sync android
+
           test -f www/js/native-push.bundle.js
           test -f www/js/native-app-info.bundle.js
+
           grep -q 'native-push.bundle.js' www/index.html
+
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 
