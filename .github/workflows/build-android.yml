@@ -74,9 +74,19 @@ jobs:
           test -f www/index.html
           test -d www/js
           test -f google-services.json
+          test -f scripts/fetch-app-version.mjs
+          test -f scripts/prepare-android.mjs
 
       - name: Install Capacitor and native plugins
         run: npm install --no-audit --no-fund
+
+      - name: Fetch latest app version from Firestore
+        run: node scripts/fetch-app-version.mjs
+
+      - name: Verify generated version information
+        run: |
+          test -f www/version.json
+          cat www/version.json
 
       - name: Bundle native push bridge
         run: npm run build:native-push
