@@ -31,6 +31,8 @@ for (const file of [
   splashJsFile,
   googleJson,
   versionFile
+    path.join(root, 'www/js/app-version-public.js'),
+  path.join(root, 'www/more.html'),
 ]) {
   if (!fs.existsSync(file)) {
     throw new Error(`Required build file missing: ${file}`);
@@ -472,6 +474,18 @@ if (!finalHtml.includes('native-push.bundle.js')) {
 
 if (!finalHtml.includes('native-app-info.bundle.js')) {
   throw new Error('Native App Info injection failed.');
+}
+const moreHtml = fs.readFileSync(
+  path.join(root, 'www/more.html'),
+  'utf8'
+);
+
+if (!finalHtml.includes('js/app-version-public.js')) {
+  throw new Error('App Version Manager missing from index.html.');
+}
+
+if (!moreHtml.includes('js/app-version-public.js')) {
+  throw new Error('App Version Manager missing from more.html.');
 }
 
 if (!manifest.includes('ic_stat_smartpekua')) {
