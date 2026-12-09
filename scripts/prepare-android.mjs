@@ -16,6 +16,7 @@ const htmlFile = path.join(root, 'www/index.html');
 const splashFile = path.join(root, 'www/splash.html');
 const splashJsFile = path.join(root, 'www/js/splash.js');
 const googleJson = path.join(root, 'google-services.json');
+const versionFile = path.join(root, 'www/version.json');
 
 // =========================================
 // REQUIRED FILE CHECK
@@ -28,12 +29,64 @@ for (const file of [
   htmlFile,
   splashFile,
   splashJsFile,
-  googleJson
+  googleJson,
+  versionFile
 ]) {
   if (!fs.existsSync(file)) {
     throw new Error(`Required build file missing: ${file}`);
   }
 }
+
+// =========================================
+// APP VERSION CONFIGURATION
+// =========================================
+
+const versionData = JSON.parse(
+  fs.readFileSync(versionFile, 'utf8')
+);
+
+const versionName = String(versionData.latest || '').trim();
+const versionCode = Number(versionData.versionCode);
+
+if (!versionName) {
+  throw new Error('version.json latest version is missing.');
+}
+
+if (!Number.isInteger(versionCode) || versionCode < 1) {
+  throw new Error('version.json versionCode must be a positive integer.');
+}
+
+if (!/^\d+\.\d+\.\d+$/.test(versionName)) {
+  throw new Error(
+    `Invalid versionName: ${versionName}. Expected format: 1.0.0`
+  );
+}
+
+let appText = fs.readFileSync(appGradle, 'utf8');
+
+if (!/versionCode\s+\d+/.test(appText)) {
+  throw new Error('Cannot find versionCode in Android app build.gradle.');
+}
+
+if (!/versionName\s+['"][^'"]+['"]/.test(appText)) {
+  throw new Error('Cannot find versionName in Android app build.gradle.');
+}
+
+appText = appText.replace(
+  /versionCode\s+\d+/,
+  `versionCode ${versionCode}`
+);
+
+appText = appText.replace(
+  /versionName\s+['"][^'"]+['"]/,
+  `versionName "${versionName}"`
+);
+
+fs.writeFileSync(appGradle, appText);
+
+console.log('Android app version configured.');
+console.log(`Version Name: ${versionName}`);
+console.log(`Version Code: ${versionCode}`);
 
 // =========================================
 // FIREBASE ANDROID CONFIGURATION
@@ -80,7 +133,7 @@ if (!rootText.includes('com.google.gms:google-services')) {
   fs.writeFileSync(rootGradle, rootText);
 }
 
-let appText = fs.readFileSync(appGradle, 'utf8');
+appText = fs.readFileSync(appGradle, 'utf8');
 
 if (!appText.includes('com.google.gms.google-services')) {
   appText += "\napply plugin: 'com.google.gms.google-services'\n";
@@ -201,7 +254,6 @@ for (const [folder, size] of Object.entries(iconSizes)) {
 
 // =========================================
 // SMART PEKUA NOTIFICATION SMALL ICON
-// White monochrome logo on transparent background
 // =========================================
 
 const notificationSizes = {
@@ -344,6 +396,37 @@ fs.writeFileSync(htmlFile, html);
 console.log('Android Splash Screen redirect prepared.');
 
 // =========================================
+// NATIVE APP INFO BUNDLE INJECTION
+// =========================================
+
+html = fs.readFileSync(htmlFile, 'utf8');
+
+const appInfoBundle = 'js/native-app-info.bundle.js';
+
+if (!fs.existsSync(path.join(root, 'www', appInfoBundle))) {
+  throw new Error('Native App Info bundle was not generated.');
+}
+
+html = html.replace(
+  /[ \t]*<script\b[^>]*src=["'](?:\.\/)?js\/native-app-info\.bundle\.js["'][^>]*>\s*<\/script>/gi,
+  ''
+);
+
+const appInfoScript =
+  `    <script type="module" src="${appInfoBundle}"></script>\n`;
+
+if (/<\/body>/i.test(html)) {
+  html = html.replace(
+    /<\/body>/i,
+    appInfoScript + '</body>'
+  );
+} else {
+  throw new Error('Cannot find closing body tag for Native App Info.');
+}
+
+fs.writeFileSync(htmlFile, html);
+
+// =========================================
 // NATIVE PUSH BRIDGE INJECTION
 // =========================================
 
@@ -377,6 +460,7 @@ fs.writeFileSync(htmlFile, html);
 // =========================================
 
 const finalHtml = fs.readFileSync(htmlFile, 'utf8');
+const finalGradle = fs.readFileSync(appGradle, 'utf8');
 
 if (!finalHtml.includes(startMarker)) {
   throw new Error('Android Splash redirect injection failed.');
@@ -386,9 +470,22 @@ if (!finalHtml.includes('native-push.bundle.js')) {
   throw new Error('Native FCM Bridge injection failed.');
 }
 
+if (!finalHtml.includes('native-app-info.bundle.js')) {
+  throw new Error('Native App Info injection failed.');
+}
+
 if (!manifest.includes('ic_stat_smartpekua')) {
   throw new Error('Notification icon manifest configuration failed.');
 }
 
+if (!finalGradle.includes(`versionCode ${versionCode}`)) {
+  throw new Error('Android Version Code configuration failed.');
+}
+
+if (!finalGradle.includes(`versionName "${versionName}"`)) {
+  throw new Error('Android Version Name configuration failed.');
+}
+
 console.log('Smart Pekua Android preparation completed successfully.');
 console.log(`Firebase Android App ID: ${androidClient.client_info.mobilesdk_app_id}`);
+console.log(`Final APK Version: ${versionName} (${versionCode})`);
