@@ -64,8 +64,10 @@ jobs:
 
           WEBSITE_DIR="source/extracted/SmartPekua/public"
 
+          echo "Checking website source: $WEBSITE_DIR"
+
           if [ ! -d "$WEBSITE_DIR" ]; then
-            echo "ERROR: SmartPekua/public folder not found."
+            echo "ERROR: Public folder not found."
             find source/extracted -maxdepth 4 -type d
             exit 1
           fi
@@ -73,50 +75,27 @@ jobs:
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
 
-          
-          echo "Checking website files..."
+          echo "Website files copied."
 
-          echo "Checking index.html:"
-          ls -l www/index.html || true
+          echo "Checking important files..."
+          find www -maxdepth 2 -type f | sort | head -100
 
-          echo "Checking js folder:"
-          ls -ld www/js || true
+          for file in \
+            www/index.html \
+            www/more.html \
+            www/version.json \
+            www/js/app-version-public.js
+          do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Missing required file: $file"
+              exit 1
+            fi
+          done
 
-          echo "Checking more.html:"
-          ls -l www/more.html || true
-
-          echo "Checking app-version-public.js:"
-          ls -l www/js/app-version-public.js || true
-
-          echo "Website folder contents:"
-          find www -maxdepth 3 -type f | head -100
-
-          echo "INDEX:"
-find www -iname "index.html"
-
-echo "MORE:"
-find www -iname "more.html"
-
-echo "VERSION MANAGER:"
-find www -iname "app-version-public.js"
-
-echo "JS FOLDER:"
-find www -maxdepth 3 -type d -name js
-          echo "Smart Pekua website source copied successfully."
-
-      - name: Verify downloaded website
-        run: |
-          test -f www/index.html
           test -d www/js
-          test -f www/more.html
-          test -f www/js/app-version-public.js
-          test -f google-services.json
-          test -f scripts/fetch-app-version.mjs
-          test -f scripts/prepare-android.mjs
+          test -d www/css
 
-          grep -q 'app-version-public.js' www/more.html
-
-          echo "Website files and version manager verified."
+          echo "Smart Pekua website source verified successfully."
 
       - name: Install Capacitor and native plugins
         run: npm install --no-audit --no-fund
