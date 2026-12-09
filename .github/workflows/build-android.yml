@@ -9,6 +9,7 @@ on:
       - 'package.json'
       - 'capacitor.config.json'
       - 'js/native-push.js'
+      - 'js/native-app-info.js'
       - 'scripts/**'
       - '.github/workflows/build-android.yml'
       - 'google-services.json'
@@ -19,6 +20,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Android build setup
         uses: actions/checkout@v4
@@ -44,8 +46,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-
-
       - name: Download Smart Pekua website source
         run: |
           mkdir -p source
@@ -69,9 +69,6 @@ jobs:
           echo "Website source copied successfully."
           test -f www/index.html
 
-
-
-
       - name: Verify downloaded website
         run: |
           test -f www/index.html
@@ -84,21 +81,25 @@ jobs:
       - name: Bundle native push bridge
         run: npm run build:native-push
 
+      - name: Bundle native app information
+        run: npm run build:native-app-info
+
       - name: Install ImageMagick
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-          
+
       - name: Generate Android project and prepare native push
         run: |
           npx cap add android
           node scripts/prepare-android.mjs
           npx cap sync android
           test -f www/js/native-push.bundle.js
+          test -f www/js/native-app-info.bundle.js
           grep -q 'native-push.bundle.js' www/index.html
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-          
+
       - name: Build debug APK
         run: |
           cd android
