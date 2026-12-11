@@ -12,7 +12,28 @@
           "package_name": "com.smartpekua.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "605347445387-mql0bb7221olj3gtplkh1rbfun0vgk0s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartpekua.app",
+            "certificate_hash": "80abc152c9f1c4ef32a07fa411afc07e19f00837"
+          }
+        },
+        {
+          "client_id": "605347445387-vnna3l7j19ksqd9fpgt1bb4bgo9gd3lf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartpekua.app",
+            "certificate_hash": "f46a243e7f4247a61237c8c761f01b07956e2d06"
+          }
+        },
+        {
+          "client_id": "605347445387-ibvu7teg62r1n3hl5k3i5atn6rcpsldf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA-cGJcrdfKJBE5kom5HIuDOEBKZNLAfYI"
@@ -20,7 +41,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "605347445387-ibvu7teg62r1n3hl5k3i5atn6rcpsldf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
