@@ -140,6 +140,13 @@ jobs:
           ./gradlew assembleDebug
 
 
+      - name: Restore Android Debug Keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: smart-pekua-debug-keystore-v1
+
+
       - name: Generate Android Debug Keystore
         run: |
           mkdir -p "$HOME/.android"
