@@ -230,6 +230,107 @@ if (!manifest.includes(
   );
 }
 
+
+// =========================================
+// FACEBOOK NATIVE SDK CONFIGURATION
+// =========================================
+
+const facebookAppId = process.env.FACEBOOK_APP_ID;
+const facebookClientToken = process.env.FACEBOOK_CLIENT_TOKEN;
+
+if (!facebookAppId || !/^\d+$/.test(facebookAppId)) {
+  throw new Error('FACEBOOK_APP_ID is missing or invalid.');
+}
+
+if (!facebookClientToken) {
+  throw new Error('FACEBOOK_CLIENT_TOKEN is missing.');
+}
+
+const stringsFile = path.join(resDir, 'values/strings.xml');
+
+if (!fs.existsSync(stringsFile)) {
+  throw new Error('Android strings.xml file not found.');
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+let stringsXml = fs.readFileSync(stringsFile, 'utf8');
+
+const facebookStrings = {
+  facebook_app_id: facebookAppId,
+  fb_login_protocol_scheme: `fb${facebookAppId}`,
+  facebook_client_token: facebookClientToken
+};
+
+for (const [name, value] of Object.entries(facebookStrings)) {
+  const escapedValue = escapeXml(value);
+  const pattern = new RegExp(
+    `<string\\s+name="${name}"[^>]*>[\\s\\S]*?<\\/string>`
+  );
+
+  const entry = `<string name="${name}">${escapedValue}</string>`;
+
+  if (pattern.test(stringsXml)) {
+    stringsXml = stringsXml.replace(pattern, entry);
+  } else {
+    stringsXml = stringsXml.replace(
+      '</resources>',
+      `    ${entry}\n</resources>`
+    );
+  }
+}
+
+fs.writeFileSync(stringsFile, stringsXml);
+
+const facebookMetadata = `
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />`;
+
+if (!manifest.includes('com.facebook.sdk.ApplicationId')) {
+  manifest = manifest.replace(
+    /<application\b[^>]*>/,
+    match => match + facebookMetadata
+  );
+}
+
+const facebookActivity = `
+        <activity
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:label="@string/app_name"
+            android:exported="true" />
+
+        <activity
+            android:name="com.facebook.CustomTabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="fb${facebookAppId}" />
+            </intent-filter>
+        </activity>`;
+
+if (!manifest.includes('com.facebook.FacebookActivity')) {
+  manifest = manifest.replace(
+    '</application>',
+    `${facebookActivity}\n    </application>`
+  );
+}
+
+console.log('Facebook Native SDK configuration added.');
+
 fs.writeFileSync(manifestFile, manifest);
 
 // =========================================
