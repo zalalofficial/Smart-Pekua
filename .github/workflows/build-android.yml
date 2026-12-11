@@ -122,7 +122,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
+      
       - name: Generate Android project and prepare native push and authentication
+        env:
+          FACEBOOK_APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
+          FACEBOOK_CLIENT_TOKEN: ${{ secrets.FACEBOOK_CLIENT_TOKEN }}
         run: |
           npx cap add android
           node scripts/prepare-android.mjs
