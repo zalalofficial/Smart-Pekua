@@ -3,10 +3,11 @@
   "name": "smart-pekua-android",
   "version": "1.0.8",
   "private": true,
-  "description": "Capacitor Android wrapper for Smart Pekua with native FCM and Firebase Anonymous Auth",
+  "description": "Capacitor Android wrapper for Smart Pekua with native authentication",
   "scripts": {
     "build:native-push": "esbuild js/native-push.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-push.bundle.js",
-    "build:native-app-info": "esbuild js/native-app-info.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-app-info.bundle.js"
+    "build:native-app-info": "esbuild js/native-app-info.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-app-info.bundle.js",
+    "build:native-auth": "esbuild js/native-auth.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-auth.bundle.js"
   },
   "dependencies": {
     "@capacitor/android": "7.4.3",
