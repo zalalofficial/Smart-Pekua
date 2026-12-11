@@ -599,6 +599,15 @@ if (!finalGradle.includes(`versionName "${versionName}"`)) {
   throw new Error('Android Version Name configuration failed.');
 }
 
+
+const finalAccountHtml = fs.readFileSync(accountHtmlFile, 'utf8');
+
+if (!finalAccountHtml.includes('native-auth.bundle.js')) {
+  throw new Error('Native Authentication Bridge injection failed.');
+}
+
+console.log('Native Authentication Bridge verified successfully.');
+
 console.log('Smart Pekua Android preparation completed successfully.');
 console.log(`Firebase Android App ID: ${androidClient.client_info.mobilesdk_app_id}`);
 console.log(`Final APK Version: ${versionName} (${versionCode})`);
