@@ -41,6 +41,55 @@ for (const file of [
 }
 
 // =========================================
+// FIREBASE AUTHENTICATION NATIVE PROVIDERS
+// =========================================
+
+if (!fs.existsSync(variablesGradle)) {
+  throw new Error('Android variables.gradle file not found.');
+}
+
+let variablesText = fs.readFileSync(variablesGradle, 'utf8');
+
+if (!/rgcfaIncludeGoogle\s*=/.test(variablesText)) {
+  variablesText = variablesText.replace(
+    /ext\s*\{/,
+    match => `${match}\n    rgcfaIncludeGoogle = true`
+  );
+} else {
+  variablesText = variablesText.replace(
+    /rgcfaIncludeGoogle\s*=\s*(true|false)/,
+    'rgcfaIncludeGoogle = true'
+  );
+}
+
+if (!/rgcfaIncludeFacebook\s*=/.test(variablesText)) {
+  variablesText = variablesText.replace(
+    /ext\s*\{/,
+    match => `${match}\n    rgcfaIncludeFacebook = true`
+  );
+} else {
+  variablesText = variablesText.replace(
+    /rgcfaIncludeFacebook\s*=\s*(true|false)/,
+    'rgcfaIncludeFacebook = true'
+  );
+}
+
+if (!/androidxCredentialsVersion\s*=/.test(variablesText)) {
+  variablesText = variablesText.replace(
+    /ext\s*\{/,
+    match => `${match}\n    androidxCredentialsVersion = '1.3.0'`
+  );
+} else {
+  variablesText = variablesText.replace(
+    /androidxCredentialsVersion\s*=\s*['"][^'"]+['"]/,
+    "androidxCredentialsVersion = '1.3.0'"
+  );
+}
+
+fs.writeFileSync(variablesGradle, variablesText);
+
+console.log('Google and Facebook native authentication enabled.');
+// =========================================
 // APP VERSION CONFIGURATION
 // =========================================
 
