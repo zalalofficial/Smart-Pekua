@@ -478,6 +478,55 @@ if (/<\/body>/i.test(html)) {
 
 fs.writeFileSync(htmlFile, html);
 
+
+// =========================================
+// NATIVE AUTH BRIDGE INJECTION
+// =========================================
+
+const accountHtmlFile = path.join(root, 'www/account.html');
+
+if (!fs.existsSync(accountHtmlFile)) {
+  throw new Error('Account page not found: www/account.html');
+}
+
+const nativeAuthBundle = 'js/native-auth.bundle.js';
+
+if (!fs.existsSync(path.join(root, 'www', nativeAuthBundle))) {
+  throw new Error('Native Authentication bundle was not generated.');
+}
+
+let accountHtml = fs.readFileSync(accountHtmlFile, 'utf8');
+
+accountHtml = accountHtml.replace(
+  /[ \t]*<script\b[^>]*src=["'](?:\.\/)?js\/native-auth\.bundle\.js["'][^>]*>\s*<\/script>/gi,
+  ''
+);
+
+const nativeAuthScript =
+  `    <script type="module" src="${nativeAuthBundle}"></script>\n`;
+
+const accountScriptPattern =
+  /<script\b(?=[^>]*src=["'](?:\.\/)?js\/account\.js["'])[^>]*>\s*<\/script>/i;
+
+if (accountScriptPattern.test(accountHtml)) {
+  accountHtml = accountHtml.replace(
+    accountScriptPattern,
+    match => nativeAuthScript + match
+  );
+} else if (/<\/body>/i.test(accountHtml)) {
+  accountHtml = accountHtml.replace(
+    /<\/body>/i,
+    nativeAuthScript + '</body>'
+  );
+} else {
+  throw new Error(
+    'Cannot find account.js script or closing body tag in account.html.'
+  );
+}
+
+fs.writeFileSync(accountHtmlFile, accountHtml);
+
+
 // =========================================
 // NATIVE PUSH BRIDGE INJECTION
 // =========================================
