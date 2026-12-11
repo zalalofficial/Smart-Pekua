@@ -9,7 +9,7 @@
     "build:native-app-info": "esbuild js/native-app-info.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-app-info.bundle.js",
     "build:native-auth": "esbuild js/native-auth.js --bundle --format=esm --platform=browser --target=es2020 --outfile=www/js/native-auth.bundle.js"
   },
-  "dependencies": {
+    "dependencies": {
     "@capacitor/android": "7.4.3",
     "@capacitor/app": "^7.0.0",
     "@capacitor/core": "7.4.3",
