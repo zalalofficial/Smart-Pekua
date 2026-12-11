@@ -17,6 +17,7 @@ const splashFile = path.join(root, 'www/splash.html');
 const splashJsFile = path.join(root, 'www/js/splash.js');
 const googleJson = path.join(root, 'google-services.json');
 const versionFile = path.join(root, 'www/version.json');
+const variablesGradle = path.join(androidDir, 'variables.gradle');
 
 // =========================================
 // REQUIRED FILE CHECK
