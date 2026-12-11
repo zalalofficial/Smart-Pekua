@@ -133,7 +133,7 @@ jobs:
           test -f www/js/native-auth.bundle.js
 
           grep -q 'native-push.bundle.js' www/index.html
-          grep -q 'native-auth.bundle.js' www/index.html
+          grep -q 'native-auth.bundle.js' www/account.html
 
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
