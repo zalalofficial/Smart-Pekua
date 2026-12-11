@@ -12,6 +12,7 @@ on:
       - 'capacitor.config.json'
       - 'js/native-push.js'
       - 'js/native-app-info.js'
+      - 'js/native-auth.js'
       - 'scripts/**'
       - '.github/workflows/build-android.yml'
       - 'google-services.json'
@@ -48,7 +49,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      
       - name: Download Smart Pekua website source
         shell: bash
         run: |
@@ -114,12 +114,15 @@ jobs:
       - name: Bundle native app information
         run: npm run build:native-app-info
 
+      - name: Bundle native authentication bridge
+        run: npm run build:native-auth
+
       - name: Install ImageMagick
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
-      - name: Generate Android project and prepare native push
+      - name: Generate Android project and prepare native push and authentication
         run: |
           npx cap add android
           node scripts/prepare-android.mjs
@@ -127,8 +130,10 @@ jobs:
 
           test -f www/js/native-push.bundle.js
           test -f www/js/native-app-info.bundle.js
+          test -f www/js/native-auth.bundle.js
 
           grep -q 'native-push.bundle.js' www/index.html
+          grep -q 'native-auth.bundle.js' www/index.html
 
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
@@ -139,13 +144,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-
       - name: Restore Android Debug Keystore
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
           key: smart-pekua-debug-keystore-v1
-
 
       - name: Generate Android Debug Keystore
         run: |
