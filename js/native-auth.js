@@ -16,9 +16,10 @@ import {
 
 async function signInWithGoogle() {
 
-    return await FirebaseAuthentication.signInWithGoogle({
-        skipNativeAuth: true
-    });
+return await FirebaseAuthentication.signInWithGoogle({
+    skipNativeAuth: true,
+    useCredentialManager: false
+});
 
 }
 
