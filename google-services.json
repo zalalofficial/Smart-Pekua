@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "605347445387-5jc716umovliaj5v3ahbgqtuqum4cmha.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartpekua.app",
+            "certificate_hash": "231069a2dc56f498e195e9c7816fcb94d524e370"
+          }
+        },
+        {
           "client_id": "605347445387-mql0bb7221olj3gtplkh1rbfun0vgk0s.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
