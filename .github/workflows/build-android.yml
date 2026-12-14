@@ -263,6 +263,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
+      
       - name: Verify APK signing certificate
         shell: bash
         run: |
@@ -288,9 +289,13 @@ jobs:
             | tr -d ':' \
             | tr '[:lower:]' '[:upper:]')"
 
-          "$APKSIGNER" verify --print-certs "$APK" | tee apk-certificate.txt
+          CERT_OUTPUT="$("$APKSIGNER" verify --print-certs "$APK")"
 
-          APK_SHA1="$(awk -F': ' '/certificate SHA-1 digest:/{print $2; exit}' apk-certificate.txt \
+          echo "$CERT_OUTPUT"
+
+          APK_SHA1="$(printf '%s\n' "$CERT_OUTPUT" \
+            | sed -nE 's/.*certificate SHA-1 digest:[[:space:]]*([0-9a-fA-F:]+).*/\1/p' \
+            | head -n1 \
             | tr -d ':' \
             | tr '[:lower:]' '[:upper:]')"
 
