@@ -20,6 +20,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: smart-pekua-android-apk
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -64,8 +68,6 @@ jobs:
 
           WEBSITE_DIR="source/extracted/SmartPekua/public"
 
-          echo "Checking website source: $WEBSITE_DIR"
-
           if [ ! -d "$WEBSITE_DIR" ]; then
             echo "ERROR: Public folder not found."
             find source/extracted -maxdepth 4 -type d
@@ -74,11 +76,6 @@ jobs:
 
           mkdir -p www
           cp -a "$WEBSITE_DIR/." www/
-
-          echo "Website files copied."
-
-          echo "Checking important files..."
-          find www -maxdepth 2 -type f | sort | head -100
 
           for file in \
             www/index.html \
@@ -95,7 +92,7 @@ jobs:
           test -d www/js
           test -d www/css
 
-          echo "Smart Pekua website source verified successfully."
+          echo "Smart Pekua website source verified."
 
       - name: Install Capacitor and native plugins
         run: npm install --no-audit --no-fund
@@ -122,12 +119,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
-      
       - name: Generate Android project and prepare native push and authentication
         env:
           FACEBOOK_APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
           FACEBOOK_CLIENT_TOKEN: ${{ secrets.FACEBOOK_CLIENT_TOKEN }}
         run: |
+          set -e
+
           npx cap add android
           node scripts/prepare-android.mjs
           npx cap sync android
@@ -142,7 +140,6 @@ jobs:
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 
-      
       - name: Restore Android Debug Keystore
         uses: actions/cache@v4
         with:
@@ -151,7 +148,10 @@ jobs:
 
       - name: Generate Android Debug Keystore
         run: |
+          set -e
+
           mkdir -p "$HOME/.android"
+
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
             keytool -genkeypair -v \
               -keystore "$HOME/.android/debug.keystore" \
@@ -164,9 +164,10 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Show Android SHA-1 and Facebook Key Hash
+      - name: Show fixed Android SHA-1 and Facebook Key Hash
         run: |
-          echo "===== ANDROID DEBUG SHA-1 ====="
+          echo "===== FIXED ANDROID KEY SHA-1 ====="
+
           keytool -list -v \
             -keystore "$HOME/.android/debug.keystore" \
             -alias androiddebugkey \
@@ -174,6 +175,7 @@ jobs:
             -keypass android | grep "SHA1:"
 
           echo "===== FACEBOOK ANDROID KEY HASH ====="
+
           keytool -exportcert \
             -alias androiddebugkey \
             -keystore "$HOME/.android/debug.keystore" \
@@ -181,9 +183,11 @@ jobs:
             | openssl sha1 -binary \
             | openssl base64
 
-
-      - name: Configure Release APK signing for test
+      - name: Configure stable APK signing
+        shell: bash
         run: |
+          set -e
+
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -191,26 +195,114 @@ jobs:
           p = Path("android/app/build.gradle")
           s = p.read_text()
 
-          pattern = r'(?m)^(\s*)release\s*\{'
-          m = re.search(pattern, s)
+          android_match = re.search(r'(?m)^(\s*)android\s*\{', s)
 
-          if not m:
-              raise SystemExit("Release buildType পাওয়া যায়নি।")
+          if not android_match:
+              raise SystemExit("ERROR: android block not found.")
 
-          start = m.end()
-          if "signingConfig signingConfigs.debug" not in s[start:start+500]:
-              indent = m.group(1) + "    "
-              s = s[:start] + "\n" + indent + "signingConfig signingConfigs.debug" + s[start:]
+          android_indent = android_match.group(1) + "    "
+
+          signing_config = """
+          signingConfigs {
+              stableTest {
+                  storeFile file(System.getenv("HOME") + "/.android/debug.keystore")
+                  storePassword "android"
+                  keyAlias "androiddebugkey"
+                  keyPassword "android"
+              }
+          }
+          """
+
+          if "stableTest" not in s:
+              pos = android_match.end()
+              s = s[:pos] + "\n" + signing_config + s[pos:]
+
+          release_match = re.search(r'(?m)^(\s*)release\s*\{', s)
+
+          if not release_match:
+              raise SystemExit("ERROR: release buildType not found.")
+
+          start = release_match.end()
+          depth = 1
+          i = start
+
+          while i < len(s) and depth:
+              if s[i] == "{":
+                  depth += 1
+              elif s[i] == "}":
+                  depth -= 1
+              i += 1
+
+          if depth != 0:
+              raise SystemExit("ERROR: release block is incomplete.")
+
+          block = s[start:i-1]
+
+          block = re.sub(
+              r'(?m)^\s*signingConfig\s+.*\n',
+              '',
+              block
+          )
+
+          indent = release_match.group(1) + "    "
+          block = "\n" + indent + "signingConfig signingConfigs.stableTest" + block
+
+          s = s[:start] + block + s[i-1:]
 
           p.write_text(s)
-          print("Release signing configured.")
+
+          print("Stable APK signing configured successfully.")
           PY
+
+          grep -A8 -B2 'stableTest' android/app/build.gradle
 
       - name: Build Release APK
         run: |
+          set -e
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease
+
+      - name: Verify APK signing certificate
+        shell: bash
+        run: |
+          set -e
+
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+
+          test -f "$APK"
+
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)"
+
+          if [ -z "$APKSIGNER" ]; then
+            echo "ERROR: apksigner not found."
+            exit 1
+          fi
+
+          KEY_SHA1="$(keytool -list -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -alias androiddebugkey \
+            -storepass android \
+            -keypass android \
+            | awk '/SHA1:/{print $2; exit}' \
+            | tr -d ':' \
+            | tr '[:lower:]' '[:upper:]')"
+
+          "$APKSIGNER" verify --print-certs "$APK" | tee apk-certificate.txt
+
+          APK_SHA1="$(awk -F': ' '/certificate SHA-1 digest:/{print $2; exit}' apk-certificate.txt \
+            | tr -d ':' \
+            | tr '[:lower:]' '[:upper:]')"
+
+          echo "Keystore SHA-1: $KEY_SHA1"
+          echo "APK SHA-1:      $APK_SHA1"
+
+          if [ -z "$APK_SHA1" ] || [ "$KEY_SHA1" != "$APK_SHA1" ]; then
+            echo "ERROR: APK signing certificate does not match the keystore."
+            exit 1
+          fi
+
+          echo "SUCCESS: APK signing certificate verified."
 
       - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
@@ -218,4 +310,3 @@ jobs:
           name: Smart-Pekua-Android-release-test
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 14
-
