@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Management</title>
+
+<link rel="stylesheet" href="css/dashboard.css"> 
+<link rel="stylesheet" href="css/admin-doctors.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo" alt="Logo">
+
+<div>
+
+<h1>Doctor Management</h1>
+
+<p>Smart Pekua Admin Panel</p>
+
+</div>
+
+</div>
+
+<a href="dashboard.html" class="back-btn">
+
+← Dashboard
+
+</a>
+
+</header>
+
+<div class="page-container">
+
+<div class="top-actions">
+
+<input
+type="text"
+id="searchDoctor"
+placeholder="🔍 ডাক্তার খুঁজুন...">
+
+<a
+href="add-doctor.html"
+class="add-btn">
+
+➕ নতুন ডাক্তার
+
+</a>
+
+</div>
+
+<div id="doctorList" class="doctor-grid">
+
+<div class="loading">
+
+⏳ ডাক্তারদের তালিকা লোড হচ্ছে...
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module" src="js/admin-doctors.js"></script>
+
+</body>
+
+</html>

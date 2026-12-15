@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>অভিযোগ - Admin Panel</title>
+
+<link
+    rel="stylesheet"
+    href="css/admin-complaints.css">
+
+</head>
+
+<body>
+
+<!-- =================================
+     Header
+================================= -->
+
+<header class="admin-header">
+
+    <div class="admin-header-left">
+
+        <a
+            href="dashboard.html"
+            class="admin-back-btn">
+            ←
+        </a>
+
+        <div>
+
+            <h1>⚠️ অভিযোগসমূহ</h1>
+
+            <p>
+                ব্যবহারকারীদের জমা দেওয়া অভিযোগ
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =================================
+     Content
+================================= -->
+
+<main class="admin-complaints-page">
+
+
+    <!-- Statistics -->
+
+    <section class="complaint-stats">
+
+        <div class="stat-card">
+
+            <span class="stat-icon">📋</span>
+
+            <div>
+
+                <span class="stat-label">
+                    মোট অভিযোগ
+                </span>
+
+                <strong id="totalComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card pending">
+
+            <span class="stat-icon">⏳</span>
+
+            <div>
+
+                <span class="stat-label">
+                    Pending
+                </span>
+
+                <strong id="pendingComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card resolved">
+
+            <span class="stat-icon">✅</span>
+
+            <div>
+
+                <span class="stat-label">
+                    সমাধান হয়েছে
+                </span>
+
+                <strong id="resolvedComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Filter -->
+
+    <section class="complaint-filter">
+
+        <input
+            type="search"
+            id="complaintSearch"
+            placeholder="🔍 নাম, বিষয় বা অভিযোগ খুঁজুন..."
+            autocomplete="off">
+
+        <select id="statusFilter">
+
+            <option value="all">
+                সব অভিযোগ
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+            <option value="Resolved">
+                Resolved
+            </option>
+
+        </select>
+
+    </section>
+
+
+    <!-- Complaints -->
+
+    <section
+        id="complaintsList"
+        class="complaints-list">
+
+        <div class="complaints-loading">
+
+            ⏳ অভিযোগের তথ্য লোড হচ্ছে...
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<script
+    type="module"
+    src="js/admin-complaints.js">
+</script>
+
+</body>
+
+</html>

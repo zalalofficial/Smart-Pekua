@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>হাসপাতাল সম্পাদনা</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/add-hospital.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo">
+
+<div>
+
+<h1>হাসপাতাল সম্পাদনা</h1>
+
+<p>Smart Pekua Admin Panel</p>
+
+</div>
+
+</div>
+
+<a href="admin-hospitals.html" class="back-btn">
+
+← Back
+
+</a>
+
+</header>
+
+<div class="page-container">
+
+<form id="hospitalForm">
+
+<div class="form-group">
+
+<label>🏥 হাসপাতালের নাম</label>
+
+<input type="text" id="name" required>
+
+</div>
+
+<div class="form-group">
+
+<label>🏷️ ধরন</label>
+
+<select id="type">
+
+<option>সরকারি হাসপাতাল</option>
+
+<option>বেসরকারি হাসপাতাল</option>
+
+<option>ডায়াগনস্টিক সেন্টার</option>
+
+<option>ক্লিনিক</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>📍 ইউনিয়ন</label>
+
+<input type="text" id="union">
+
+</div>
+
+<div class="form-group">
+
+<label>📌 ঠিকানা</label>
+
+<textarea id="address" rows="3"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>☎️ ফোন</label>
+
+<input type="text" id="phone">
+
+</div>
+
+<div class="form-group">
+
+<label>🚑 অ্যাম্বুলেন্স</label>
+
+<input type="text" id="ambulance">
+
+</div>
+
+<div class="form-group">
+
+<label>🗺️ Google Map</label>
+
+<input type="url" id="map">
+
+</div>
+
+<div class="form-group">
+
+<label>🖼️ ছবির নাম</label>
+
+<input type="text" id="image">
+
+</div>
+
+<div class="form-group">
+
+<label>📊 Status</label>
+
+<select id="status">
+
+<option value="active">Active</option>
+
+<option value="pending">Pending</option>
+
+<option value="inactive">Inactive</option>
+
+</select>
+
+</div>
+
+<button type="submit" class="save-btn">
+
+💾 পরিবর্তন সংরক্ষণ করুন
+
+</button>
+
+</form>
+
+</div>
+
+<script type="module" src="js/edit-hospital.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,427 @@
+
+/* =====================================================
+   SMART PEKUA — PREMIUM SPLASH SCREEN
+   Theme: Deep Green • Soft White • Emerald Glow
+===================================================== */
+
+:root {
+    --sp-green: #075e3b;
+    --sp-green-light: #0b8b59;
+    --sp-white: #ffffff;
+    --sp-muted: rgba(255, 255, 255, 0.76);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Hind Siliguri", sans-serif;
+    overflow: hidden;
+    background: #06452f;
+}
+
+.splash {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100svh;
+    min-height: 100vh;
+    padding: 30px 22px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--sp-white);
+    background:
+        radial-gradient(ellipse at 50% 38%,
+            rgba(21, 151, 96, 0.42) 0%,
+            transparent 42%),
+        linear-gradient(145deg, #06452f 0%, #075e3b 48%, #032f23 100%);
+}
+
+/* Background decoration */
+
+.splash-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.splash-bg::before,
+.splash-bg::after {
+    content: "";
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+}
+
+.splash-bg::before {
+    top: -145px;
+    right: -100px;
+    box-shadow:
+        0 0 0 28px rgba(255, 255, 255, 0.018),
+        0 0 0 58px rgba(255, 255, 255, 0.015);
+}
+
+.splash-bg::after {
+    bottom: -190px;
+    left: -125px;
+    width: 350px;
+    height: 350px;
+    box-shadow:
+        0 0 0 30px rgba(255, 255, 255, 0.018),
+        0 0 0 65px rgba(255, 255, 255, 0.012);
+}
+
+.glow {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(32, 210, 132, 0.16);
+    filter: blur(75px);
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+.splash-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.splash-circle:nth-of-type(1) {
+    width: 90px;
+    height: 90px;
+    top: 18%;
+    left: 9%;
+}
+
+.splash-circle:nth-of-type(2) {
+    width: 45px;
+    height: 45px;
+    right: 12%;
+    bottom: 23%;
+}
+
+/* Main content */
+
+.splash-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: contentAppear 1s ease both;
+}
+
+/* Logo */
+
+.splash-logo-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+.logo-glow {
+    position: absolute;
+    inset: -13px;
+    border-radius: 34px;
+    background: rgba(255, 255, 255, 0.12);
+    filter: blur(20px);
+}
+
+.splash-logo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 13px;
+    object-fit: contain;
+    border-radius: 30px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 16px 42px rgba(0, 0, 0, 0.22),
+        0 0 0 7px rgba(255, 255, 255, 0.07);
+}
+
+/* Brand text */
+
+.splash-brand {
+    margin-bottom: 38px;
+}
+
+.splash-brand h1,
+.splash h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.15);
+}
+
+.splash-brand p,
+.splash-content > p {
+    margin: 10px 0 0;
+    color: var(--sp-muted);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+/* Loading panel */
+
+.loading-box {
+    width: 100%;
+    padding: 19px 19px 16px;
+    border-radius: 21px;
+    background: rgba(255, 255, 255, 0.095);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-align: left;
+}
+
+.loading-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.loading-heading span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.loading-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #65f2a9;
+    box-shadow: 0 0 12px rgba(101, 242, 169, 0.8);
+    animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+/* Progress bar */
+
+.progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.progress-bar {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #42e69a, #c1ffdc);
+    box-shadow: 0 0 13px rgba(83, 255, 172, 0.45);
+    transition: width 0.35s ease;
+}
+
+.progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65)
+    );
+    animation: progressShine 1.5s linear infinite;
+}
+
+.loading-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#loadingText {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+}
+
+#loadingPercent {
+    color: #a8ffd0;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+
+.splash-footer {
+    position: absolute;
+    z-index: 2;
+    left: 15px;
+    right: 15px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    text-align: center;
+    color: rgba(255, 255, 255, 0.53);
+    font-size: 11px;
+    letter-spacing: 1.7px;
+}
+
+.splash-footer small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Animations */
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: translateX(-50%) scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.12);
+    }
+}
+
+@keyframes dotPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.75);
+    }
+}
+
+@keyframes progressShine {
+    from {
+        transform: translateX(-55px);
+    }
+    to {
+        transform: translateX(55px);
+    }
+}
+
+/* Small screens */
+
+@media (max-height: 650px) {
+    .splash {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .splash-logo-wrap {
+        width: 94px;
+        height: 94px;
+        margin-bottom: 17px;
+    }
+
+    .splash-brand {
+        margin-bottom: 24px;
+    }
+
+    .splash-brand h1,
+    .splash h1 {
+        font-size: 29px;
+    }
+
+    .loading-box {
+        padding: 15px;
+    }
+
+    .splash-footer {
+        bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .progress-bar {
+        transition: none;
+    }
+}
+
+/* App Version */
+
+.splash-version {
+    margin-top: 9px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.splash-version span {
+    color: #a8ffd0;
+    font-weight: 700;
+}

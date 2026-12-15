@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e3b">
+
+<title>ডেভেলপার পরিচিতি - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<style>
+
+/* =================================
+   SMART PEKUA DEVELOPER PROFILE
+================================= */
+
+.developer-page {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px 15px 115px;
+}
+
+/* Hero */
+
+.developer-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 20px 25px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(145deg, #063e2b, #08764b, #11945e);
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0, 80, 45, .18);
+}
+
+.developer-hero::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -75px;
+    top: -85px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.developer-hero::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    left: -65px;
+    bottom: -75px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.developer-photo-wrap {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 5px;
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+}
+
+.developer-photo {
+    display: block;
+    width: 118px;
+    height: 118px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+
+.developer-name {
+    position: relative;
+    z-index: 1;
+    margin: 17px 0 5px;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.developer-role {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255,255,255,.92);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.developer-badge {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 15px;
+    color: #eafff2;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Profile Intro */
+
+.profile-intro {
+    margin-top: 18px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e5eee8;
+    border-radius: 21px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.045);
+}
+
+.section-heading {
+    margin: 0 0 12px;
+    color: #075e3b;
+    font-size: 19px;
+}
+
+.profile-intro p {
+    margin: 0;
+    color: #64736a;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+/* Developer Highlight */
+
+.developer-highlight {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.highlight-item {
+    padding: 17px 10px;
+    text-align: center;
+    background: #f0f8f3;
+    border: 1px solid #e1efe6;
+    border-radius: 17px;
+}
+
+.highlight-icon {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.highlight-item strong {
+    display: block;
+    color: #075e3b;
+    font-size: 14px;
+}
+
+.highlight-item span {
+    display: block;
+    margin-top: 4px;
+    color: #78877e;
+    font-size: 11px;
+}
+
+/* Contact */
+
+.contact-section {
+    margin-top: 18px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e5eee8;
+    border-radius: 21px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.045);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf7f0;
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.contact-item small {
+    display: block;
+    margin-bottom: 4px;
+    color: #849087;
+    font-size: 11px;
+}
+
+.contact-item a,
+.contact-item strong {
+    color: #18352a;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* Social Media */
+
+.social-section {
+    margin-top: 18px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e5eee8;
+    border-radius: 21px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.045);
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 11px 8px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, opacity .2s;
+}
+
+.social-btn:active {
+    transform: scale(.96);
+    opacity: .85;
+}
+
+.facebook { background: #1877f2; }
+.tiktok { background: #171717; }
+.twitter { background: #222; }
+.youtube { background: #e62117; }
+.website { background: #08784b; }
+
+.social-icon {
+    font-size: 18px;
+}
+
+/* Smart Pekua Credit */
+
+.project-card {
+    margin-top: 18px;
+    padding: 22px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #eaf7f0, #f7fcf8);
+    border: 1px solid #dceee3;
+    border-radius: 21px;
+}
+
+.project-card h3 {
+    margin: 0 0 9px;
+    color: #075e3b;
+    font-size: 19px;
+}
+
+.project-card p {
+    margin: 0;
+    color: #617269;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 11px 19px;
+    color: #fff;
+    background: #075e3b;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Footer */
+
+.developer-footer {
+    padding: 23px 10px;
+    text-align: center;
+    color: #87928b;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.developer-footer strong {
+    color: #075e3b;
+}
+
+/* Responsive */
+
+@media(max-width:380px) {
+
+    .developer-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .developer-name {
+        font-size: 21px;
+    }
+
+    .profile-intro,
+    .contact-section,
+    .social-section {
+        padding: 17px;
+    }
+
+    .social-grid {
+        gap: 8px;
+    }
+
+    .social-btn {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="page-header">
+
+    <a href="settings.html" class="back-btn">←</a>
+
+    <h1>👨‍💻 ডেভেলপার পরিচিতি</h1>
+
+</header>
+
+
+<main class="page-content developer-page">
+
+
+    <!-- DEVELOPER PROFILE -->
+
+    <section class="developer-hero">
+
+        <div class="developer-photo-wrap">
+
+            <img
+                src="images/zalal-khan-rony.jpg"
+                class="developer-photo"
+                alt="Zalal Khan Rony">
+
+        </div>
+
+        <h2 class="developer-name">
+            Zalal Khan Rony
+        </h2>
+
+        <p class="developer-role">
+            🎥 Video Creator<br>
+            💻 Software & App Developer
+        </p>
+
+        <div class="developer-badge">
+            ✓ SMART PEKUA OFFICIAL DEVELOPER
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT DEVELOPER -->
+
+    <section class="profile-intro">
+
+        <h3 class="section-heading">
+            👋 আমার পরিচয়
+        </h3>
+
+        <p>
+            আমি Zalal Khan Rony। একজন Video Creator
+            এবং প্রযুক্তিপ্রেমী। স্থানীয় মানুষের প্রয়োজনীয়
+            তথ্য ও সেবা সহজে পৌঁছে দেওয়ার লক্ষ্য নিয়ে
+            Smart Pekua অ্যাপটি তৈরি ও পরিচালনা করছি।
+            প্রযুক্তির মাধ্যমে পেকুয়াকে আরও স্মার্ট,
+            তথ্যসমৃদ্ধ ও সেবাবান্ধব করে তোলাই আমার উদ্দেশ্য।
+        </p>
+
+    </section>
+
+
+    <!-- HIGHLIGHTS -->
+
+    <div class="developer-highlight">
+
+        <div class="highlight-item">
+            <div class="highlight-icon">💻</div>
+            <strong>App Developer</strong>
+            <span>Smart Pekua</span>
+        </div>
+
+        <div class="highlight-item">
+            <div class="highlight-icon">🎥</div>
+            <strong>Video Creator</strong>
+            <span>Digital Content</span>
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="contact-section">
+
+        <h3 class="section-heading">
+            📞 যোগাযোগের তথ্য
+        </h3>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📍</div>
+
+            <div>
+                <small>অবস্থান</small>
+                <strong>পেকুয়া, কক্সবাজার, বাংলাদেশ</strong>
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📧</div>
+
+            <div>
+                <small>ইমেইল</small>
+                <a href="mailto:support.smartpekua@gmail.com">
+                    support.smartpekua@gmail.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📱</div>
+
+            <div>
+                <small>মোবাইল</small>
+                <a href="tel:01817193333">
+                    01817-193333
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOCIAL MEDIA -->
+
+    <section class="social-section">
+
+        <h3 class="section-heading">
+            🌐 আমার সোশ্যাল মিডিয়া
+        </h3>
+
+        <div class="social-grid">
+
+            <a
+                href="https://www.facebook.com/its.jkrrony"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn facebook">
+
+                <span class="social-icon">📘</span>
+                Facebook
+
+            </a>
+
+            <a
+                href="https://www.tiktok.com/@zalalofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn tiktok">
+
+                <span class="social-icon">🎵</span>
+                TikTok
+
+            </a>
+
+            <a
+                href="https://x.com/zalalofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn twitter">
+
+                <span class="social-icon">𝕏</span>
+                X (Twitter)
+
+            </a>
+
+            <a
+                href="https://youtube.com/@zalalofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn youtube">
+
+                <span class="social-icon">▶️</span>
+                YouTube
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SMART PEKUA PROJECT -->
+
+    <section class="project-card">
+
+        <h3>🌿 Smart Pekua</h3>
+
+        <p>
+            পেকুয়ার সকল তথ্য ও সেবা এক জায়গায়।
+            স্থানীয় মানুষের জন্য তৈরি একটি ডিজিটাল
+            তথ্য ও সেবা প্ল্যাটফর্ম।
+        </p>
+
+        <a
+            href="https://smartpekua.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link">
+
+            🌐 Smart Pekua ভিজিট করুন
+
+        </a>
+
+    </section>
+
+
+    <!-- THANK YOU -->
+
+    <section class="developer-footer">
+
+        ❤️ Smart Pekua ব্যবহার করার জন্য ধন্যবাদ।
+
+        <br>
+
+        Developed & Maintained by
+
+        <br>
+
+        <strong>Zalal Khan Rony</strong>
+
+        <br>
+
+        Smart Pekua © 2026
+
+    </section>
+
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবাসমূহ</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="more.html" class="nav-item">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+</nav>
+
+
+<script src="js/theme.js"></script>
+
+</body>
+</html>

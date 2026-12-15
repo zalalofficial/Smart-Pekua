@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>নতুন রক্তদাতা</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/add-blood-donor.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo">
+
+<div>
+
+<h1>নতুন রক্তদাতা</h1>
+
+<p>Smart Pekua Admin</p>
+
+</div>
+
+</div>
+
+<a href="admin-blood-donors.html" class="back-btn">
+← Back
+</a>
+
+</header>
+
+
+<div class="page-content">
+
+<form id="donorForm">
+
+
+<!-- নাম -->
+
+<div class="form-group">
+
+<label>নাম</label>
+
+<input
+type="text"
+id="name"
+placeholder="রক্তদাতার নাম"
+required>
+
+</div>
+
+
+<!-- রক্তের গ্রুপ -->
+
+<div class="form-group">
+
+<label>রক্তের গ্রুপ</label>
+
+<select id="blood" required>
+
+<option value="">নির্বাচন করুন</option>
+
+<option>A+</option>
+<option>A-</option>
+
+<option>B+</option>
+<option>B-</option>
+
+<option>AB+</option>
+<option>AB-</option>
+
+<option>O+</option>
+<option>O-</option>
+
+</select>
+
+</div>
+
+
+<!-- বয়স -->
+
+<div class="form-group">
+
+<label>বয়স</label>
+
+<input
+type="number"
+id="age"
+min="1"
+max="100"
+placeholder="যেমন: ২৫"
+required>
+
+</div>
+
+
+<!-- ঠিকানা -->
+
+<div class="form-group">
+
+<label>ঠিকানা</label>
+
+<input
+type="text"
+id="address"
+placeholder="যেমন: পেকুয়া, চট্টগ্রাম"
+required>
+
+</div>
+
+
+<!-- ফোন -->
+
+<div class="form-group">
+
+<label>ফোন</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="01XXXXXXXXX">
+
+</div>
+
+
+<!-- লিঙ্গ -->
+
+<div class="form-group">
+
+<label>লিঙ্গ</label>
+
+<select id="gender">
+
+<option value="">নির্বাচন করুন</option>
+
+<option value="পুরুষ">পুরুষ</option>
+
+<option value="নারী">নারী</option>
+
+<option value="অন্যান্য">অন্যান্য</option>
+
+</select>
+
+</div>
+
+
+<!-- পেশা -->
+
+<div class="form-group">
+
+<label>পেশা</label>
+
+<input
+type="text"
+id="profession"
+placeholder="যেমন: ব্যবসায়ী/চাকরিজীবি/শিক্ষার্থী">
+
+</div>
+
+
+<!-- ছবি -->
+
+<div class="form-group">
+
+<label>ছবির নাম</label>
+
+<input
+type="text"
+id="image"
+placeholder="zalal-khan-rony.jpg">
+
+<small>
+
+ছবিটি রাখুন:
+
+<b>images/blood-donors/</b>
+
+</small>
+
+</div>
+
+
+<!-- সর্বশেষ রক্তদান -->
+
+<div class="form-group">
+
+<label>সর্বশেষ রক্তদানের তারিখ</label>
+
+<input
+type="date"
+id="lastDonate">
+
+</div>
+
+
+<!-- প্রস্তুত কিনা -->
+
+<div class="form-group">
+
+<label>বর্তমানে রক্ত দিতে প্রস্তুত?</label>
+
+<select id="ready" required>
+
+<option value="">নির্বাচন করুন</option>
+
+<option value="হ্যাঁ">
+হ্যাঁ, রক্ত দিতে প্রস্তুত
+</option>
+
+<option value="না">
+না, বর্তমানে প্রস্তুত নন
+</option>
+
+</select>
+
+</div>
+
+
+<!-- অতিরিক্ত তথ্য -->
+
+<div class="form-group">
+
+<label>অতিরিক্ত তথ্য</label>
+
+<textarea
+id="extraInfo"
+rows="4"
+placeholder="রক্তদাতা সম্পর্কে অতিরিক্ত কোনো তথ্য থাকলে লিখুন..."></textarea>
+
+</div>
+
+
+<!-- Save -->
+
+<button
+type="submit"
+class="save-btn">
+
+💾 Save Donor
+
+</button>
+
+
+</form>
+
+</div>
+
+
+<script
+type="module"
+src="js/add-blood-donor.js">
+</script>
+
+</body>
+
+</html>

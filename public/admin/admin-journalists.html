@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>সাংবাদিক - Admin | Smart Pekua</title>
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Admin Journalist CSS -->
+    <link
+        rel="stylesheet"
+        href="css/admin-journalists.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="admin-journalists-page">
+
+
+    <!-- =====================================
+         Header
+    ====================================== -->
+
+    <header class="admin-journalists-header">
+
+        <div class="admin-journalists-title">
+
+            <div class="admin-journalists-icon">
+                📰
+            </div>
+
+            <div>
+
+                <h1>
+                    সাংবাদিক
+                </h1>
+
+                <p>
+                    সাংবাদিকদের তথ্য যোগ, সম্পাদনা ও মুছে ফেলুন
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="dashboard.html"
+            class="admin-back-btn"
+        >
+            ← ফিরে যান
+        </a>
+
+    </header>
+
+
+
+    <!-- =====================================
+         Add / Edit Form
+    ====================================== -->
+
+    <section class="admin-journalists-form-card">
+
+
+        <div class="admin-form-heading">
+
+            <h2 id="formTitle">
+                নতুন সাংবাদিক যোগ করুন
+            </h2>
+
+            <p>
+                সাংবাদিকের প্রয়োজনীয় তথ্য দিন
+            </p>
+
+        </div>
+
+
+        <form
+            id="journalistForm"
+            autocomplete="off"
+        >
+
+
+            <!-- Name -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistName">
+                    সাংবাদিকের নাম *
+                </label>
+
+                <input
+                    type="text"
+                    id="journalistName"
+                    placeholder="সাংবাদিকের নাম লিখুন"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Image -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistImage">
+                    ছবি
+                </label>
+
+                <input
+                    type="text"
+                    id="journalistImage"
+                    placeholder="যেমন: images/journalists/journalist1.jpg"
+                >
+
+                <small>
+                    Root-এর images/journalists/ ফোল্ডারের ছবির Path দিন
+                </small>
+
+
+                <!-- Image Preview -->
+
+                <div
+                    id="journalistImagePreview"
+                    class="admin-journalist-image-preview"
+                >
+
+                    <div class="preview-placeholder">
+
+                        🖼️
+
+                        <span>
+                            ছবির Preview
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Media / Organization -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistMedia">
+                    গণমাধ্যম / প্রতিষ্ঠান
+                </label>
+
+                <input
+                    type="text"
+                    id="journalistMedia"
+                    placeholder="যেমন: দৈনিক প্রথম আলো"
+                >
+
+            </div>
+
+
+            <!-- Designation -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistDesignation">
+                    পদবি
+                </label>
+
+                <input
+                    type="text"
+                    id="journalistDesignation"
+                    placeholder="যেমন: পেকুয়া প্রতিনিধি"
+                >
+
+            </div>
+
+
+            <!-- Area -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistArea">
+                    এলাকা
+                </label>
+
+                <input
+                    type="text"
+                    id="journalistArea"
+                    placeholder="যেমন: পেকুয়া সদর"
+                >
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistPhone">
+                    মোবাইল নম্বর
+                </label>
+
+                <input
+                    type="tel"
+                    id="journalistPhone"
+                    placeholder="যেমন: 01XXXXXXXXX"
+                >
+
+            </div>
+
+
+            <!-- Facebook -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistFacebook">
+                    Facebook লিংক
+                </label>
+
+                <input
+                    type="url"
+                    id="journalistFacebook"
+                    placeholder="https://facebook.com/..."
+                >
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="admin-form-group">
+
+                <label for="journalistDescription">
+                    সংক্ষিপ্ত পরিচিতি
+                </label>
+
+                <textarea
+                    id="journalistDescription"
+                    rows="4"
+                    placeholder="সাংবাদিকের সংক্ষিপ্ত পরিচিতি লিখুন"
+                ></textarea>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="admin-form-buttons">
+
+                <button
+                    type="submit"
+                    id="saveJournalistBtn"
+                    class="admin-save-btn"
+                >
+                    💾 সংরক্ষণ করুন
+                </button>
+
+
+                <button
+                    type="button"
+                    id="cancelEditBtn"
+                    class="admin-cancel-btn"
+                    style="display:none;"
+                >
+                    ✕ বাতিল
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =====================================
+         Journalist List
+    ====================================== -->
+
+    <section class="admin-journalists-list-section">
+
+
+        <div class="admin-list-header">
+
+            <div>
+
+                <h2>
+                    সাংবাদিকদের তালিকা
+                </h2>
+
+                <p>
+                    এখান থেকে তথ্য Edit অথবা Delete করতে পারবেন
+                </p>
+
+            </div>
+
+
+            <span
+                id="journalistCount"
+                class="journalist-count"
+            >
+                0 জন
+            </span>
+
+        </div>
+
+
+        <div
+            id="adminJournalistsList"
+            class="admin-journalists-list"
+        >
+
+            <div class="admin-loading">
+
+                <div>
+                    ⏳
+                </div>
+
+                তথ্য লোড হচ্ছে...
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================
+     JavaScript
+====================================== -->
+
+<script
+    type="module"
+    src="js/admin-journalists.js"
+></script>
+
+
+</body>
+
+</html>

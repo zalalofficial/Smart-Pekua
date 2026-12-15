@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e3b">
+
+<title>আমার প্রোফাইল - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #f2f7f4;
+    color: #18352a;
+}
+
+.account-header {
+    position: relative;
+    overflow: hidden;
+    padding: 27px 20px 85px;
+    color: white;
+    background: linear-gradient(135deg,#064d32,#087a4b,#10a568);
+    border-radius: 0 0 30px 30px;
+}
+
+.account-header::before,
+.account-header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+}
+
+.account-header::before {
+    width: 190px;
+    height: 190px;
+    right: -65px;
+    top: -75px;
+}
+
+.account-header::after {
+    width: 130px;
+    height: 130px;
+    left: -60px;
+    bottom: -65px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: auto;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    margin: 3px 0 0;
+    font-size: 13px;
+    opacity: .85;
+}
+
+.account-container {
+    width: 100%;
+    max-width: 520px;
+    margin: -55px auto 35px;
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.account-card {
+    background: white;
+    border-radius: 25px;
+    padding: 22px 17px;
+    box-shadow: 0 10px 35px rgba(0,60,35,.09);
+    border: 1px solid #edf2ee;
+}
+
+/* Login */
+
+#loginSection {
+    text-align: center;
+}
+
+.account-logo {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 15px;
+    border-radius: 24px;
+    background: linear-gradient(135deg,#e3f5e9,#c8ebd5);
+    color: #075e3b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.login-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.account-description {
+    color: #78877e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0 22px;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 53px;
+    border: 1px solid #e1e9e3;
+    border-radius: 14px;
+    background: white;
+    color: #263b31;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 8px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.login-button:disabled {
+    opacity: .6;
+}
+
+.google-symbol {
+    font-family: Arial,sans-serif;
+    font-size: 21px;
+    font-weight: bold;
+    color: #4285f4;
+}
+
+.facebook-symbol {
+    font-family: Arial,sans-serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: #1877f2;
+}
+
+.account-note {
+    color: #87938c;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 18px 0 0;
+}
+
+/* Profile */
+
+#profileSection {
+    display: none;
+    text-align: center;
+}
+
+.profile-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,#064d32,#087a4b,#10a568);
+    color: white;
+    border-radius: 22px;
+    padding: 25px 17px 22px;
+    margin-bottom: 23px;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -60px;
+    top: -65px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+}
+
+.profile-photo-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 13px;
+}
+
+.profile-photo {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid rgba(255,255,255,.85);
+    background: #e5f4eb;
+    box-shadow: 0 5px 18px rgba(0,0,0,.15);
+}
+
+.profile-verified {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #16b978;
+    color: white;
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.profile-name {
+    position: relative;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.profile-email {
+    position: relative;
+    margin: 5px 0 0;
+    color: #d9eee2;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.profile-provider {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 6px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-active {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #d9ffeb;
+}
+
+.active-dot {
+    width: 8px;
+    height: 8px;
+    background: #5cffaa;
+    border-radius: 50%;
+}
+
+/* Information */
+
+.info-heading {
+    text-align: left;
+    margin: 22px 2px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #294b39;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f7faf8;
+    border: 1px solid #edf2ee;
+    border-radius: 15px;
+    padding: 13px;
+    text-align: left;
+    margin: 9px 0;
+}
+
+.info-icon {
+    width: 41px;
+    height: 41px;
+    min-width: 41px;
+    border-radius: 13px;
+    background: #e5f4eb;
+    color: #087346;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.info-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.info-label {
+    display: block;
+    color: #89958d;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.info-value {
+    display: block;
+    color: #294b39;
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.about-card {
+    background: #f7faf8;
+    border: 1px solid #edf2ee;
+    border-radius: 15px;
+    padding: 14px;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.about-title {
+    color: #89958d;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.about-value {
+    color: #294b39;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    word-break: break-word;
+}
+
+/* Settings button */
+
+.settings-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: linear-gradient(135deg,#075e3b,#0b8a55);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 5px 13px rgba(7,94,59,.15);
+}
+
+.settings-button:active {
+    transform: scale(.98);
+}
+
+.account-status {
+    min-height: 22px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #087346;
+    line-height: 1.6;
+}
+
+/* Footer */
+
+.account-footer {
+    text-align: center;
+    margin: 22px 0 0;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #087346;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 17px;
+    background: #e7f4eb;
+    border-radius: 30px;
+}
+
+.footer-brand {
+    margin-top: 16px;
+    color: #a0aaa3;
+    font-size: 11px;
+}
+
+@media(max-width:360px) {
+    .account-header {
+        padding: 23px 17px 80px;
+    }
+
+    .account-card {
+        padding: 19px 13px;
+    }
+
+    .profile-name {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="account-header">
+    <div class="header-content">
+        <div class="header-top">
+            <div class="header-icon">👤</div>
+            <div>
+                <h2 class="header-title">আমার প্রোফাইল</h2>
+                <p class="header-subtitle">
+                    Smart Pekua-তে আপনার ব্যক্তিগত পরিচয়
+                </p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="account-container">
+
+<section class="account-card">
+
+    <!-- Login Section -->
+
+    <div id="loginSection">
+
+        <div class="account-logo">SP</div>
+
+        <h3 class="login-title">
+            Smart Pekua-তে স্বাগতম
+        </h3>
+
+        <p class="account-description">
+            আপনার ব্যক্তিগত অ্যাকাউন্টে প্রবেশ করতে
+            নিচের যেকোনো একটি মাধ্যম বেছে নিন।
+        </p>
+
+        <button id="googleLoginBtn"
+                class="login-button"
+                type="button">
+            <span class="google-symbol">G</span>
+            Google দিয়ে চালিয়ে যান
+        </button>
+
+        <button id="facebookLoginBtn"
+                class="login-button"
+                type="button">
+            <span class="facebook-symbol">f</span>
+            Facebook দিয়ে চালিয়ে যান
+        </button>
+
+        <p class="account-note">
+            আপনার তথ্য নিরাপদ রাখতে Smart Pekua
+            প্রয়োজনীয় অ্যাকাউন্ট তথ্য সংরক্ষণ করে।
+            লগইন করার মাধ্যমে আপনি আমাদের
+            <a href="privacy.html" style="color:#087346;">
+                গোপনীয়তা নীতি
+            </a>
+            মেনে নিচ্ছেন।
+        </p>
+
+    </div>
+
+
+    <!-- Profile Section -->
+
+    <div id="profileSection">
+
+        <div class="profile-card">
+
+            <div class="profile-photo-wrap">
+
+                <img
+                    id="profilePhoto"
+                    class="profile-photo"
+                    src="assets/default-avatar.png"
+                    alt="Profile Photo"
+                >
+
+                <span class="profile-verified">✓</span>
+
+            </div>
+
+            <h3 id="profileName" class="profile-name">
+                ব্যবহারকারী
+            </h3>
+
+            <p id="profileEmail" class="profile-email"></p>
+
+            <span id="profileProvider" class="profile-provider">
+                Smart Pekua Account
+            </span>
+
+            <div class="profile-active">
+                <span class="active-dot"></span>
+                সক্রিয় অ্যাকাউন্ট
+            </div>
+
+        </div>
+
+
+        <h4 class="info-heading">👤 ব্যক্তিগত তথ্য</h4>
+
+        <div class="account-info">
+            <div class="info-icon">📱</div>
+            <div class="info-text">
+                <span class="info-label">মোবাইল নম্বর</span>
+                <span class="info-value" id="profilePhone">
+                    তথ্য যোগ করা হয়নি
+                </span>
+            </div>
+        </div>
+
+        <div class="account-info">
+            <div class="info-icon">🏘️</div>
+            <div class="info-text">
+                <span class="info-label">ইউনিয়ন</span>
+                <span class="info-value" id="profileUnion">
+                    তথ্য যোগ করা হয়নি
+                </span>
+            </div>
+        </div>
+
+        <div class="account-info">
+            <div class="info-icon">📍</div>
+            <div class="info-text">
+                <span class="info-label">গ্রাম / ঠিকানা</span>
+                <span class="info-value" id="profileAddress">
+                    তথ্য যোগ করা হয়নি
+                </span>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <div class="about-title">✍️ নিজের সম্পর্কে</div>
+            <div class="about-value" id="profileBio">
+                নিজের সম্পর্কে এখনো কিছু লেখা হয়নি।
+            </div>
+        </div>
+
+
+        <h4 class="info-heading">🛡️ অ্যাকাউন্টের তথ্য</h4>
+
+        <div class="account-info">
+            <div class="info-icon">👤</div>
+            <div class="info-text">
+                <span class="info-label">অ্যাকাউন্টের ধরন</span>
+                <span class="info-value">ব্যক্তিগত ব্যবহারকারী</span>
+            </div>
+        </div>
+
+        <div class="account-info">
+            <div class="info-icon">🔐</div>
+            <div class="info-text">
+                <span class="info-label">অ্যাকাউন্টের নিরাপত্তা</span>
+                <span class="info-value">লগইন সুরক্ষা সক্রিয়</span>
+            </div>
+        </div>
+
+        <div class="account-info">
+            <div class="info-icon">📅</div>
+            <div class="info-text">
+                <span class="info-label">অ্যাকাউন্ট তৈরির তারিখ</span>
+                <span class="info-value" id="profileCreatedAt">
+                    যাচাই করা হচ্ছে...
+                </span>
+            </div>
+        </div>
+
+        <div id="accountStatus" class="account-status"></div>
+
+        <a href="account-settings.html" class="settings-button">
+            ⚙️ অ্যাকাউন্ট সেটিংস
+        </a>
+
+    </div>
+
+</section>
+
+
+<div class="account-footer">
+
+    <a href="index.html" class="back-link">
+        ← Smart Pekua হোমপেজে ফিরে যান
+    </a>
+
+    <p class="footer-brand">
+        Smart Pekua • পেকুয়ার সকল তথ্য ও সেবা
+    </p>
+
+</div>
+
+</main>
+
+<script type="module" src="js/account.js"></script>
+
+</body>
+</html>

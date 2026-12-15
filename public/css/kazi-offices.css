@@ -1,0 +1,520 @@
+/* =========================================
+   SMART PEKUA
+   Kazi Offices
+========================================= */
+
+
+/* =========================================
+   Page
+========================================= */
+
+.kazi-offices-page {
+
+    padding-bottom: 105px;
+
+}
+
+
+/* =========================================
+   Search
+========================================= */
+
+.kazi-search-box {
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================================
+   Intro
+========================================= */
+
+.kazi-page-intro {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+    padding: 15px;
+
+    background: #F1F7FF;
+
+    border: 1px solid #E0EDFC;
+
+    border-radius: 17px;
+
+}
+
+
+.kazi-intro-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #E3F2FD;
+
+    border-radius: 14px;
+
+    font-size: 25px;
+
+}
+
+
+.kazi-page-intro h2 {
+
+    margin: 0 0 3px;
+
+    color: #1E88E5;
+
+    font-size: 17px;
+
+}
+
+
+.kazi-page-intro p {
+
+    margin: 0;
+
+    color: #666;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   List
+========================================= */
+
+.kazi-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+/* =========================================
+   Kazi Card
+========================================= */
+
+.kazi-card {
+
+    position: relative;
+
+    background: #fff;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 19px;
+
+    padding: 15px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .06);
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+   Card Top
+========================================= */
+
+.kazi-card-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+}
+
+
+.kazi-office-image {
+
+    width: 72px;
+
+    height: 72px;
+
+    min-width: 72px;
+
+    object-fit: cover;
+
+    border-radius: 16px;
+
+    background: #f3f3f3;
+
+}
+
+
+.kazi-card-info {
+
+    min-width: 0;
+
+    flex: 1;
+
+}
+
+
+.kazi-card-info h2 {
+
+    margin: 2px 0 6px;
+
+    color: #222;
+
+    font-size: 17px;
+
+    line-height: 1.35;
+
+}
+
+
+.kazi-name {
+
+    margin: 0 0 6px;
+
+    color: #555;
+
+    font-size: 12px;
+
+}
+
+
+.kazi-type {
+
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 8px;
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   Favorite
+========================================= */
+
+.kazi-favorite-btn {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 12px;
+
+    width: 34px;
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f7f7f7;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   Details
+========================================= */
+
+.kazi-details {
+
+    margin-top: 14px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #eeeeee;
+
+}
+
+
+.kazi-detail-row {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+    color: #555;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+.kazi-detail-row:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.kazi-detail-icon {
+
+    width: 20px;
+
+    min-width: 20px;
+
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.kazi-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr;
+
+    gap: 7px;
+
+    margin-top: 15px;
+
+}
+
+
+.kazi-buttons a {
+
+    min-height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    padding: 8px 5px;
+
+    border-radius: 11px;
+
+    text-decoration: none !important;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.kazi-call-btn {
+
+    background: #E8F5E9;
+
+    color: #2E7D32;
+
+}
+
+
+.kazi-map-btn {
+
+    background: #FFF3E0;
+
+    color: #EF6C00;
+
+}
+
+
+.kazi-details-btn {
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+}
+
+
+/* =========================================
+   Loading
+========================================= */
+
+.kazi-loading {
+
+    padding: 35px 15px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   Empty
+========================================= */
+
+.kazi-empty {
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 18px;
+
+}
+
+
+.kazi-empty-icon {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.kazi-empty h3 {
+
+    margin: 0 0 6px;
+
+    color: #333;
+
+    font-size: 16px;
+
+}
+
+
+.kazi-empty p {
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   Very Small Screen
+========================================= */
+
+@media (max-width: 380px) {
+
+    .kazi-card {
+
+        padding: 13px;
+
+        border-radius: 17px;
+
+    }
+
+
+    .kazi-office-image {
+
+        width: 62px;
+
+        height: 62px;
+
+        min-width: 62px;
+
+        border-radius: 14px;
+
+    }
+
+
+    .kazi-card-info h2 {
+
+        font-size: 15px;
+
+    }
+
+
+    .kazi-name {
+
+        font-size: 11px;
+
+    }
+
+
+    .kazi-buttons {
+
+        gap: 5px;
+
+    }
+
+
+    .kazi-buttons a {
+
+        font-size: 10px;
+
+        min-height: 38px;
+
+    }
+
+}
+
+
+/* =========================================
+   Larger Screen
+========================================= */
+
+@media (min-width: 600px) {
+
+    .kazi-offices-page {
+
+        max-width: 650px;
+
+        margin: 0 auto;
+
+    }
+
+}

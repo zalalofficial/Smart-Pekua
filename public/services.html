@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>সকল সেবা - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+<body class="services-page">
+
+<header class="page-header">
+    <a href="index.html">←</a>
+    <h1>📂 সকল সেবা</h1>
+</header>
+
+<div class="page-content">
+
+<input type="text" id="searchService" class="search-box" placeholder="🔍 সেবা খুঁজুন...">
+
+<div class="container">
+
+<a href="upazila-details.html"
+   class="card"
+   data-name="উপজেলা"
+   data-favorite-id="upazila"
+   data-favorite-name="উপজেলা"
+   data-favorite-icon="🏛️">
+
+    <button
+        class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+
+        ☆
+
+    </button>
+
+    <div class="icon">🏛️</div>
+
+    <h3>উপজেলা</h3>
+
+</a>
+
+<a href="union.html"
+   class="card"
+   data-name="ইউনিয়ন পরিষদ"
+   data-favorite-id="union"
+   data-favorite-name="ইউনিয়ন পরিষদ"
+   data-favorite-icon="🏘️">
+
+    <button
+        class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+
+        ☆
+
+    </button>
+
+    <div class="icon">🏘️</div>
+
+    <h3>ইউনিয়ন পরিষদ</h3>
+
+</a>
+
+<!-- হাসপাতাল -->
+<a href="hospitals.html"
+   class="card reveal-card"
+   data-name="হাসপাতাল"
+   data-favorite-id="hospitals"
+   data-favorite-name="হাসপাতাল"
+   data-favorite-icon="🏥">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🏥</div>
+    <h3>হাসপাতাল</h3>
+
+</a>
+
+
+<!-- ডাক্তার -->
+<a href="doctors.html"
+   class="card reveal-card"
+   data-name="ডাক্তার"
+   data-favorite-id="doctors"
+   data-favorite-name="ডাক্তার"
+   data-favorite-icon="👨‍⚕️">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">👨‍⚕️</div>
+    <h3>ডাক্তার</h3>
+
+</a>
+
+
+<!-- অ্যাম্বুলেন্স -->
+<a href="ambulances.html"
+   class="card reveal-card"
+   data-name="অ্যাম্বুলেন্স"
+   data-favorite-id="ambulances"
+   data-favorite-name="অ্যাম্বুলেন্স"
+   data-favorite-icon="🚑">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🚑</div>
+    <h3>অ্যাম্বুলেন্স</h3>
+
+</a>
+
+
+<!-- রক্তদাতা -->
+<a href="blood-donors.html"
+   class="card reveal-card"
+   data-name="রক্তদাতা"
+   data-favorite-id="blood-donors"
+   data-favorite-name="রক্তদাতা"
+   data-favorite-icon="🩸">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🩸</div>
+    <h3>রক্তদাতা</h3>
+
+</a>
+
+
+<!-- থানা - পুলিশ -->
+<a href="police.html"
+   class="card reveal-card"
+   data-name="থানা পুলিশ"
+   data-favorite-id="police"
+   data-favorite-name="থানা - পুলিশ"
+   data-favorite-icon="👮">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">👮</div>
+    <h3>থানা - পুলিশ</h3>
+
+</a>
+
+
+<!-- ফায়ার সার্ভিস -->
+<a href="fire.html"
+   class="card reveal-card"
+   data-name="ফায়ার সার্ভিস"
+   data-favorite-id="fire"
+   data-favorite-name="ফায়ার সার্ভিস"
+   data-favorite-icon="🚒">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🚒</div>
+    <h3>ফায়ার সার্ভিস</h3>
+
+</a>
+  
+<!-- আইনজীবী -->
+<a href="lawyer.html"
+   class="card reveal-card"
+   data-name="আইনজীবী"
+   data-favorite-id="lawyer"
+   data-favorite-name="আইনজীবী"
+   data-favorite-icon="⚖️">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">⚖️</div>
+    <h3>আইনজীবী</h3>
+
+</a>
+
+
+<!-- কন্টেন্ট ক্রিয়েটর -->
+<a href="content-creators.html"
+   class="card reveal-card"
+   data-name="কন্টেন্ট ক্রিয়েটর"
+   data-favorite-id="content-creators"
+   data-favorite-name="কন্টেন্ট ক্রিয়েটর"
+   data-favorite-icon="🎥">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🎥</div>
+    <h3>কন্টেন্ট ক্রিয়েটর</h3>
+
+</a>
+
+
+<!-- পরীক্ষার ফলাফল -->
+<a href="exam-results.html"
+   class="card reveal-card"
+   data-name="পরীক্ষার ফলাফল"
+   data-favorite-id="exam-results"
+   data-favorite-name="পরীক্ষার ফলাফল"
+   data-favorite-icon="📊">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">📊</div>
+    <h3>পরীক্ষার ফলাফল</h3>
+
+</a>
+
+
+<!-- সাংবাদিক -->
+<a href="journalists.html"
+   class="card reveal-card"
+   data-name="সাংবাদিক"
+   data-favorite-id="journalists"
+   data-favorite-name="সাংবাদিক"
+   data-favorite-icon="📰">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">📰</div>
+    <h3>সাংবাদিক</h3>
+
+</a>
+
+
+<!-- শিক্ষা প্রতিষ্ঠান -->
+<a href="school.html"
+   class="card reveal-card"
+   data-name="শিক্ষা প্রতিষ্ঠান"
+   data-favorite-id="school"
+   data-favorite-name="শিক্ষা প্রতিষ্ঠান"
+   data-favorite-icon="🎓">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🎓</div>
+    <h3>শিক্ষা প্রতিষ্ঠান</h3>
+
+</a>
+
+
+<!-- পল্লী বিদ্যুৎ -->
+<a href="electricity.html"
+   class="card reveal-card"
+   data-name="পল্লী বিদ্যুৎ"
+   data-favorite-id="electricity"
+   data-favorite-name="পল্লী বিদ্যুৎ"
+   data-favorite-icon="💡">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">💡</div>
+    <h3>পল্লী বিদ্যুৎ</h3>
+
+</a>
+
+<!-- কাজী অফিস -->
+<a href="kazi-offices.html"
+   class="card reveal-card"
+   data-name="কাজী অফিস"
+   data-favorite-id="kazi-offices"
+   data-favorite-name="কাজী অফিস"
+   data-favorite-icon="⚖️">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">👩‍❤️‍👨</div>
+    <h3>কাজী অফিস</h3>
+
+</a>
+  
+<!-- হোটেল -->
+<a href="hotel.html"
+   class="card reveal-card"
+   data-name="হোটেল"
+   data-favorite-id="hotel"
+   data-favorite-name="হোটেল"
+   data-favorite-icon="🏨">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🏨</div>
+    <h3>হোটেল</h3>
+
+</a>
+
+
+<!-- বাস কাউন্টার -->
+<a href="bus.html"
+   class="card reveal-card"
+   data-name="বাস কাউন্টার"
+   data-favorite-id="bus"
+   data-favorite-name="বাস কাউন্টার"
+   data-favorite-icon="🚌">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🚌</div>
+    <h3>বাস কাউন্টার</h3>
+
+</a>
+
+
+<!-- খবর -->
+<a href="news.html"
+   class="card reveal-card"
+   data-name="খবর"
+   data-favorite-id="news"
+   data-favorite-name="খবর"
+   data-favorite-icon="📰">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">📰</div>
+    <h3>খবর</h3>
+
+</a>
+
+  <!-- পেকুয়ার আঞ্চলিক গানের শিল্পী -->
+<a href="regional-singers.html"
+   class="card reveal-card"
+   data-name="পেকুয়ার আঞ্চলিক গানের শিল্পী"
+   data-favorite-id="regional-singers"
+   data-favorite-name="পেকুয়ার আঞ্চলিক গানের শিল্পী"
+   data-favorite-icon="🎤">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🎤</div>
+    <h3>আঞ্চলিক গানের শিল্পী</h3>
+
+</a>
+
+<!-- দর্শনীয় স্থান -->
+<a href="tourist.html"
+   class="card reveal-card"
+   data-name="দর্শনীয় স্থান"
+   data-favorite-id="tourist"
+   data-favorite-name="দর্শনীয় স্থান"
+   data-favorite-icon="📍">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">📍</div>
+    <h3>দর্শনীয় স্থান</h3>
+
+</a>
+
+  <!-- রেন্ট-এ কার -->
+<a href="rent-a-car.html"
+   class="card reveal-card"
+   data-name="রেন্ট-এ কার"
+   data-favorite-id="Rent-a Car"
+   data-favorite-name="রেন্ট-এ কার"
+   data-favorite-icon="🚗">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🚗</div>
+    <h3>রেন্ট-এ কার</h3>
+
+</a>
+
+
+<!-- জরুরি নম্বর -->
+<a href="emergency.html"
+   class="card reveal-card"
+   data-name="জরুরি নম্বর"
+   data-favorite-id="emergency"
+   data-favorite-name="জরুরি নম্বর"
+   data-favorite-icon="🚨">
+
+    <button class="service-favorite-btn"
+        onclick="event.preventDefault(); event.stopPropagation(); toggleServiceFavorite(this);">
+        ☆
+    </button>
+
+    <div class="icon">🚨</div>
+    <h3>জরুরি নম্বর</h3>
+
+</a>
+
+</div>
+
+</div>
+
+  <p id="noResult" style="display:none;text-align:center;">
+😔 কোনো সেবা পাওয়া যায়নি।
+</p>
+
+
+  <nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+    <div>🏠</div>
+    <span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+    <div>📂</div>
+    <span>সেবাসমূহ</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+    <div>⭐</div>
+    <span>ফেভারিট</span>
+</a>
+
+<a href="more.html" class="nav-item">
+    <div>☰</div>
+    <span>আরও</span>
+</a>
+
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".reveal-card");
+
+    if (!cards.length) return;
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+
+    cards.forEach(function (card, index) {
+
+        // প্রতি row-তে ২টা card হলে একই row-এর card দুটির delay কাছাকাছি থাকবে
+        const delay = (index % 2) * 0.10;
+
+        card.style.transitionDelay = delay + "s";
+
+        observer.observe(card);
+
+    });
+
+});
+</script>
+
+<script src="js/favorites.js"></script>
+<script src="js/script.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🩸 রক্তদাতা - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/blood-donors.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+<body>
+
+<header class="page-header">
+
+<a href="javascript:history.back()" class="back-btn">←</a>
+
+<h1>🩸 রক্তদাতা</h1>
+
+</header>
+
+<div class="page-content">
+
+<input
+type="text"
+id="donorSearch"
+class="search-box"
+placeholder="🔍 রক্তদাতা খুঁজুন...">
+
+  <div class="blood-filter">
+
+<button class="blood-btn active" data-group="all">সব</button>
+
+<button class="blood-btn" data-group="A+">A+</button>
+<button class="blood-btn" data-group="A-">A-</button>
+
+<button class="blood-btn" data-group="B+">B+</button>
+<button class="blood-btn" data-group="B-">B-</button>
+
+<button class="blood-btn" data-group="AB+">AB+</button>
+<button class="blood-btn" data-group="AB-">AB-</button>
+
+<button class="blood-btn" data-group="O+">O+</button>
+<button class="blood-btn" data-group="O-">O-</button>
+
+</div>
+  
+<div id="donorList"></div>
+
+</div>
+
+<script type="module" src="js/blood-donors.js"></script>
+
+  <nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+    <div>🏠</div>
+    <span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+    <div>📂</div>
+    <span>সেবাসমূহ</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+    <div>⭐</div>
+    <span>ফেভারিট</span>
+</a>
+
+<a href="more.html" class="nav-item">
+    <div>☰</div>
+    <span>আরও</span>
+</a>
+
+</nav>
+  <script src="js/theme.js"></script>
+  
+</body>
+
+</html>

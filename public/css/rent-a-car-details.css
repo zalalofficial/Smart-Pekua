@@ -1,0 +1,1165 @@
+/* =========================================================
+   SMART PEKUA
+   RENT A CAR DETAILS
+   Premium Responsive Mobile Design
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL BOX SIZING
+========================================================= */
+
+.rent-car-details-page,
+.rent-car-details-page *,
+.rent-car-details-page *::before,
+.rent-car-details-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
+.rent-car-details-page {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 18px;
+    padding-bottom: 100px;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   DETAILS CONTAINER
+========================================================= */
+
+.rent-car-details {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   MAIN CAR CARD
+========================================================= */
+
+.car-details-card {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(30, 136, 229, 0.10);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.09);
+
+    animation:
+        rentCarDetailsIn
+        0.45s
+        ease
+        both;
+}
+
+
+/* =========================================================
+   CAR IMAGE
+========================================================= */
+
+.car-details-image-box {
+    position: relative;
+
+    width: 100%;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #f5f7fa
+        );
+}
+
+
+.car-details-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    background: #f1f5f9;
+}
+
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
+
+.car-details-image-box::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 80px;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.22),
+            transparent
+        );
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.car-details-status {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.18);
+
+    backdrop-filter: blur(8px);
+}
+
+
+.car-details-status.available {
+    background:
+        rgba(46, 125, 50, 0.94);
+}
+
+
+.car-details-status.rented {
+    background:
+        rgba(198, 40, 40, 0.94);
+}
+
+
+/* =========================================================
+   CAR HEADER
+========================================================= */
+
+.car-details-header {
+    width: 100%;
+
+    padding: 20px 18px 16px;
+
+    text-align: center;
+}
+
+
+.car-details-name {
+    margin: 0 0 10px;
+
+    color: #17202a;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    line-height: 1.35;
+
+    word-break: break-word;
+}
+
+
+.car-details-type {
+    width: fit-content;
+    max-width: 100%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    margin: 0 auto;
+
+    padding: 7px 14px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #f5fbff
+        );
+
+    border: 1px solid rgba(
+        30,
+        136,
+        229,
+        0.12
+    );
+
+    color: #1565c0;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   INFORMATION AREA
+========================================================= */
+
+.car-details-info {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 0 18px 18px;
+}
+
+
+/* =========================================================
+   INFORMATION ITEM
+========================================================= */
+
+.detail-info-item {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fbff,
+            #ffffff
+        );
+
+    border: 1px solid rgba(
+        30,
+        136,
+        229,
+        0.08
+    );
+
+    box-shadow:
+        0 4px 13px rgba(
+            0,
+            0,
+            0,
+            0.045
+        );
+}
+
+
+/* =========================================================
+   INFORMATION ICON
+========================================================= */
+
+.detail-info-icon {
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #bbdefb
+        );
+
+    border: 1px solid rgba(
+        30,
+        136,
+        229,
+        0.10
+    );
+
+    font-size: 20px;
+
+    box-shadow:
+        0 3px 9px rgba(
+            30,
+            136,
+            229,
+            0.08
+        );
+}
+
+
+/* =========================================================
+   INFORMATION CONTENT
+========================================================= */
+
+.detail-info-content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.detail-info-content span {
+    color: #78909c;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.3;
+}
+
+
+.detail-info-content strong {
+    color: #263238;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.car-description-section {
+    width: calc(100% - 36px);
+
+    margin: 0 18px 20px;
+
+    padding: 16px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #ffffff
+        );
+
+    border: 1px solid rgba(
+        30,
+        136,
+        229,
+        0.08
+    );
+
+    box-shadow:
+        0 4px 13px rgba(
+            0,
+            0,
+            0,
+            0.035
+        );
+}
+
+
+.car-description-section h3 {
+    margin: 0 0 9px;
+
+    color: #1565c0;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+.car-description-section p {
+    margin: 0;
+
+    color: #607d8b;
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   ACTION AREA
+========================================================= */
+
+.car-details-actions {
+    width: 100%;
+
+    display: flex;
+    align-items: stretch;
+
+    gap: 10px;
+
+    padding: 0 18px 22px;
+}
+
+
+.details-call-btn,
+.details-map-btn {
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 10px;
+
+    border: 0;
+    border-radius: 14px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.details-call-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #43a047,
+            #2e7d32
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(
+            46,
+            125,
+            50,
+            0.22
+        );
+}
+
+
+.details-map-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #2196f3,
+            #1565c0
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(
+            21,
+            101,
+            192,
+            0.22
+        );
+}
+
+
+.details-call-btn:active,
+.details-map-btn:active {
+    transform: scale(0.97);
+}
+
+
+.details-call-btn.disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   BACK TO LIST
+========================================================= */
+
+.back-to-rent-car {
+    width: 100%;
+
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 18px;
+
+    padding: 11px 15px;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(
+        30,
+        136,
+        229,
+        0.12
+    );
+
+    color: #1565c0;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 16px rgba(
+            0,
+            0,
+            0,
+            0.06
+        );
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.back-to-rent-car:active {
+    transform: scale(0.98);
+
+    background: #e3f2fd;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.rent-car-details-loading {
+    width: 100%;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    color: #607d8b;
+
+    box-shadow:
+        0 7px 22px rgba(
+            0,
+            0,
+            0,
+            0.07
+        );
+}
+
+
+.details-loading-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 14px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #bbdefb
+        );
+
+    font-size: 35px;
+
+    animation:
+        rentCarLoadingPulse
+        1.2s
+        ease-in-out
+        infinite;
+}
+
+
+.rent-car-details-loading p {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   ERROR / MESSAGE
+========================================================= */
+
+.rent-car-details-message {
+    width: 100%;
+
+    margin-top: 5px;
+}
+
+
+.rent-car-details-error {
+    width: 100%;
+
+    padding: 38px 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7f7,
+            #ffffff
+        );
+
+    border: 1px solid #ffcdd2;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 7px 20px rgba(
+            198,
+            40,
+            40,
+            0.07
+        );
+}
+
+
+.details-error-icon {
+    margin-bottom: 8px;
+
+    font-size: 46px;
+}
+
+
+.rent-car-details-error h3 {
+    margin: 0 0 8px;
+
+    color: #c62828;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+
+.rent-car-details-error p {
+    margin: 0 0 18px;
+
+    color: #78909c;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.error-back-btn {
+    min-height: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e53935,
+            #c62828
+        );
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 13px rgba(
+            198,
+            40,
+            40,
+            0.20
+        );
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes rentCarDetailsIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes rentCarLoadingPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.08);
+
+        opacity: 0.72;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .rent-car-details-page {
+        padding: 14px;
+
+        padding-bottom: 95px;
+    }
+
+
+    .car-details-card {
+        border-radius: 20px;
+    }
+
+
+    .car-details-image-box {
+        height: 215px;
+    }
+
+
+    .car-details-status {
+        top: 11px;
+        right: 11px;
+
+        min-height: 31px;
+
+        padding: 6px 10px;
+
+        font-size: 11px;
+    }
+
+
+    .car-details-header {
+        padding: 17px 14px 14px;
+    }
+
+
+    .car-details-name {
+        font-size: 22px;
+    }
+
+
+    .car-details-type {
+        padding: 6px 12px;
+
+        font-size: 12px;
+    }
+
+
+    .car-details-info {
+        gap: 9px;
+
+        padding:
+            0
+            13px
+            15px;
+    }
+
+
+    .detail-info-item {
+        gap: 10px;
+
+        padding: 11px;
+
+        border-radius: 14px;
+    }
+
+
+    .detail-info-icon {
+        flex-basis: 40px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 18px;
+
+        border-radius: 11px;
+    }
+
+
+    .detail-info-content span {
+        font-size: 11px;
+    }
+
+
+    .detail-info-content strong {
+        font-size: 14px;
+    }
+
+
+    .car-description-section {
+        width: calc(100% - 26px);
+
+        margin:
+            0
+            13px
+            17px;
+
+        padding: 13px;
+
+        border-radius: 15px;
+    }
+
+
+    .car-description-section h3 {
+        font-size: 16px;
+    }
+
+
+    .car-description-section p {
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+
+
+    .car-details-actions {
+        gap: 8px;
+
+        padding:
+            0
+            13px
+            18px;
+    }
+
+
+    .details-call-btn,
+    .details-map-btn {
+        min-height: 47px;
+
+        padding: 10px 8px;
+
+        font-size: 14px;
+
+        border-radius: 13px;
+    }
+
+
+    .back-to-rent-car {
+        min-height: 47px;
+
+        margin-top: 14px;
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .rent-car-details-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+
+    .car-details-image-box {
+        height: 190px;
+    }
+
+
+    .car-details-name {
+        font-size: 20px;
+    }
+
+
+    .car-details-actions {
+        flex-direction: column;
+    }
+
+
+    .details-call-btn,
+    .details-map-btn {
+        width: 100%;
+
+        flex: none;
+    }
+
+
+    .detail-info-item {
+        padding: 10px;
+    }
+
+
+    .detail-info-icon {
+        flex-basis: 38px;
+
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark-mode .car-details-card,
+.dark-mode .car-details-card {
+    background: #1e1e1e;
+
+    border-color:
+        rgba(255, 255, 255, 0.07);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.35);
+}
+
+
+body.dark-mode .car-details-name,
+.dark-mode .car-details-name {
+    color: #f5f5f5;
+}
+
+
+body.dark-mode .car-details-type,
+.dark-mode .car-details-type {
+    background:
+        rgba(33, 150, 243, 0.15);
+
+    border-color:
+        rgba(144, 202, 249, 0.12);
+
+    color: #90caf9;
+}
+
+
+body.dark-mode .detail-info-item,
+.dark-mode .detail-info-item {
+    background:
+        linear-gradient(
+            135deg,
+            #252525,
+            #202020
+        );
+
+    border-color:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+body.dark-mode .detail-info-icon,
+.dark-mode .detail-info-icon {
+    background:
+        rgba(33, 150, 243, 0.15);
+
+    border-color:
+        rgba(144, 202, 249, 0.12);
+}
+
+
+body.dark-mode .detail-info-content span,
+.dark-mode .detail-info-content span {
+    color: #90a4ae;
+}
+
+
+body.dark-mode .detail-info-content strong,
+.dark-mode .detail-info-content strong {
+    color: #eeeeee;
+}
+
+
+body.dark-mode .car-description-section,
+.dark-mode .car-description-section {
+    background:
+        linear-gradient(
+            135deg,
+            #252525,
+            #202020
+        );
+
+    border-color:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+body.dark-mode .car-description-section h3,
+.dark-mode .car-description-section h3 {
+    color: #90caf9;
+}
+
+
+body.dark-mode .car-description-section p,
+.dark-mode .car-description-section p {
+    color: #b0bec5;
+}
+
+
+body.dark-mode .back-to-rent-car,
+.dark-mode .back-to-rent-car {
+    background: #1e1e1e;
+
+    border-color:
+        rgba(255, 255, 255, 0.08);
+
+    color: #90caf9;
+}
+
+
+body.dark-mode .rent-car-details-loading,
+.dark-mode .rent-car-details-loading {
+    background: #1e1e1e;
+
+    color: #b0bec5;
+}
+
+
+body.dark-mode .rent-car-details-error,
+.dark-mode .rent-car-details-error {
+    background:
+        linear-gradient(
+            135deg,
+            #2a1d1d,
+            #202020
+        );
+
+    border-color:
+        rgba(239, 83, 80, 0.20);
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .car-details-card {
+        animation: none;
+    }
+
+    .details-loading-icon {
+        animation: none;
+    }
+
+    .details-call-btn,
+    .details-map-btn,
+    .back-to-rent-car {
+        transition: none;
+    }
+}

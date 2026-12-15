@@ -1,0 +1,604 @@
+/* =========================================
+   SMART PEKUA
+   Regional Singer Details
+========================================= */
+
+
+/* ===== Page ===== */
+
+.regional-singer-details {
+    padding-bottom: 30px;
+}
+
+
+/* ===== Main Card ===== */
+
+.regional-singer-details-card {
+
+    background: #fff;
+
+    border-radius: 24px;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, .08);
+
+    overflow: hidden;
+}
+
+
+/* ===== Image ===== */
+
+.singer-details-image-box {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 280px;
+
+    background: #EAF4FF;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+
+.singer-details-image {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* Image fallback */
+
+.singer-details-image-icon {
+
+    display: none;
+
+    font-size: 65px;
+}
+
+
+.singer-details-image-box.no-image {
+
+    background: #EAF4FF;
+}
+
+
+.singer-details-image-box.no-image
+.singer-details-image-icon {
+
+    display: block;
+}
+
+
+/* ===== Information ===== */
+
+.singer-details-info {
+
+    width: 100%;
+}
+
+
+/* ===== Name ===== */
+
+.singer-details-name {
+
+    margin: 0 0 8px;
+
+    color: #1565C0;
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+
+/* ===== Area ===== */
+
+.singer-details-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #1976D2;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+
+/* ===== Description ===== */
+
+.singer-details-description {
+
+    background: #F7FAFD;
+
+    border-left: 4px solid #1E88E5;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    margin-top: 10px;
+
+    box-sizing: border-box;
+}
+
+
+.singer-details-description h3 {
+
+    margin: 0 0 7px;
+
+    color: #1565C0;
+
+    font-size: 17px;
+}
+
+
+.singer-details-description p {
+
+    margin: 0;
+
+    color: #555;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    white-space: pre-line;
+}
+
+
+/* ===== Social ===== */
+
+.singer-details-social {
+
+    margin-top: 20px;
+}
+
+
+.singer-details-social h3 {
+
+    margin: 0 0 12px;
+
+    color: #333;
+
+    font-size: 17px;
+}
+
+
+/* ===== Social Buttons ===== */
+
+.details-social-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+.details-social-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    box-sizing: border-box;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition: .2s ease;
+}
+
+
+.details-social-btn:active {
+
+    transform: scale(.95);
+}
+
+
+/* ===== Social Icon ===== */
+
+.social-btn-icon {
+
+    width: 23px;
+
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+
+/* ===== YouTube ===== */
+
+.youtube-btn {
+
+    background: #FF0000;
+
+    box-shadow:
+        0 4px 10px rgba(255, 0, 0, .18);
+}
+
+
+/* ===== Facebook ===== */
+
+.facebook-btn {
+
+    background: #1877F2;
+
+    box-shadow:
+        0 4px 10px rgba(24, 119, 242, .18);
+}
+
+
+/* ===== Loading ===== */
+
+.details-loading {
+
+    min-height: 250px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .06);
+
+    color: #777;
+
+    text-align: center;
+}
+
+
+.loading-icon {
+
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+
+.details-loading p {
+
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* ===== Error ===== */
+
+.singer-details-error {
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .06);
+}
+
+
+.error-icon {
+
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+
+.singer-details-error h3 {
+
+    margin: 0 0 8px;
+
+    color: #333;
+
+    font-size: 19px;
+}
+
+
+.singer-details-error p {
+
+    margin: 0 0 18px;
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+.error-back-btn {
+
+    border: none;
+
+    background: #1E88E5;
+
+    color: #fff;
+
+    padding: 11px 20px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 600px) {
+
+    .regional-singer-details-card {
+
+        padding: 14px;
+
+        border-radius: 20px;
+    }
+
+
+    .singer-details-image-box {
+
+        height: 240px;
+
+        border-radius: 17px;
+
+        margin-bottom: 17px;
+    }
+
+
+    .singer-details-name {
+
+        font-size: 23px;
+    }
+
+
+    .singer-details-area {
+
+        font-size: 13px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .singer-details-description {
+
+        padding: 13px;
+    }
+
+
+    .singer-details-description h3,
+    .singer-details-social h3 {
+
+        font-size: 16px;
+    }
+
+
+    .singer-details-description p {
+
+        font-size: 13px;
+
+        line-height: 1.75;
+    }
+
+
+    .details-social-buttons {
+
+        gap: 8px;
+    }
+
+
+    .details-social-btn {
+
+        min-height: 42px;
+
+        padding: 9px 14px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   Very Small Screens
+========================================= */
+
+@media (max-width: 360px) {
+
+    .singer-details-image-box {
+
+        height: 210px;
+    }
+
+
+    .singer-details-name {
+
+        font-size: 21px;
+    }
+
+
+    .details-social-btn {
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark-mode .regional-singer-details-card {
+
+    background: #1F1F1F;
+
+    box-shadow:
+        0 6px 22px rgba(0, 0, 0, .35);
+}
+
+
+/* Image */
+
+.dark-mode .singer-details-image-box {
+
+    background: #263238;
+}
+
+
+.dark-mode .singer-details-image-box.no-image {
+
+    background: #263238;
+}
+
+
+/* Name */
+
+.dark-mode .singer-details-name {
+
+    color: #64B5F6;
+}
+
+
+/* Area */
+
+.dark-mode .singer-details-area {
+
+    color: #64B5F6;
+}
+
+
+/* Description */
+
+.dark-mode .singer-details-description {
+
+    background: #18242B;
+
+    border-left-color: #42A5F5;
+}
+
+
+.dark-mode .singer-details-description h3 {
+
+    color: #64B5F6;
+}
+
+
+.dark-mode .singer-details-description p {
+
+    color: #D0D0D0;
+}
+
+
+/* Social Heading */
+
+.dark-mode .singer-details-social h3 {
+
+    color: #fff;
+}
+
+
+/* Loading */
+
+.dark-mode .details-loading {
+
+    background: #1F1F1F;
+
+    color: #aaa;
+}
+
+
+/* Error */
+
+.dark-mode .singer-details-error {
+
+    background: #1F1F1F;
+}
+
+
+.dark-mode .singer-details-error h3 {
+
+    color: #fff;
+}
+
+
+.dark-mode .singer-details-error p {
+
+    color: #aaa;
+}

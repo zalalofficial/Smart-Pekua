@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#1976D2">
+
+<title>☰ আরও - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/more.css">
+<link rel="stylesheet" href="css/animations.css">
+
+</head>
+
+<body>
+
+<header class="page-header">
+
+    <a href="javascript:history.back()" class="back-btn" aria-label="পেছনে যান">
+        ←
+    </a>
+
+    <h1>☰ আরও</h1>
+
+</header>
+
+<main class="page-content">
+
+<section class="welcome-card">
+
+    <div class="welcome-avatar">
+        <img src="images/logo.png" alt="Smart Pekua Logo">
+    </div>
+
+    <h2>স্বাগতম</h2>
+
+    <h3>Smart Pekua</h3>
+
+    <div class="app-version" id="appVersionBadge">
+        Version লোড হচ্ছে...
+    </div>
+
+    <p>আপনার ডিজিটাল পেকুয়া</p>
+
+    <div class="tagline">
+        🏛️ সকল সেবা এক অ্যাপে
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <a href="favorites.html" class="card">
+        <div class="icon">⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="#" class="card" id="recentBtn">
+        <div class="icon">🕘</div>
+        <span>সাম্প্রতিক</span>
+    </a>
+
+    <a href="emergency.html" class="dashboard-card" id="emergencyBtn">
+        <div class="icon">📢</div>
+        <span>জরুরি নম্বর</span>
+    </a>
+
+    <a href="#" class="dashboard-card" id="mapBtn">
+        <div class="icon">📍</div>
+        <span>মানচিত্র</span>
+    </a>
+
+    <a href="support.html" class="dashboard-card">
+        <div class="icon">💬</div>
+        <span>সহায়তা</span>
+    </a>
+
+    <a href="complaint.html" class="dashboard-card">
+        <div class="icon">📝</div>
+        <span>অভিযোগ</span>
+    </a>
+
+    <a href="#" class="dashboard-card" id="shareBtn">
+        <div class="icon">📤</div>
+        <span>অ্যাপ শেয়ার</span>
+    </a>
+
+    <a href="about.html" class="dashboard-card">
+        <div class="icon">ℹ️</div>
+        <span>আমাদের সম্পর্কে</span>
+    </a>
+
+    <a href="privacy.html" class="dashboard-card">
+        <div class="icon">🔒</div>
+        <span>প্রাইভেসি</span>
+    </a>
+
+    <a href="submit-info.html" class="dashboard-card">
+        <div class="icon">📤</div>
+        <span>তথ্য পাঠান</span>
+    </a>
+
+    <a href="#" class="dashboard-card" id="ratingBtn">
+        <div class="icon">⭐</div>
+        <span>রেটিং দিন</span>
+    </a>
+
+    <a href="contributors.html" class="dashboard-card">
+        <div class="icon">🤝</div>
+        <span>সার্বিক সহযোগিতায়</span>
+    </a>
+
+    <a href="settings.html" class="dashboard-card">
+        <div class="icon">⚙️</div>
+        <span>Settings</span>
+    </a>
+
+    <!-- Admin Login -->
+
+    <a href="admin/login.html" class="dashboard-card">
+        <div class="icon">🔐</div>
+        <span>অ্যাডমিন লগইন</span>
+    </a>
+
+    <!-- App Update -->
+
+    <div class="dashboard-card update-card"
+         id="updateBtn"
+         role="button"
+         tabindex="0">
+
+        <div class="icon">🔄</div>
+
+        <span>অ্যাপ আপডেট</span>
+
+        <small id="latestVersionLabel">
+            সর্বশেষ ভার্সন: লোড হচ্ছে...
+        </small>
+
+        <button type="button"
+                class="update-now-btn"
+                id="updateNowBtn">
+            🚀 Update Now
+        </button>
+
+    </div>
+
+</section>
+
+<section class="today-card">
+
+    <h2>📅 আজকের তথ্য</h2>
+
+    <div class="today-item">
+        🌦️ আবহাওয়া
+    </div>
+
+    <div class="today-item">
+        🕌 নামাজের সময়
+    </div>
+
+    <div class="today-item">
+        ⚡ জরুরি ঘোষণা
+    </div>
+
+    <div class="today-item">
+        🩸 জরুরি রক্তের প্রয়োজন
+    </div>
+
+</section>
+
+<footer class="app-footer">
+
+    <p id="footerAppVersion">
+        Version লোড হচ্ছে...
+    </p>
+
+    <p>© Smart Pekua</p>
+
+    <p>পেকুয়ার সকল তথ্য ও সেবা ❤️</p>
+
+</footer>
+
+</main>
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবাসমূহ</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="more.html" class="nav-item active">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+</nav>
+
+<script src="js/theme.js"></script>
+<script src="js/more.js"></script>
+<script type="module" src="js/app-version-public.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* ==========================
+   Doctor Details Page
+========================== */
+
+#doctorDetails{
+    max-width:750px;
+    margin:auto;
+}
+
+.doctor-details-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    margin:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.doctor-details-image{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    display:block;
+}
+
+.doctor-details-info{
+    padding:22px;
+}
+
+.doctor-details-name{
+    font-size:30px;
+    font-weight:bold;
+    color:#222;
+    margin-bottom:12px;
+    line-height:1.4;
+}
+
+.doctor-details-degree{
+    display:inline-block;
+    background:#EAF5FF;
+    color:#1976D2;
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.doctor-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.doctor-icon{
+    font-size:26px;
+    width:32px;
+    text-align:center;
+    flex-shrink:0;
+}
+
+.doctor-text b{
+    display:block;
+    color:#222;
+    margin-bottom:4px;
+}
+
+.doctor-text{
+    font-size:17px;
+    color:#555;
+    line-height:1.6;
+}
+
+.qualification-box{
+    background:#F7F8FA;
+    border-radius:16px;
+    padding:18px;
+    margin-top:18px;
+}
+
+.qualification-box h3{
+    margin:0 0 12px;
+    color:#1976D2;
+}
+
+.qualification-box ul{
+    margin:0;
+    padding-left:20px;
+}
+
+.qualification-box li{
+    margin-bottom:8px;
+    line-height:1.6;
+}
+
+.doctor-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+}
+
+.call-btn,
+.details-btn{
+
+    flex:1;
+
+    height:50px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    color:#fff;
+
+}
+
+.call-btn{
+    background:#2E7D32;
+}
+
+.details-btn{
+    background:#1976D2;
+}
+
+.call-btn.disabled{
+    background:#9E9E9E;
+    pointer-events:none;
+}
+
+@media(max-width:480px){
+
+.doctor-details-image{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    margin:30px auto 20px;
+    border:6px solid #EDF5FF;
+}
+
+.doctor-details-name{
+    font-size:24px;
+}
+
+.doctor-text{
+    font-size:15px;
+}
+
+.doctor-buttons{
+    flex-direction:column;
+}
+
+}
+.whatsapp-btn{
+
+background:#25D366;
+
+color:#fff;
+
+text-decoration:none;
+
+height:52px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:14px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+.map-btn{
+
+background:#FF9800;
+
+color:#fff;
+
+text-decoration:none;
+
+height:52px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:14px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}

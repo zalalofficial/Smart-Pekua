@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Management</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/admin-hospitals.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo" alt="Logo">
+
+<div>
+
+<h1>Hospital Management</h1>
+
+<p>Smart Pekua Admin Panel</p>
+
+</div>
+
+</div>
+
+<a href="dashboard.html" class="back-btn">
+
+← Dashboard
+
+</a>
+
+</header>
+
+<div class="page-container">
+
+<div class="top-actions">
+
+<input
+type="text"
+id="searchHospital"
+placeholder="🔍 হাসপাতাল খুঁজুন...">
+
+<a
+href="add-hospital.html"
+class="add-btn">
+
+➕ নতুন হাসপাতাল
+
+</a>
+
+</div>
+
+<div id="hospitalList" class="hospital-grid">
+
+<div class="loading">
+
+⏳ হাসপাতালের তালিকা লোড হচ্ছে...
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module" src="js/admin-hospitals.js"></script>
+
+</body>
+
+</html>

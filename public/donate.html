@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e3b">
+
+    <title>❤️ সহযোগিতা করুন - Smart Pekua</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/donate.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .donate-card .header-logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            border-radius: 13px;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+
+        .payment-group-title {
+            margin: 25px 16px 12px;
+            color: #075e3b;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .payment-card {
+            overflow: hidden;
+        }
+
+        .payment-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-bottom: 15px;
+        }
+
+        .payment-heading h3 {
+            margin: 0;
+        }
+
+        .wallet-placeholder {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #eaf7f0;
+            color: #075e3b;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .donate-number {
+            margin: 0 0 15px;
+            color: #075e3b;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-note {
+            margin: 12px 0 0;
+            color: #78857e;
+            font-size: 12px;
+        }
+
+        .payment-card .qr-box {
+            margin-top: 18px;
+        }
+
+        .payment-card .qr-box img {
+            width: 155px;
+        }
+
+        .thanks-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="donate-header">
+
+    <a href="support.html" class="back-btn">←</a>
+
+    <div class="header-content">
+        <h1>❤️ সহযোগিতা করুন</h1>
+        <p>আপনার সহযোগিতায় এগিয়ে যাবে Smart Pekua</p>
+    </div>
+
+</header>
+
+
+<main class="page-content donate-page">
+
+    <!-- INTRODUCTION -->
+
+    <section class="donate-card">
+
+        <img
+            src="images/logo.png"
+            class="header-logo"
+            alt="Smart Pekua">
+
+        <h2>Smart Pekua উন্নয়নে সহযোগিতা করুন</h2>
+
+        <p>
+            Smart Pekua সম্পূর্ণ বিনামূল্যে তৈরি করা হয়েছে।
+            আপনার সহযোগিতা অ্যাপের উন্নয়ন, তথ্য সংগ্রহ
+            এবং নিয়মিত আপডেটে সহায়তা করবে।
+        </p>
+
+    </section>
+
+
+    <!-- MOBILE FINANCIAL SERVICES -->
+
+    <h3 class="payment-group-title">
+        📱 মোবাইল ফাইন্যান্সিয়াল সার্ভিস
+    </h3>
+
+
+    <!-- BKASH -->
+
+    <section class="payment-card bkash-card">
+
+        <div class="payment-heading">
+            <img src="images/bkash.png" class="wallet-logo" alt="বিকাশ">
+            <h3>বিকাশ</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <div class="qr-box">
+            <img
+                src="images/payment/bkash-qr.png"
+                alt="বিকাশ QR Code"
+                onclick="openQR(this.src)">
+        </div>
+
+    </section>
+
+
+    <!-- NAGAD -->
+
+    <section class="payment-card nagad-card">
+
+        <div class="payment-heading">
+            <img src="images/nagad.png" class="wallet-logo" alt="নগদ">
+            <h3>নগদ</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <div class="qr-box">
+            <img
+                src="images/payment/nagad-qr.png"
+                alt="নগদ QR Code"
+                onclick="openQR(this.src)">
+        </div>
+
+    </section>
+
+
+    <!-- ROCKET -->
+
+    <section class="payment-card rocket-card">
+
+        <div class="payment-heading">
+            <img src="images/rocket.png" class="wallet-logo" alt="রকেট">
+            <h3>রকেট</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <div class="qr-box">
+            <img
+                src="images/payment/rocket-qr.png"
+                alt="রকেট QR Code"
+                onclick="openQR(this.src)">
+        </div>
+
+    </section>
+
+
+    <!-- UPAY -->
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <div class="wallet-placeholder">UP</div>
+            <h3>উপায় (Upay)</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <p class="payment-note">উপায় অ্যাকাউন্টে পেমেন্ট করুন</p>
+
+    </section>
+
+
+    <!-- OK WALLET -->
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <div class="wallet-placeholder">OK</div>
+            <h3>OK Wallet</h3>
+        </div>
+
+        <p class="donate-number">01846676077</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <p class="payment-note">OK Wallet অ্যাকাউন্টে পেমেন্ট করুন</p>
+
+    </section>
+
+
+    <!-- MCASH -->
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <div class="wallet-placeholder">mC</div>
+            <h3>mCash</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <p class="payment-note">mCash অ্যাকাউন্টে পেমেন্ট করুন</p>
+
+    </section>
+
+
+    <!-- BANKING SERVICES -->
+
+    <h3 class="payment-group-title">
+        🏦 ব্যাংকিং ও ডিজিটাল পেমেন্ট
+    </h3>
+
+
+    <!-- CELLFIN -->
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <div class="wallet-placeholder">CF</div>
+            <h3>CellFin</h3>
+        </div>
+
+        <p class="donate-number">01846676077</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <p class="payment-note">CellFin অ্যাকাউন্টে পেমেন্ট করুন</p>
+
+    </section>
+
+
+    <!-- RUPALI CASH -->
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <div class="wallet-placeholder">RC</div>
+            <h3>Rupali Cash</h3>
+        </div>
+
+        <p class="donate-number">01817193333</p>
+
+        <button type="button" class="copy-btn" onclick="copyNumber(this)">
+            📋 নম্বর কপি করুন
+        </button>
+
+        <p class="payment-note">Rupali Cash অ্যাকাউন্টে পেমেন্ট করুন</p>
+
+    </section>
+
+
+    <!-- THANK YOU -->
+
+    <section class="thanks-card">
+
+        <div class="thanks-icon">❤️</div>
+
+        <h3>ধন্যবাদ</h3>
+
+        <p>
+            আপনার প্রতিটি সহযোগিতা Smart Pekua-কে
+            আরও উন্নত করতে সাহায্য করবে।
+        </p>
+
+        <strong>
+            🤝 ভালোবাসা রইল
+            <br>
+            — Smart Pekua Team
+        </strong>
+
+    </section>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<!-- QR PREVIEW -->
+
+<div
+    id="qrPreview"
+    class="qr-preview"
+    onclick="closeQR()">
+
+    <img id="previewImage" alt="QR Preview">
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবাসমূহ</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="more.html" class="nav-item">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+</nav>
+
+
+<!-- SCRIPTS -->
+
+<script src="js/donate.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+</html>

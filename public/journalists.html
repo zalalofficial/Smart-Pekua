@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>সাংবাদিক - Smart Pekua</title>
+
+    <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Journalist CSS -->
+    <link rel="stylesheet" href="css/journalists.css">
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="page-header">
+
+        <a
+            href="services.html"
+            class="back-btn"
+            aria-label="ফিরে যান">
+            ←
+        </a>
+
+        <h1>সাংবাদিক</h1>
+
+    </>
+
+</header>
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<div class="journalist-search">
+
+    <input
+        type="text"
+        id="searchJournalist"
+        placeholder="🔍 সাংবাদিক খুঁজুন..."
+        autocomplete="off"
+    >
+
+</div>
+
+
+<!-- =========================
+     JOURNALIST LIST
+========================= -->
+
+<main class="journalists-container">
+
+    <div id="journalistsList" class="journalists-grid">
+
+        <!-- Firestore data will appear here -->
+
+        <div class="loading-message">
+            সাংবাদিকদের তথ্য লোড হচ্ছে...
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     FIREBASE / JAVASCRIPT
+========================= -->
+
+<script type="module" src="js/journalists.js"></script>
+<script src="js/theme.js"></script>
+  
+</body>
+</html>

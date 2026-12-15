@@ -1,0 +1,699 @@
+/* ==========================
+   SMART PEKUA
+   Notice Details CSS
+========================== */
+
+
+/* ==========================
+   Page
+========================== */
+
+.notice-details-page{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:0 auto;
+
+    box-sizing:border-box;
+
+    padding:20px 15px 100px;
+
+}
+
+
+/* ==========================
+   Header
+========================== */
+
+.notice-details-header{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    width:100%;
+
+    box-sizing:border-box;
+
+    padding:12px 15px;
+
+    background:#ffffff;
+
+    border-bottom:1px solid #e8e8e8;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.06);
+
+}
+
+
+.notice-back-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:42px;
+
+    height:42px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+    text-decoration:none;
+
+    font-size:28px;
+
+    line-height:1;
+
+    transition:.2s;
+
+}
+
+
+.notice-back-btn:active{
+
+    transform:scale(.92);
+
+}
+
+
+.notice-header-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+.notice-header-icon{
+
+    font-size:25px;
+
+}
+
+
+.notice-header-title h1{
+
+    margin:0;
+
+    font-size:19px;
+
+    color:#222;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+.notice-share-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:42px;
+
+    height:42px;
+
+    flex-shrink:0;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.notice-share-btn:active{
+
+    transform:scale(.92);
+
+}
+
+
+
+/* ==========================
+   Loading
+========================== */
+
+.notice-details-loading{
+
+    padding:80px 20px;
+
+    text-align:center;
+
+    color:#777;
+
+}
+
+
+.loading-icon{
+
+    font-size:45px;
+
+    margin-bottom:12px;
+
+}
+
+
+.notice-details-loading p{
+
+    margin:0;
+
+    font-size:16px;
+
+}
+
+
+
+/* ==========================
+   Error
+========================== */
+
+.notice-details-error{
+
+    margin-top:30px;
+
+    padding:45px 20px;
+
+    text-align:center;
+
+    background:#fff;
+
+    border:1px solid #eee;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.06);
+
+}
+
+
+.error-icon{
+
+    font-size:45px;
+
+    margin-bottom:10px;
+
+}
+
+
+.notice-details-error h2{
+
+    margin:0 0 8px;
+
+    font-size:20px;
+
+    color:#333;
+
+}
+
+
+.notice-details-error p{
+
+    margin:0 0 22px;
+
+    color:#777;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+.back-to-notices-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:11px 18px;
+
+    background:#1E88E5;
+
+    color:#fff;
+
+    border-radius:9px;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+
+/* ==========================
+   Notice Card
+========================== */
+
+.notice-details-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-sizing:border-box;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,.07);
+
+    border:1px solid #e8e8e8;
+
+}
+
+
+
+/* ==========================
+   Top
+========================== */
+
+.notice-details-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+}
+
+
+.notice-details-category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+
+.notice-details-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+
+/* ==========================
+   Title
+========================== */
+
+.notice-details-title{
+
+    margin:0 0 10px;
+
+    color:#222;
+
+    font-size:25px;
+
+    line-height:1.5;
+
+    word-break:break-word;
+
+}
+
+
+
+/* ==========================
+   Date
+========================== */
+
+.notice-details-date{
+
+    margin-bottom:20px;
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+
+
+/* ==========================
+   Image
+========================== */
+
+.notice-details-image-wrapper{
+
+    width:100%;
+
+    margin-bottom:22px;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+    background:#f5f5f5;
+
+}
+
+
+.notice-details-image{
+
+    display:block;
+
+    width:100%;
+
+    max-height:500px;
+
+    object-fit:cover;
+
+}
+
+
+
+/* ==========================
+   Body
+========================== */
+
+.notice-details-body{
+
+    padding:5px 0;
+
+}
+
+
+.notice-body-label{
+
+    margin-bottom:12px;
+
+    padding-bottom:10px;
+
+    border-bottom:1px solid #eee;
+
+    color:#333;
+
+    font-size:17px;
+
+    font-weight:600;
+
+}
+
+
+.notice-description{
+
+    color:#444;
+
+    font-size:16px;
+
+    line-height:2;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+}
+
+
+
+/* ==========================
+   Footer
+========================== */
+
+.notice-details-footer{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:28px;
+
+    padding-top:20px;
+
+    border-top:1px solid #eee;
+
+}
+
+
+.share-notice-btn,
+.all-notices-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:44px;
+
+    padding:10px 16px;
+
+    box-sizing:border-box;
+
+    border-radius:9px;
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+}
+
+
+.share-notice-btn{
+
+    border:0;
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+}
+
+
+.all-notices-btn{
+
+    background:#1E88E5;
+
+    color:#fff;
+
+}
+
+
+.share-notice-btn:active,
+.all-notices-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:600px){
+
+    .notice-details-header{
+
+        padding:10px 12px;
+
+    }
+
+
+    .notice-back-btn,
+    .notice-share-btn{
+
+        width:38px;
+
+        height:38px;
+
+    }
+
+
+    .notice-header-title h1{
+
+        font-size:16px;
+
+    }
+
+
+    .notice-header-icon{
+
+        font-size:21px;
+
+    }
+
+
+    .notice-details-page{
+
+        padding:15px 12px 90px;
+
+    }
+
+
+    .notice-details-card{
+
+        padding:16px;
+
+        border-radius:16px;
+
+    }
+
+
+    .notice-details-title{
+
+        font-size:21px;
+
+        line-height:1.45;
+
+    }
+
+
+    .notice-description{
+
+        font-size:15px;
+
+        line-height:1.9;
+
+    }
+
+
+    .notice-details-image{
+
+        max-height:400px;
+
+    }
+
+
+    .notice-details-footer{
+
+        flex-direction:column;
+
+    }
+
+
+    .share-notice-btn,
+    .all-notices-btn{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* ==========================
+   Small Mobile
+========================== */
+
+@media(max-width:380px){
+
+    .notice-details-title{
+
+        font-size:19px;
+
+    }
+
+
+    .notice-details-category,
+    .notice-details-status{
+
+        font-size:10px;
+
+        padding:5px 8px;
+
+    }
+
+
+    .notice-details-date{
+
+        font-size:12px;
+
+    }
+
+}

@@ -1,0 +1,14 @@
+
+{
+  "latest": "1.0.6",
+  "versionCode": 7,
+  "minimum": "1.0.0",
+  "minimumVersionCode": 1,
+  "force": false,
+  "apkUrl": "https://github.com/zalalofficial/Smart-Pekua/releases/download/v1.0.6/Smart.Pekua.apk",
+  "notes": [
+    "Smart Pekua অ্যাপে AI যুক্ত করা হয়েছে 😍",
+    "আপনার প্রয়োজনীয় যেকোনো তথ্য AI কে জিজ্ঞাসা করলে মুহুর্তেই জানিয়ে দিবে",
+    "আপডেট পছন্দ হলে এডমিন কে মেসেজের মাধ্যমে মতামত জানাতে পারেন"
+  ]
+}

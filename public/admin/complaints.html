@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>অভিযোগ করুন - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/complaint.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+<body>
+
+<header class="page-header">
+
+<a href="javascript:history.back()" class="back-btn">←</a>
+
+<h1>⚠️ অভিযোগ করুন</h1>
+
+</header>
+
+<div class="page-content">
+
+<div class="complaint-card">
+
+<div class="welcome-box">
+
+<h2>💬 আপনার অভিযোগ জানান</h2>
+
+<p>
+
+Smart Pekua-এর সেবা উন্নত করতে আপনার অভিযোগ ও মতামত আমাদের জন্য গুরুত্বপূর্ণ।
+
+</p>
+
+</div>
+
+<form id="complaintForm">
+
+<div class="form-group">
+
+<label>👤 আপনার নাম</label>
+
+<input
+type="text"
+id="name"
+placeholder="আপনার নাম লিখুন"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>📱 মোবাইল নম্বর</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="01XXXXXXXXX"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>📧 ইমেইল (ঐচ্ছিক)</label>
+
+<input
+type="email"
+id="email"
+placeholder="example@gmail.com">
+
+</div>
+
+<div class="form-group">
+
+<label>📍 ইউনিয়ন</label>
+
+<select id="union">
+
+<option value="">নির্বাচন করুন</option>
+
+<option>পেকুয়া সদর</option>
+<option>রাজাখালী</option>
+<option>বারবাকিয়া</option>
+<option>মগনামা</option>
+<option>টৈটং</option>
+<option>উজানটিয়া</option>
+<option>শিলখালী</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>📂 অভিযোগের ধরন</label>
+
+<select id="type" required>
+
+<option value="">নির্বাচন করুন</option>
+
+<option>হাসপাতাল</option>
+
+<option>ডাক্তার</option>
+
+<option>অ্যাম্বুলেন্স</option>
+
+<option>রক্তদাতা</option>
+
+<option>উপজেলা</option>
+
+<option>ইউনিয়ন পরিষদ</option>
+
+<option>অ্যাপ সংক্রান্ত</option>
+
+<option>অন্যান্য</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>📝 বিষয়</label>
+
+<input
+type="text"
+id="subject"
+placeholder="অভিযোগের বিষয়"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>💬 বিস্তারিত অভিযোগ</label>
+
+<textarea
+id="message"
+rows="6"
+placeholder="আপনার অভিযোগ বিস্তারিত লিখুন..."
+required></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>📷 ছবি সংযুক্ত করুন (ঐচ্ছিক)</label>
+
+<input
+type="file"
+id="photo"
+accept="image/*">
+
+</div>
+
+<button
+type="submit"
+class="submit-btn">
+
+📨 অভিযোগ জমা দিন
+
+</button>
+
+</form>
+
+<div id="successBox" class="success-box" style="display:none;">
+
+✅
+
+<h3>ধন্যবাদ!</h3>
+
+<p>
+
+আপনার অভিযোগ সফলভাবে জমা হয়েছে।
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+<div>🏠</div>
+<span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+<div>📂</div>
+<span>সেবা</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+<div>⭐</div>
+<span>প্রিয়</span>
+</a>
+
+<a href="more.html" class="nav-item">
+<div>☰</div>
+<span>আরও</span>
+</a>
+
+</nav>
+
+<script type="module" src="js/complaint.js"></script>
+<script src="js/theme.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin verification
+    function isAdmin() {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/admins/$(request.auth.uid)
+        ).data.role == "admin";
+    }
+
+    match /admins/{userId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // User profiles
+    match /user_profiles/{userId} {
+
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == userId;
+      }
+
+      function validProfile() {
+        return request.resource.data.keys().hasAll([
+          "uid", "displayName", "email",
+          "photoURL", "provider", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid", "displayName", "email",
+          "photoURL", "provider", "updatedAt"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.photoURL is string
+        && request.resource.data.photoURL.size() <= 2048
+        && request.resource.data.provider in [
+          "google.com", "facebook.com"
+        ]
+        && request.resource.data.updatedAt == request.time;
+      }
+
+      allow read: if isOwner() || isAdmin();
+      allow create, update: if isOwner() && validProfile();
+      allow delete: if false;
+    }
+
+    // Account deletion requests
+    match /account_deletion_requests/{userId} {
+
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == userId;
+      }
+
+      function validDeletionRequest() {
+        return request.resource.data.keys().hasAll([
+          "uid", "displayName", "email", "photoURL",
+          "provider", "status", "requestedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid", "displayName", "email", "photoURL",
+          "provider", "status", "requestedAt"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.photoURL is string
+        && request.resource.data.photoURL.size() <= 2048
+        && request.resource.data.provider in [
+          "google.com", "facebook.com"
+        ]
+        && request.resource.data.status == "pending"
+        && request.resource.data.requestedAt == request.time;
+      }
+
+      allow read: if isOwner() || isAdmin();
+      allow create: if isOwner() && validDeletionRequest();
+      allow update, delete: if false;
+    }
+
+    // App version
+    match /app_settings/version {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Public app data
+    match /blood_donors/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /hospitals/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /doctors/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /rent_a_cars/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /content_creators/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /regional_singers/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /journalists/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /notices/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /advertisements/{document} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /upazila/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /submissions/{document} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /complaints/{document} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /ambulances/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Other collections: admin only
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

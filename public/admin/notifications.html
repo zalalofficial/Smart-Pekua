@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification Center | Smart Pekua</title>
+<link rel="stylesheet" href="css/dashboard.css">
+
+<style>
+*{box-sizing:border-box}
+
+.push-wrap{
+max-width:900px;
+margin:24px auto;
+padding:0 15px 40px;
+}
+
+.push-card{
+background:#fff;
+padding:22px;
+border-radius:16px;
+box-shadow:0 4px 18px rgba(0,0,0,.07);
+margin-bottom:22px;
+}
+
+.push-heading{
+font-size:22px;
+font-weight:700;
+color:#075e3b;
+margin:0 0 8px;
+}
+
+.push-subtitle{
+color:#666;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.form-group{margin-bottom:17px}
+
+.form-group label{
+display:block;
+font-weight:600;
+margin-bottom:7px;
+color:#333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:12px 13px;
+border:1px solid #d5ded9;
+border-radius:9px;
+font-size:15px;
+font-family:inherit;
+outline:none;
+background:#fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+border-color:#0b7a4b;
+box-shadow:0 0 0 3px rgba(11,122,75,.1);
+}
+
+.form-group textarea{
+min-height:105px;
+resize:vertical;
+}
+
+.category-info{
+background:#eaf6ef;
+border-left:4px solid #0b7a4b;
+padding:12px;
+border-radius:8px;
+font-size:14px;
+color:#285b40;
+margin:14px 0 20px;
+}
+
+.category-fields{
+display:block;
+background:#f7faf8;
+border:1px solid #e1ebe5;
+padding:17px;
+border-radius:12px;
+margin:15px 0;
+animation:fieldIn .3s ease;
+}
+
+.category-fields[hidden]{
+display:none;
+}
+
+.category-fields h3{
+font-size:17px;
+color:#075e3b;
+margin:0 0 15px;
+}
+
+@keyframes fieldIn{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.form-note{
+font-size:12px;
+color:#777;
+margin-top:5px;
+}
+
+.push-submit{
+width:100%;
+padding:14px;
+border:0;
+border-radius:10px;
+background:#075e3b;
+color:#fff;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+.push-submit:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.push-status{
+margin-top:14px;
+padding:12px;
+border-radius:9px;
+font-size:14px;
+}
+
+.history-heading{
+font-size:20px;
+font-weight:700;
+color:#075e3b;
+margin-bottom:15px;
+}
+
+@media(max-width:600px){
+.push-card{padding:16px}
+.push-heading{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="push-wrap">
+
+<div class="push-card">
+
+<h2 class="push-heading">🔔 নোটিফিকেশন সেন্টার</h2>
+<p class="push-subtitle">
+Smart Pekua অ্যাপের ব্যবহারকারীদের জন্য নোটিফিকেশন তৈরি ও পাঠান।
+</p>
+
+<form id="pushForm">
+
+<div class="form-group">
+<label for="pushType">নোটিফিকেশনের ধরন নির্বাচন করুন</label>
+
+<select id="pushType" required>
+<option value="general">📢 সাধারণ নোটিশ</option>
+<option value="emergency">🚨 জরুরি বার্তা</option>
+<option value="lost_found">🔎 হারানো / পাওয়া</option>
+<option value="blood_request">🩸 রক্তের আবেদন</option>
+<option value="app_update">📲 অ্যাপ আপডেট</option>
+<option value="awareness">💡 জনসচেতনতামূলক বার্তা</option>
+<option value="other">📌 অন্যান্য</option>
+</select>
+</div>
+
+<div class="category-info">
+<strong id="categoryTitle">সাধারণ নোটিশ</strong>
+<div id="categoryDescription">
+সবার জন্য সাধারণ ঘোষণা বা গুরুত্বপূর্ণ তথ্য পাঠান।
+</div>
+</div>
+
+<!-- Blood request fields -->
+<div class="category-fields" id="bloodFields">
+
+<h3>🩸 রক্তের আবেদনের তথ্য</h3>
+
+<div class="form-group">
+<label for="bloodGroup">রক্তের গ্রুপ</label>
+<select id="bloodGroup">
+<option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="bloodUnits">কত ব্যাগ রক্ত প্রয়োজন?</label>
+<input type="number" id="bloodUnits" min="1" placeholder="যেমন: ২">
+</div>
+
+<div class="form-group">
+<label for="patientName">রোগীর নাম</label>
+<input type="text" id="patientName" placeholder="রোগীর নাম">
+</div>
+
+<div class="form-group">
+<label for="hospitalName">হাসপাতালের নাম</label>
+<input type="text" id="hospitalName" placeholder="হাসপাতালের নাম">
+</div>
+
+<div class="form-group">
+<label for="contactPhone">যোগাযোগের মোবাইল নম্বর</label>
+<input type="tel" id="contactPhone" placeholder="01XXXXXXXXX">
+</div>
+
+</div>
+
+<!-- Emergency fields -->
+<div class="category-fields" id="emergencyFields">
+
+<h3>🚨 জরুরি বার্তার তথ্য</h3>
+
+<div class="form-group">
+<label for="emergencyLocation">ঘটনাস্থল / অবস্থান</label>
+<input type="text" id="emergencyLocation" placeholder="ঘটনাস্থল বা এলাকার নাম">
+</div>
+
+<div class="form-group">
+<label for="emergencyContact">যোগাযোগের নম্বর</label>
+<input type="tel" id="emergencyContact" placeholder="01XXXXXXXXX">
+</div>
+
+</div>
+
+<!-- Lost and found fields -->
+<div class="category-fields" id="lostFoundFields">
+
+<h3>🔎 হারানো / পাওয়া সংক্রান্ত তথ্য</h3>
+
+<div class="form-group">
+<label for="lostFoundStatus">নোটিশের ধরন</label>
+<select id="lostFoundStatus">
+<option value="">নির্বাচন করুন</option>
+<option value="হারানো">হারানো হয়েছে</option>
+<option value="পাওয়া গেছে">পাওয়া গেছে</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="lostFoundItem">কী হারিয়েছে / পাওয়া গেছে?</label>
+<input type="text" id="lostFoundItem" placeholder="যেমন: মোবাইল, মানিব্যাগ, পরিচয়পত্র">
+</div>
+
+<div class="form-group">
+<label for="lostFoundLocation">স্থান</label>
+<input type="text" id="lostFoundLocation" placeholder="যে স্থানে হারিয়েছে বা পাওয়া গেছে">
+</div>
+
+<div class="form-group">
+<label for="lostFoundContact">যোগাযোগের নম্বর</label>
+<input type="tel" id="lostFoundContact" placeholder="01XXXXXXXXX">
+</div>
+
+</div>
+
+<!-- App update fields -->
+<div class="category-fields" id="appUpdateFields">
+
+<h3>📲 অ্যাপ আপডেটের তথ্য</h3>
+
+<div class="form-group">
+<label for="appVersion">নতুন ভার্সন</label>
+<input type="text" id="appVersion" placeholder="যেমন: 1.0.9">
+</div>
+
+<div class="form-group">
+<label for="appUpdateNotes">আপডেটের বিবরণ</label>
+<textarea id="appUpdateNotes" placeholder="নতুন কী কী সুবিধা যুক্ত হয়েছে?"></textarea>
+</div>
+
+<div class="form-group">
+<label for="appUpdateLink">আপডেট ডাউনলোড লিংক</label>
+<input type="url" id="appUpdateLink" placeholder="https://example.com/update">
+<p class="form-note">ব্যবহারকারীকে আপডেট ডাউনলোড করার লিংকে পাঠানো হবে।</p>
+</div>
+
+</div>
+
+<!-- Common fields -->
+<div class="form-group">
+<label for="pushTitle">নোটিফিকেশনের শিরোনাম</label>
+<input
+type="text"
+id="pushTitle"
+maxlength="100"
+placeholder="নোটিফিকেশনের শিরোনাম লিখুন"
+required
+>
+</div>
+
+<div class="form-group">
+<label for="pushBody">বিস্তারিত বার্তা</label>
+<textarea
+id="pushBody"
+maxlength="2000"
+placeholder="নোটিফিকেশনের বিস্তারিত লিখুন..."
+required
+></textarea>
+</div>
+
+<div class="form-group">
+<label for="pushUrl">অতিরিক্ত লিংক (ঐচ্ছিক)</label>
+<input
+type="url"
+id="pushUrl"
+placeholder="https://example.com"
+>
+<p class="form-note">
+প্রয়োজনে ব্যবহারকারীকে অন্য কোনো পেজে পাঠানোর লিংক দিন।
+</p>
+</div>
+
+<button type="submit" id="sendPushBtn" class="push-submit">
+🔔 নোটিফিকেশন পাঠান
+</button>
+
+<div id="pushStatus" class="push-status"></div>
+
+</form>
+</div>
+
+<!-- Notification history -->
+<div class="push-card">
+
+<h3 class="history-heading">📋 নোটিফিকেশন ইতিহাস</h3>
+
+<button
+type="button"
+id="deleteAllNotificationsBtn"
+style="background:#dc3545;color:#fff;border:0;padding:10px 15px;border-radius:8px;margin-bottom:18px;cursor:pointer"
+>
+সব নোটিফিকেশন মুছুন
+</button>
+
+<div id="notificationHistory">
+<p>নোটিফিকেশন ইতিহাস লোড হচ্ছে...</p>
+</div>
+
+</div>
+
+</div>
+
+<script type="module" src="js/notifications.js"></script>
+
+</body>
+</html>

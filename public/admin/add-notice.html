@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>নতুন নোটিশ যোগ করুন - Smart Pekua</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Add Notice CSS -->
+<link rel="stylesheet" href="css/admin-header.css">
+<link rel="stylesheet" href="css/add-notice.css">
+
+  
+
+</head>
+
+
+<body>
+
+    <!-- ==========================
+         Header
+    ========================== -->
+
+<header class="admin-header">
+
+    <a
+        href="admin-notices.html"
+        class="admin-back-btn"
+        aria-label="Back">
+
+        ←
+
+    </a>
+
+
+    <div class="admin-header-content">
+
+        <div class="admin-header-icon">
+            ➕
+        </div>
+
+
+        <div class="admin-header-text">
+
+            <h1 class="admin-header-title">
+                নতুন নোটিশ
+            </h1>
+
+            <p class="admin-header-subtitle">
+                Smart Pekua Admin
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-header-right">
+
+        <span class="admin-badge">
+            ADMIN
+        </span>
+
+    </div>
+
+</header>
+
+
+    <!-- ==========================
+         Main Content
+    ========================== -->
+
+    <main class="page-content">
+
+
+        <div class="notice-form-container">
+
+
+            <div class="form-header">
+
+                <div class="form-icon">
+                    📢
+                </div>
+
+                <div>
+
+                    <h2>
+                        নতুন নোটিশ প্রকাশ করুন
+                    </h2>
+
+                    <p>
+                        নিচের তথ্যগুলো পূরণ করে নোটিশ প্রকাশ করুন।
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================
+                 Form
+            ========================== -->
+
+            <form id="noticeForm">
+
+
+                <!-- Title -->
+
+                <div class="form-group">
+
+                    <label for="noticeTitle">
+                        নোটিশের শিরোনাম
+                    </label>
+
+                    <input
+                        type="text"
+                        id="noticeTitle"
+                        name="title"
+                        placeholder="নোটিশের শিরোনাম লিখুন"
+                        required>
+
+                </div>
+
+
+                <!-- Category -->
+
+                <div class="form-group">
+
+                    <label for="noticeCategory">
+                        নোটিশের ধরন
+                    </label>
+
+                    <select
+                        id="noticeCategory"
+                        name="category"
+                        required>
+
+                        <option value="">
+                            -- নোটিশের ধরন নির্বাচন করুন --
+                        </option>
+
+                        <option value="সাধারণ">
+                            📢 সাধারণ
+                        </option>
+
+                        <option value="জরুরি">
+                            🚨 জরুরি
+                        </option>
+
+                        <option value="শিক্ষা">
+                            🎓 শিক্ষা
+                        </option>
+
+                        <option value="চাকরি">
+                            💼 চাকরি
+                        </option>
+
+                        <option value="পরীক্ষা">
+                            📝 পরীক্ষা
+                        </option>
+
+                        <option value="সরকারি">
+                            🏛️ সরকারি
+                        </option>
+
+                        <option value="অন্যান্য">
+                            📌 অন্যান্য
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="form-group">
+
+                    <label for="noticeDate">
+                        নোটিশের তারিখ
+                    </label>
+
+                    <input
+                        type="date"
+                        id="noticeDate"
+                        name="date"
+                        required>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group">
+
+                    <label for="noticeDescription">
+                        বিস্তারিত তথ্য
+                    </label>
+
+                    <textarea
+                        id="noticeDescription"
+                        name="description"
+                        rows="8"
+                        placeholder="নোটিশের বিস্তারিত তথ্য লিখুন..."
+                        required></textarea>
+
+                </div>
+
+
+                <!-- Image Path -->
+
+                <div class="form-group">
+
+                    <label for="noticeImage">
+                        ছবির Path
+                        <span>(ঐচ্ছিক)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="noticeImage"
+                        name="image"
+                        placeholder="যেমন: images/notices/notice1.jpg">
+
+                    <small>
+                        ছবি না থাকলে এই ঘরটি খালি রাখুন।
+                    </small>
+
+                </div>
+
+
+                <!-- Status -->
+
+                <div class="form-group">
+
+                    <label for="noticeStatus">
+                        প্রকাশের অবস্থা
+                    </label>
+
+                    <select
+                        id="noticeStatus"
+                        name="status"
+                        required>
+
+                        <option value="published">
+                            ✅ প্রকাশিত
+                        </option>
+
+                        <option value="draft">
+                            📝 Draft
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    id="saveNoticeBtn"
+                    class="save-notice-btn">
+
+                    📢 নোটিশ প্রকাশ করুন
+
+                </button>
+
+
+                <!-- Cancel -->
+
+                <a
+                    href="admin-notices.html"
+                    class="cancel-btn">
+
+                    বাতিল করুন
+
+                </a>
+
+
+                <!-- Message -->
+
+                <div
+                    id="formMessage"
+                    class="form-message">
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================
+         JavaScript
+    ========================== -->
+
+    <script
+        type="module"
+        src="js/add-notice.js">
+    </script>
+
+
+</body>
+
+</html>

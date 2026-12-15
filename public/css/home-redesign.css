@@ -1,0 +1,20 @@
+/* Smart Pekua Home Refresh — visual-only layer */
+:root{--sp-blue:#1676c5;--sp-navy:#082d52;--sp-bg:#f4f8fc;--sp-ink:#172b3f}
+body{background:var(--sp-bg)}
+.app-header{padding:16px 18px 18px;border-radius:0 0 28px 28px;background:linear-gradient(135deg,#1269b4 0%,#218fe0 58%,#42a6ed 100%);box-shadow:0 9px 24px rgba(12,75,132,.18)}
+.logo-box{width:60px;height:60px;border:2px solid rgba(255,255,255,.75);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.title-box h1{font-weight:850;letter-spacing:-.4px;text-shadow:0 1px 2px #06477a30}
+.title-box p{opacity:.94}
+.notify{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.16);margin-left:8px}
+.search-area{margin-top:17px}.search-box{height:52px;padding:0 19px;border:1px solid #ffffff80;border-radius:18px;background:#fff;box-shadow:0 7px 18px rgba(4,48,89,.13);font-size:15px}
+.slider-container{margin:14px 15px 16px;border-radius:20px;box-shadow:0 8px 22px rgba(17,55,92,.12)}
+.slide{height:174px}
+.moving-notice{margin:0 15px 13px;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px rgba(14,64,110,.07)}
+.sp-ai-section{margin:14px 15px 24px}.sp-ai-card{min-height:154px;padding:18px;border-radius:24px;box-shadow:0 12px 28px rgba(8,47,91,.19);transition:transform .18s ease,box-shadow .18s ease}.sp-ai-card:active{transform:scale(.985);box-shadow:0 6px 16px rgba(8,47,91,.16)}
+.section-header{margin:22px 19px 14px;align-items:center}.section-header h2{font-size:21px;font-weight:850;color:#172b3f}.section-header a{font-size:14px;font-weight:700;color:#1476bd;text-decoration:none;padding:7px 11px;border-radius:12px;background:#e8f3fc}
+.container{padding:0 15px;gap:13px}.container .card{min-height:148px;border:1px solid #edf2f7;border-radius:22px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 20px rgba(21,55,86,.065);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .18s ease,box-shadow .18s ease}.container .card:active{transform:scale(.975)}.container .card .icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:#edf6ff;font-size:37px;margin:0}.container .card h3{margin:0;font-size:17px;font-weight:800;color:#172b3f;text-align:center}
+.all-services-card{margin:20px 15px;padding:19px 20px;border-radius:20px;background:linear-gradient(120deg,#0b4e87,#1688d4);box-shadow:0 8px 20px rgba(13,89,148,.17)}
+.advertisements-section,.latest-notices-section{margin-left:15px;margin-right:15px;border-radius:20px}.advertisements-title,.latest-notices-header h2{font-size:19px;font-weight:850}.advertisement-banner,.support-banner{margin:17px 15px;border-radius:20px;box-shadow:0 7px 20px rgba(20,55,85,.08)}
+.bottom-nav{border:1px solid #edf1f6;box-shadow:0 -5px 24px rgba(24,54,82,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(max-width:380px){.slide{height:150px}.container .card{min-height:132px}.container .card .icon{width:58px;height:58px;font-size:33px}.section-header h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.sp-ai-card,.container .card{transition:none}}

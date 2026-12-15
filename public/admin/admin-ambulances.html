@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="theme-color"
+    content="#1E88E5">
+
+<title>অ্যাম্বুলেন্স - Admin Panel</title>
+
+<link
+    rel="stylesheet"
+    href="css/admin-ambulances.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     Header
+================================= -->
+
+<header class="admin-header">
+
+    <div class="admin-header-left">
+
+        <a
+            href="dashboard.html"
+            class="admin-back-btn">
+
+            ←
+
+        </a>
+
+        <div>
+
+            <h1>🚑 অ্যাম্বুলেন্স</h1>
+
+            <p>
+                অ্যাম্বুলেন্স তথ্য পরিচালনা
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =================================
+     Main
+================================= -->
+
+<main class="admin-ambulances-page">
+
+
+    <!-- =================================
+         Statistics
+    ================================= -->
+
+    <section class="ambulance-stats">
+
+        <div class="stat-card">
+
+            <span class="stat-icon">
+                🚑
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    মোট অ্যাম্বুলেন্স
+                </span>
+
+                <strong id="totalAmbulances">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card active">
+
+            <span class="stat-icon">
+                ✅
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    সক্রিয়
+                </span>
+
+                <strong id="activeAmbulances">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card inactive">
+
+            <span class="stat-icon">
+                ⛔
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    নিষ্ক্রিয়
+                </span>
+
+                <strong id="inactiveAmbulances">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         Add Button
+    ================================= -->
+
+    <section class="add-ambulance-section">
+
+        <button
+            type="button"
+            id="showAddFormBtn"
+            class="add-ambulance-btn">
+
+            ➕ নতুন অ্যাম্বুলেন্স যোগ করুন
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================
+         Add / Edit Form
+    ================================= -->
+
+    <section
+        id="ambulanceFormSection"
+        class="ambulance-form-section"
+        style="display:none;">
+
+        <div class="form-header">
+
+            <h2 id="formTitle">
+                ➕ নতুন অ্যাম্বুলেন্স
+            </h2>
+
+            <button
+                type="button"
+                id="closeFormBtn"
+                class="close-form-btn">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <form id="ambulanceForm">
+
+
+            <input
+                type="hidden"
+                id="ambulanceId">
+
+
+            <!-- Name -->
+
+            <div class="form-group">
+
+                <label>
+                    🚑 অ্যাম্বুলেন্সের নাম *
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="যেমন: শাহাদাত-সাজ্জাদ অ্যাম্বুলেন্স"
+                    required>
+
+            </div>
+
+
+            <!-- Owner -->
+
+            <div class="form-group">
+
+                <label>
+                    👤 মালিক / পরিচালনাকারী
+                </label>
+
+                <input
+                    type="text"
+                    id="owner"
+                    placeholder="মালিকের নাম">
+
+            </div>
+
+
+            <!-- Type -->
+
+            <div class="form-group">
+
+                <label>
+                    🚑 অ্যাম্বুলেন্সের ধরন *
+                </label>
+
+                <select
+                    id="type"
+                    required>
+
+                    <option value="">
+                        নির্বাচন করুন
+                    </option>
+
+                    <option value="সাধারণ অ্যাম্বুলেন্স">
+                        সাধারণ অ্যাম্বুলেন্স
+                    </option>
+
+                    <option value="AC অ্যাম্বুলেন্স">
+                        AC অ্যাম্বুলেন্স
+                    </option>
+
+                    <option value="ICU অ্যাম্বুলেন্স">
+                        ICU অ্যাম্বুলেন্স
+                    </option>
+
+                    <option value="লাইফ সাপোর্ট অ্যাম্বুলেন্স">
+                        লাইফ সাপোর্ট অ্যাম্বুলেন্স
+                    </option>
+
+                    <option value="অন্যান্য">
+                        অন্যান্য
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="form-group">
+
+                <label>
+                    📞 মোবাইল নম্বর *
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="01XXXXXXXXX"
+                    required>
+
+            </div>
+
+
+            <!-- Address -->
+
+            <div class="form-group">
+
+                <label>
+                    📍 ঠিকানা *
+                </label>
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="যেমন: পেকুয়া, কক্সবাজার"
+                    required>
+
+            </div>
+
+
+            <!-- Time -->
+
+            <div class="form-group">
+
+                <label>
+                    🕒 সেবা সময়
+                </label>
+
+                <input
+                    type="text"
+                    id="time"
+                    placeholder="যেমন: ২৪ ঘণ্টা">
+
+            </div>
+
+
+            <!-- Map -->
+
+            <div class="form-group">
+
+                <label>
+                    🗺️ Google Maps Link
+                </label>
+
+                <input
+                    type="url"
+                    id="map"
+                    placeholder="https://maps.google.com/...">
+
+            </div>
+
+
+            <!-- Ambulance Image -->
+
+            <div class="form-group">
+
+                <label>
+                    📷 অ্যাম্বুলেন্স ছবির নাম
+                </label>
+
+                <input
+                    type="text"
+                    id="ambulanceImage"
+                    placeholder="যেমন: shahadat.jpg">
+
+                <small>
+                    ছবিটি <b>images/ambulances/</b> ফোল্ডারে রাখবে।
+                </small>
+
+            </div>
+
+
+            <!-- Owner Image -->
+
+            <div class="form-group">
+
+                <label>
+                    👤 মালিকের ছবির নাম
+                </label>
+
+                <input
+                    type="text"
+                    id="ownerImage"
+                    placeholder="যেমন: owner.jpg">
+
+                <small>
+                    ছবিটি <b>images/ambulances/</b> ফোল্ডারে রাখবে।
+                </small>
+
+            </div>
+
+
+            <!-- Status -->
+
+            <div class="form-group">
+
+                <label>
+                    📌 স্ট্যাটাস
+                </label>
+
+                <select id="status">
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    id="saveAmbulanceBtn"
+                    class="save-btn">
+
+                    💾 সংরক্ষণ করুন
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelFormBtn"
+                    class="cancel-btn">
+
+                    বাতিল
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =================================
+         Search
+    ================================= -->
+
+    <section class="ambulance-search-section">
+
+        <input
+            type="search"
+            id="ambulanceSearch"
+            placeholder="🔍 অ্যাম্বুলেন্স, মালিক বা ঠিকানা খুঁজুন..."
+            autocomplete="off">
+
+    </section>
+
+
+
+    <!-- =================================
+         Ambulance List
+    ================================= -->
+
+    <section
+        id="ambulancesList"
+        class="ambulances-list">
+
+        <div class="ambulances-loading">
+
+            ⏳ অ্যাম্বুলেন্সের তথ্য লোড হচ্ছে...
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<script
+    type="module"
+    src="js/admin-ambulances.js">
+</script>
+
+
+</body>
+
+</html>

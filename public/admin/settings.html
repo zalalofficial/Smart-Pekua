@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Admin Panel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/settings.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         Header
+    ================================= -->
+
+    <header class="settings-header">
+
+        <div class="settings-header-left">
+
+            <a
+                href="dashboard.html"
+                class="back-btn">
+                ←
+            </a>
+
+            <div>
+
+                <h1>⚙️ Settings</h1>
+
+                <p>
+                    Admin Panel Settings
+                </p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         Main Content
+    ================================= -->
+
+    <main class="settings-page">
+
+
+        <!-- Admin Profile -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <h2>
+                        Admin Profile
+                    </h2>
+
+                    <p>
+                        বর্তমানে লগইন করা Admin-এর তথ্য
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Email
+                    </span>
+
+                    <strong id="adminEmail">
+                        Loading...
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Admin UID
+                    </span>
+
+                    <strong
+                        id="adminUid"
+                        class="uid-value">
+                        Loading...
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Role
+                    </span>
+
+                    <span
+                        id="adminRole"
+                        class="role-badge">
+                        Admin
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Authentication
+                    </span>
+
+                    <span
+                        id="authStatus"
+                        class="status-badge">
+                        Checking...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Account -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <h2>
+                        Account
+                    </h2>
+
+                    <p>
+                        Admin account management
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-actions">
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn">
+
+                    🚪 Logout
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Navigation -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-icon">
+                    🧭
+                </div>
+
+                <div>
+
+                    <h2>
+                        Quick Navigation
+                    </h2>
+
+                    <p>
+                        Admin Panel-এর গুরুত্বপূর্ণ জায়গাগুলো
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-links">
+
+                <a
+                    href="dashboard.html"
+                    class="quick-link">
+
+                    <span class="quick-link-icon">
+                        📊
+                    </span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                    <span class="quick-link-arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="admin-complaints.html"
+                    class="quick-link">
+
+                    <span class="quick-link-icon">
+                        ⚠️
+                    </span>
+
+                    <span>
+                        অভিযোগসমূহ
+                    </span>
+
+                    <span class="quick-link-arrow">
+                        →
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="submissions.html"
+                    class="quick-link">
+
+                    <span class="quick-link-icon">
+                        📤
+                    </span>
+
+                    <span>
+                        Submissions
+                    </span>
+
+                    <span class="quick-link-arrow">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- App Information -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-header">
+
+                <div class="settings-icon">
+                    ℹ️
+                </div>
+
+                <div>
+
+                    <h2>
+                        App Information
+                    </h2>
+
+                    <p>
+                        Smart Pekua Admin Panel
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="app-info">
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Application
+                    </span>
+
+                    <strong>
+                        Smart Pekua Admin
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Version
+                    </span>
+
+                    <strong>
+                        1.0.4
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Platform
+                    </span>
+
+                    <strong>
+                        Web Admin Panel
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script
+        type="module"
+        src="js/settings.js">
+    </script>
+
+</body>
+
+</html>

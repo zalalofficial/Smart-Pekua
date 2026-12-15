@@ -1,0 +1,191 @@
+/* ==========================
+   Add Blood Donor
+========================== */
+
+body{
+    margin:0;
+    background:#F4F7FB;
+    font-family:"AdorshoLipi",sans-serif;
+}
+
+
+/* ==========================
+   Page
+========================== */
+
+.page-content{
+    padding:20px;
+    padding-bottom:40px;
+}
+
+
+/* ==========================
+   Form
+========================== */
+
+form{
+    background:#fff;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+
+/* ==========================
+   Group
+========================== */
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:16px;
+    font-weight:bold;
+    color:#333;
+}
+
+
+/* ==========================
+   Input / Select / Textarea
+========================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+    box-sizing:border-box;
+
+    padding:14px;
+
+    border:1px solid #DDD;
+    border-radius:12px;
+
+    background:#fff;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.2s;
+
+    font-family:"AdorshoLipi",sans-serif;
+
+}
+
+
+.form-group textarea{
+
+    resize:vertical;
+    min-height:100px;
+    line-height:1.5;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    border-color:#1976D2;
+
+    box-shadow:
+        0 0 0 3px rgba(25,118,210,.15);
+
+}
+
+
+/* ==========================
+   Small Text
+========================== */
+
+.form-group small{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.5;
+
+}
+
+
+/* ==========================
+   Save Button
+========================== */
+
+.save-btn{
+
+    width:100%;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#2E7D32;
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    font-family:"AdorshoLipi",sans-serif;
+
+}
+
+
+.save-btn:hover{
+
+    background:#1B5E20;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:600px){
+
+    .page-content{
+        padding:15px;
+        padding-bottom:30px;
+    }
+
+    form{
+        padding:18px;
+        border-radius:18px;
+    }
+
+    .form-group label{
+        font-size:15px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+        font-size:15px;
+        padding:13px;
+    }
+
+    .save-btn{
+        font-size:16px;
+    }
+
+}

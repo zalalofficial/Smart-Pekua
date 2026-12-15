@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#1E88E5">
+
+<title>⚖️ কাজী অফিস বিস্তারিত - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/kazi-office-details.css">
+<link rel="stylesheet" href="css/animations.css">
+
+</head>
+
+<body>
+
+
+<header class="page-header">
+
+    <a
+        href="javascript:history.back()"
+        class="back-btn">
+
+        ←
+
+    </a>
+
+    <h1>
+        ⚖️ কাজী অফিস
+    </h1>
+
+</header>
+
+
+
+<main class="page-content kazi-details-page">
+
+
+    <!-- Loading -->
+
+    <div
+        id="kaziDetailsLoading"
+        class="kazi-details-loading">
+
+        ⏳ তথ্য লোড হচ্ছে...
+
+    </div>
+
+
+
+    <!-- Details -->
+
+    <div
+        id="kaziDetailsCard"
+        class="kazi-details-card"
+        style="display:none;">
+
+
+        <!-- Office Image -->
+
+        <div class="kazi-details-image-box">
+
+            <img
+                id="kaziOfficeImage"
+                src="images/avatar.png"
+                class="kazi-details-image"
+                alt="কাজী অফিস">
+
+        </div>
+
+
+
+        <!-- Favorite -->
+
+        <button
+            id="kaziFavoriteBtn"
+            type="button"
+            class="kazi-details-favorite">
+
+            🤍
+
+        </button>
+
+
+
+        <!-- Title -->
+
+        <h2 id="kaziName">
+            কাজী অফিস
+        </h2>
+
+
+        <p
+            id="kaziPersonName"
+            class="kazi-person-name">
+        </p>
+
+
+        <span
+            id="kaziService"
+            class="kazi-service-badge">
+
+            ⚖️ বিবাহ ও তালাক রেজিস্ট্রেশন
+
+        </span>
+
+
+
+        <!-- Information -->
+
+        <section class="kazi-info-section">
+
+
+            <div class="kazi-info-item">
+
+                <div class="kazi-info-icon">
+                    📍
+                </div>
+
+                <div>
+
+                    <span>
+                        ঠিকানা
+                    </span>
+
+                    <strong id="kaziAddress">
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kazi-info-item">
+
+                <div class="kazi-info-icon">
+                    🕒
+                </div>
+
+                <div>
+
+                    <span>
+                        সেবা সময়
+                    </span>
+
+                    <strong id="kaziTime">
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="kazi-info-item">
+
+                <div class="kazi-info-icon">
+                    📞
+                </div>
+
+                <div>
+
+                    <span>
+                        মোবাইল নম্বর
+                    </span>
+
+                    <strong id="kaziPhone">
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Action Buttons -->
+
+        <div class="kazi-details-buttons">
+
+
+            <a
+                id="kaziCallBtn"
+                href="#"
+                class="kazi-details-call">
+
+                📞 কল করুন
+
+            </a>
+
+
+
+            <a
+                id="kaziMapBtn"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                class="kazi-details-map">
+
+                📍 লোকেশন
+
+            </a>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- Error -->
+
+    <div
+        id="kaziDetailsError"
+        class="kazi-details-error"
+        style="display:none;">
+
+        <div class="kazi-error-icon">
+            ⚠️
+        </div>
+
+        <h3>
+            তথ্য পাওয়া যায়নি
+        </h3>
+
+        <p>
+            এই কাজী অফিসের তথ্য বর্তমানে পাওয়া যাচ্ছে না।
+        </p>
+
+        <a
+            href="kazi-offices.html"
+            class="kazi-back-list-btn">
+
+            ← কাজী অফিসের তালিকায় ফিরে যান
+
+        </a>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- Bottom Navigation -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+
+        <div>🏠</div>
+
+        <span>
+            হোম
+        </span>
+
+    </a>
+
+
+    <a href="services.html" class="nav-item">
+
+        <div>📂</div>
+
+        <span>
+            সেবাসমূহ
+        </span>
+
+    </a>
+
+
+    <a href="favorites.html" class="nav-item">
+
+        <div>⭐</div>
+
+        <span>
+            ফেভারিট
+        </span>
+
+    </a>
+
+
+    <a href="more.html" class="nav-item">
+
+        <div>☰</div>
+
+        <span>
+            আরও
+        </span>
+
+    </a>
+
+</nav>
+
+
+<script src="js/kazi-data.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/kazi-office-details.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+
+</html>

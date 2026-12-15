@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "description": "Smart Pekua AI public data source registry. Only public app collections belong here.",
+  "refreshIntervalMs": 30000,
+  "maxDocumentsPerCollection": 300,
+  "collections": [
+    {
+      "name": "hospitals",
+      "label": "হাসপাতাল",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "doctors",
+      "label": "ডাক্তার",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "blood_donors",
+      "label": "রক্তদাতা",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "advertisements",
+      "label": "বিজ্ঞাপন",
+      "statusPolicy": "approved"
+    },
+    {
+      "name": "journalists",
+      "label": "সাংবাদিক",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "regional_singers",
+      "label": "আঞ্চলিক শিল্পী",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "notices",
+      "label": "নোটিশ",
+      "statusPolicy": "published"
+    },
+    {
+      "name": "upazila",
+      "label": "উপজেলা",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "ambulances",
+      "label": "অ্যাম্বুলেন্স",
+      "statusPolicy": "active_default"
+    },
+    {
+      "name": "rent_a_cars",
+      "label": "ভাড়ায় গাড়ি",
+      "statusPolicy": "all"
+    },
+    {
+      "name": "content_creators",
+      "label": "কন্টেন্ট ক্রিয়েটর",
+      "statusPolicy": "all"
+    }
+  ],
+  "excludedCollections": [
+    "submissions",
+    "complaints"
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Content Creator Management</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/admin-content-creators.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="dashboard-header">
+
+    <div class="header-left">
+
+        <img
+            src="../images/logo.png"
+            class="logo"
+            alt="Smart Pekua">
+
+        <div>
+
+            <h1>Content Creator Management</h1>
+
+            <p>Smart Pekua Admin Panel</p>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="dashboard.html"
+        class="back-btn">
+
+        ← Dashboard
+
+    </a>
+
+</header>
+
+
+<!-- ==========================
+     Page Content
+========================== -->
+
+<div class="page-content">
+
+
+    <!-- Top Actions -->
+
+    <div class="top-actions">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Content Creator খুঁজুন...">
+
+
+        <a
+            href="add-content-creator.html"
+            class="add-btn">
+
+            ➕ নতুন Creator
+
+        </a>
+
+    </div>
+
+
+    <!-- Creator List -->
+
+    <div id="creatorList">
+
+        <div class="empty-box">
+
+            ⏳ তথ্য লোড হচ্ছে...
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script
+    type="module"
+    src="js/admin-content-creators.js">
+</script>
+
+</body>
+
+</html>

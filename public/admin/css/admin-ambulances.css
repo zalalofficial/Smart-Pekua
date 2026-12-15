@@ -1,0 +1,752 @@
+/* =========================================
+   SMART PEKUA
+   Admin Ambulances
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    background: #f5f7fa;
+
+    color: #222;
+
+    font-family:
+        "AdorshoLipi",
+        Arial,
+        sans-serif;
+
+}
+
+
+/* =========================================
+   Header
+========================================= */
+
+.admin-header {
+
+    background: #fff;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+.admin-header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.admin-back-btn {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+    text-decoration: none;
+
+    font-size: 25px;
+
+}
+
+
+.admin-header h1 {
+
+    margin: 0;
+
+    font-size: 20px;
+
+}
+
+
+.admin-header p {
+
+    margin: 3px 0 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   Page
+========================================= */
+
+.admin-ambulances-page {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    padding: 18px 15px 50px;
+
+}
+
+
+/* =========================================
+   Statistics
+========================================= */
+
+.ambulance-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.stat-card {
+
+    background: #fff;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 1px solid #eee;
+
+}
+
+
+.stat-icon {
+
+    font-size: 25px;
+
+}
+
+
+.stat-label {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 11px;
+
+    margin-bottom: 4px;
+
+}
+
+
+.stat-card strong {
+
+    font-size: 20px;
+
+}
+
+
+.stat-card.active strong {
+
+    color: #2E7D32;
+
+}
+
+
+.stat-card.inactive strong {
+
+    color: #C62828;
+
+}
+
+
+/* =========================================
+   Add Button
+========================================= */
+
+.add-ambulance-section {
+
+    margin-bottom: 15px;
+
+}
+
+
+.add-ambulance-btn {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #1E88E5;
+
+    color: #fff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   Form
+========================================= */
+
+.ambulance-form-section {
+
+    background: #fff;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    border: 1px solid #eee;
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-header h2 {
+
+    margin: 0;
+
+    font-size: 18px;
+
+}
+
+
+.close-form-btn {
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #f3f3f3;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    background: #fff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+
+    border-color: #1E88E5;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(30,136,229,.10);
+
+}
+
+
+.form-group small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #888;
+
+    font-size: 10px;
+
+}
+
+
+.form-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+.save-btn,
+.cancel-btn {
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.save-btn {
+
+    background: #2E7D32;
+
+    color: #fff;
+
+}
+
+
+.cancel-btn {
+
+    background: #eee;
+
+    color: #555;
+
+}
+
+
+/* =========================================
+   Search
+========================================= */
+
+.ambulance-search-section {
+
+    margin-bottom: 15px;
+
+}
+
+
+.ambulance-search-section input {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 25px;
+
+    outline: none;
+
+    background: #fff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+}
+
+
+.ambulance-search-section input:focus {
+
+    border-color: #1E88E5;
+
+}
+
+
+/* =========================================
+   List
+========================================= */
+
+.ambulances-list {
+
+    display: grid;
+
+    gap: 14px;
+
+}
+
+
+/* =========================================
+   Card
+========================================= */
+
+.ambulance-admin-card {
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 17px;
+
+    padding: 15px;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,.05);
+
+}
+
+
+.ambulance-admin-top {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+.ambulance-admin-name {
+
+    margin: 0;
+
+    font-size: 17px;
+
+}
+
+
+.ambulance-status {
+
+    flex-shrink: 0;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: #FFF3E0;
+
+    color: #E65100;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.ambulance-status.active {
+
+    background: #E8F5E9;
+
+    color: #2E7D32;
+
+}
+
+
+.ambulance-status.inactive {
+
+    background: #FFEBEE;
+
+    color: #C62828;
+
+}
+
+
+.ambulance-admin-type {
+
+    margin-top: 5px;
+
+    color: #1E88E5;
+
+    font-size: 12px;
+
+}
+
+
+.ambulance-admin-info {
+
+    margin-top: 12px;
+
+    display: grid;
+
+    gap: 7px;
+
+}
+
+
+.ambulance-info-row {
+
+    color: #555;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+.ambulance-admin-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin-top: 14px;
+
+}
+
+
+.ambulance-action-btn {
+
+    padding: 9px 5px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.edit-action {
+
+    background: #EAF4FF;
+
+    color: #1565C0;
+
+}
+
+
+.toggle-action {
+
+    background: #FFF3E0;
+
+    color: #E65100;
+
+}
+
+
+.delete-action {
+
+    background: #FFEBEE;
+
+    color: #C62828;
+
+}
+
+
+/* =========================================
+   Loading / Empty / Error
+========================================= */
+
+.ambulances-loading,
+.ambulances-empty,
+.ambulances-error {
+
+    background: #fff;
+
+    padding: 45px 15px;
+
+    text-align: center;
+
+    border-radius: 17px;
+
+    color: #777;
+
+}
+
+
+.ambulances-error {
+
+    color: #C62828;
+
+}
+
+
+.ambulances-empty-icon {
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 600px) {
+
+    .ambulance-stats {
+
+        gap: 7px;
+
+    }
+
+
+    .stat-card {
+
+        padding: 11px 7px;
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 4px;
+
+    }
+
+
+    .stat-icon {
+
+        font-size: 22px;
+
+    }
+
+
+    .stat-card strong {
+
+        font-size: 18px;
+
+    }
+
+
+    .stat-label {
+
+        font-size: 9px;
+
+    }
+
+
+    .ambulance-admin-actions {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .admin-ambulances-page {
+
+        padding-left: 11px;
+
+        padding-right: 11px;
+
+    }
+
+
+    .ambulance-admin-card {
+
+        padding: 13px;
+
+    }
+
+
+    .ambulance-admin-actions {
+
+        gap: 5px;
+
+    }
+
+
+    .ambulance-action-btn {
+
+        font-size: 10px;
+
+    }
+
+}

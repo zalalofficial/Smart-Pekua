@@ -1,0 +1,375 @@
+/* ===========================
+   Doctor Details Page
+=========================== */
+
+.page-content{
+    width:100%;
+    max-width:700px;
+    margin:0 auto;
+    padding:20px 15px 100px;
+    box-sizing:border-box;
+}
+
+
+/* ===========================
+   Details Card
+=========================== */
+
+.doctor-details-card{
+    width:100%;
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+
+/* ===========================
+   Doctor Cover Image
+=========================== */
+
+.doctor-cover{
+    display:block !important;
+
+    width:100% !important;
+    height:220px !important;
+
+    min-width:0 !important;
+    min-height:0 !important;
+
+    max-width:100% !important;
+    max-height:220px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    box-sizing:border-box;
+
+    object-fit:contain !important;
+    object-position:center center !important;
+
+    background:#f5f5f5;
+
+    border:none;
+}
+
+
+/* ===========================
+   Doctor Avatar
+=========================== */
+
+.doctor-profile{
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+
+    margin-top:-50px;
+
+    z-index:5;
+}
+
+
+.doctor-avatar{
+    display:block !important;
+
+    width:100px !important;
+    height:100px !important;
+
+    min-width:100px !important;
+    min-height:100px !important;
+
+    max-width:100px !important;
+    max-height:100px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    box-sizing:border-box;
+
+    border-radius:50%;
+
+    object-fit:cover !important;
+    object-position:center;
+
+    background:#f5f5f5;
+
+    border:5px solid #fff;
+}
+
+
+/* ===========================
+   Doctor Name
+=========================== */
+
+.doctor-name{
+    text-align:center;
+
+    font-size:30px;
+
+    margin:15px 20px 8px;
+
+    line-height:1.4;
+
+    color:#222;
+}
+
+
+/* ===========================
+   Specialist Badge
+=========================== */
+
+.doctor-badge{
+    width:max-content;
+    max-width:90%;
+
+    margin:0 auto 20px;
+
+    background:#eaf5ff;
+
+    color:#0d6efd;
+
+    padding:10px 20px;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    text-align:center;
+}
+
+
+/* ===========================
+   Information
+=========================== */
+
+.info-box{
+    padding:0 20px 20px;
+}
+
+
+.info-item{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:14px;
+
+    background:#f8f9fc;
+
+    border-left:5px solid #0d6efd;
+
+    border-radius:16px;
+
+    padding:16px;
+
+    margin-bottom:15px;
+
+    box-sizing:border-box;
+}
+
+
+.info-icon{
+    flex:0 0 38px;
+
+    font-size:28px;
+
+    width:38px;
+
+    text-align:center;
+}
+
+
+.info-content{
+    flex:1;
+
+    min-width:0;
+}
+
+
+.info-title{
+    color:#0d6efd;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    margin-bottom:6px;
+}
+
+
+.info-text{
+    color:#333;
+
+    font-size:18px;
+
+    line-height:1.6;
+
+    word-break:break-word;
+}
+
+
+/* ===========================
+   Buttons
+=========================== */
+
+.button-group{
+    display:flex;
+
+    gap:15px;
+
+    padding:0 20px 25px;
+}
+
+
+.button-group a{
+    flex:1;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+
+.call-btn{
+    background:#2e7d32;
+}
+
+
+.map-btn{
+    background:#1976d2;
+}
+
+
+/* ===========================
+   Share Button
+=========================== */
+
+.share-btn{
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#FF9800;
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 15px rgba(255,152,0,.30);
+
+    transition:.2s;
+}
+
+
+.share-btn:active{
+    transform:scale(.98);
+}
+
+
+/* ===========================
+   Loading
+=========================== */
+
+.loading-box{
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:50px 20px;
+
+    text-align:center;
+
+    font-size:20px;
+}
+
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media(max-width:480px){
+
+    .page-content{
+        padding:15px 12px 100px;
+    }
+
+
+    .doctor-cover{
+        width:100% !important;
+
+        height:200px !important;
+
+        min-height:200px !important;
+
+        max-height:200px !important;
+
+        object-fit:contain !important;
+    }
+
+
+    .doctor-profile{
+        margin-top:-48px;
+    }
+
+
+    .doctor-avatar{
+        width:95px !important;
+        height:95px !important;
+
+        min-width:95px !important;
+        min-height:95px !important;
+
+        max-width:95px !important;
+        max-height:95px !important;
+    }
+
+
+    .doctor-name{
+        font-size:24px;
+    }
+
+
+    .doctor-badge{
+        font-size:14px;
+
+        padding:9px 16px;
+    }
+
+
+    .info-text{
+        font-size:16px;
+    }
+
+
+    .button-group{
+        flex-direction:column;
+    }
+
+}

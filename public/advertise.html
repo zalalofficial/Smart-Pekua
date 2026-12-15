@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="theme-color"
+    content="#1E88E5">
+
+<title>বিজ্ঞাপন দিন - Smart Pekua</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css">
+
+<link
+    rel="stylesheet"
+    href="css/animations.css">
+
+<link
+    rel="stylesheet"
+    href="css/advertise.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="page-header">
+
+    <div class="header-left">
+
+        <a
+            href="javascript:history.back()"
+            class="back-btn">
+
+            ←
+
+        </a>
+
+        <div>
+
+            <h1>
+                📢 বিজ্ঞাপন দিন
+            </h1>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==========================
+     Main Content
+========================== -->
+
+<main class="advertise-page">
+
+
+    <!-- Introduction -->
+
+    <section class="advertise-intro">
+
+        <div class="advertise-main-icon">
+            📢
+        </div>
+
+        <h2>
+            Smart Pekua-তে বিজ্ঞাপন দিন
+        </h2>
+
+        <p>
+            আপনার ব্যবসা, প্রতিষ্ঠান বা সেবার প্রচার
+            পেকুয়াবাসীর কাছে সহজেই পৌঁছে দিন।
+        </p>
+
+    </section>
+
+
+
+    <!-- ==========================
+         Advertisement Form
+    ========================== -->
+
+    <section class="advertise-card">
+
+        <form id="advertiseForm">
+
+
+            <!-- Business / Organization Name -->
+
+            <div class="advertise-form-group">
+
+                <label for="businessName">
+                    🏪 ব্যবসা / প্রতিষ্ঠানের নাম
+                </label>
+
+                <input
+                    type="text"
+                    id="businessName"
+                    placeholder="ব্যবসা বা প্রতিষ্ঠানের নাম লিখুন"
+                    required>
+
+            </div>
+
+
+
+            <!-- Contact Person -->
+
+            <div class="advertise-form-group">
+
+                <label for="contactName">
+                    👤 যোগাযোগকারীর নাম
+                </label>
+
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="আপনার নাম লিখুন"
+                    required>
+
+            </div>
+
+
+
+            <!-- Phone -->
+
+            <div class="advertise-form-group">
+
+                <label for="phone">
+                    📞 মোবাইল নম্বর
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="01XXXXXXXXX"
+                    required>
+
+            </div>
+
+
+
+            <!-- Email -->
+
+            <div class="advertise-form-group">
+
+                <label for="email">
+                    📧 ইমেইল
+                    <span>(ঐচ্ছিক)</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com">
+
+            </div>
+
+
+
+            <!-- Address -->
+
+            <div class="advertise-form-group">
+
+                <label for="address">
+                    📍 ঠিকানা
+                </label>
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="ব্যবসা / প্রতিষ্ঠানের ঠিকানা"
+                    required>
+
+            </div>
+
+
+
+            <!-- Advertisement Type -->
+
+            <div class="advertise-form-group">
+
+                <label for="advertisementType">
+                    📂 বিজ্ঞাপনের ধরন
+                </label>
+
+                <select
+                    id="advertisementType"
+                    required>
+
+                    <option value="">
+                        নির্বাচন করুন
+                    </option>
+
+                    <option value="ব্যবসা">
+                        🏪 ব্যবসা
+                    </option>
+
+                    <option value="দোকান">
+                        🛍️ দোকান
+                    </option>
+
+                    <option value="রেস্টুরেন্ট">
+                        🍽️ রেস্টুরেন্ট
+                    </option>
+
+                    <option value="হাসপাতাল / ক্লিনিক">
+                        🏥 হাসপাতাল / ক্লিনিক
+                    </option>
+
+                    <option value="শিক্ষা প্রতিষ্ঠান">
+                        🎓 শিক্ষা প্রতিষ্ঠান
+                    </option>
+
+                    <option value="সার্ভিস">
+                        🛠️ সার্ভিস
+                    </option>
+
+                    <option value="ইভেন্ট">
+                        🎉 ইভেন্ট
+                    </option>
+
+                    <option value="অন্যান্য">
+                        📌 অন্যান্য
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Advertisement Subject -->
+
+            <div class="advertise-form-group">
+
+                <label for="subject">
+                    📝 বিজ্ঞাপনের শিরোনাম
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="যেমন: পেকুয়ার সেরা রেস্টুরেন্ট"
+                    required>
+
+            </div>
+
+
+
+            <!-- Details -->
+
+            <div class="advertise-form-group">
+
+                <label for="description">
+                    💬 বিজ্ঞাপনের বিস্তারিত
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="6"
+                    placeholder="আপনার ব্যবসা বা সেবা সম্পর্কে বিস্তারিত লিখুন..."
+                    required></textarea>
+
+            </div>
+
+
+
+            <!-- Advertisement Duration -->
+
+            <div class="advertise-form-group">
+
+                <label for="duration">
+                    📅 কতদিন বিজ্ঞাপন চালাতে চান?
+                </label>
+
+                <select
+                    id="duration"
+                    required>
+
+                    <option value="">
+                        নির্বাচন করুন
+                    </option>
+
+                    <option value="7 দিন">
+                        ৭ দিন
+                    </option>
+
+                    <option value="15 দিন">
+                        ১৫ দিন
+                    </option>
+
+                    <option value="30 দিন">
+                        ৩০ দিন
+                    </option>
+
+                    <option value="60 দিন">
+                        ৬০ দিন
+                    </option>
+
+                    <option value="90 দিন">
+                        ৯০ দিন
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Banner / Photo -->
+
+            <div class="advertise-form-group">
+
+                <label for="advertisementImage">
+                    🖼️ বিজ্ঞাপনের ছবি / ব্যানার
+                    <span>(ঐচ্ছিক)</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="advertisementImage"
+                    accept="image/*">
+
+                <small>
+                    ভালো মানের ছবি বা ব্যানার দিলে
+                    বিজ্ঞাপনটি আরও আকর্ষণীয় হবে।
+                </small>
+
+            </div>
+
+<div class="form-group">
+
+    <label>🖼️ বিজ্ঞাপনের ছবি URL (ঐচ্ছিক)</label>
+
+    <input
+        type="url"
+        id="imageUrl"
+        placeholder="https://example.com/image.jpg">
+
+    <small>
+        ছবির সরাসরি URL দিলে বিজ্ঞাপনে ছবিটি দেখা যাবে।
+    </small>
+
+</div>
+
+            <!-- Submit -->
+
+            <button
+                type="submit"
+                class="advertise-submit-btn">
+
+                📢 বিজ্ঞাপনের আবেদন করুন
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- Success -->
+
+        <div
+            id="advertiseSuccess"
+            class="advertise-success"
+            style="display:none;">
+
+            <div class="success-icon">
+                ✅
+            </div>
+
+            <h3>
+                আবেদন সফলভাবে জমা হয়েছে!
+            </h3>
+
+            <p>
+                আপনার বিজ্ঞাপনের তথ্য আমাদের কাছে পৌঁছেছে।
+                যাচাই করার পর বিজ্ঞাপন প্রকাশ করা হবে।
+            </p>
+
+            <a
+                href="index.html"
+                class="success-home-btn">
+
+                ← হোমে ফিরে যান
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================
+         Important Note
+    ========================== -->
+
+    <section class="advertise-note">
+
+        <h3>
+            ℹ️ গুরুত্বপূর্ণ তথ্য
+        </h3>
+
+        <p>
+            বিজ্ঞাপন জমা দেওয়ার পর Smart Pekua কর্তৃপক্ষ
+            তথ্য যাচাই করবে। অনুমোদনের পর বিজ্ঞাপন
+            Smart Pekua-তে প্রকাশ করা হবে।
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ==========================
+     Bottom Navigation
+========================== -->
+
+<nav class="bottom-nav">
+
+    <a
+        href="index.html"
+        class="nav-item">
+
+        <div>🏠</div>
+
+        <span>হোম</span>
+
+    </a>
+
+
+    <a
+        href="services.html"
+        class="nav-item">
+
+        <div>📂</div>
+
+        <span>সেবা</span>
+
+    </a>
+
+
+    <a
+        href="favorites.html"
+        class="nav-item">
+
+        <div>⭐</div>
+
+        <span>প্রিয়</span>
+
+    </a>
+
+
+    <a
+        href="more.html"
+        class="nav-item">
+
+        <div>☰</div>
+
+        <span>আরও</span>
+
+    </a>
+
+</nav>
+
+
+
+<!-- ==========================
+     JavaScript
+========================== -->
+
+<script
+    type="module"
+    src="js/advertise.js">
+</script>
+
+<script
+    src="js/theme.js">
+</script>
+
+
+</body>
+
+</html>

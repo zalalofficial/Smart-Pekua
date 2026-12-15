@@ -1,0 +1,784 @@
+/* =========================================
+   SMART PEKUA
+   Regional Singers
+   Card Design
+========================================= */
+
+
+/* ===== Singers List ===== */
+
+#regionalSingersList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding-bottom: 20px;
+}
+
+
+/* ===== Singer Card ===== */
+
+.regional-singer-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 16px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+
+.regional-singer-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+
+.regional-singer-image {
+    width: 82px;
+    height: 82px;
+
+    flex: 0 0 82px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background: #EAF4FF;
+
+    border: 3px solid #E3F2FD;
+
+    box-sizing: border-box;
+}
+
+
+/* Singer Photo */
+
+.regional-singer-image img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* Default Microphone */
+
+.regional-singer-image .default-mic {
+    display: none;
+
+    font-size: 30px;
+
+    line-height: 1;
+}
+
+
+/* শুধুমাত্র ছবি না থাকলে Mic দেখাবে */
+
+.regional-singer-image.no-image img {
+    display: none;
+}
+
+.regional-singer-image.no-image .default-mic {
+    display: block;
+}
+
+
+/* ===== Singer Information ===== */
+
+.regional-singer-info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ===== Singer Name ===== */
+
+.regional-singer-name {
+    margin: 0 0 5px;
+
+    color: #222;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+
+/* ===== Area ===== */
+
+.regional-singer-area {
+    margin: 0 0 7px;
+
+    color: #1976D2;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+/* ===== Description ===== */
+
+.regional-singer-description {
+    margin: 0 0 9px;
+
+    color: #666;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* ===== Social Buttons ===== */
+
+.regional-singer-social {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 8px;
+}
+
+
+/* Common Button */
+
+.regional-singer-social a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 7px 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .2s ease;
+}
+
+.regional-singer-social a:active {
+    transform: scale(.94);
+}
+
+
+/* ===== YouTube ===== */
+
+.regional-singer-youtube {
+    background: #FF0000;
+}
+
+
+/* ===== Facebook ===== */
+
+.regional-singer-facebook {
+    background: #1877F2;
+}
+
+
+/* ===== Hide Empty Social Links ===== */
+
+.regional-singer-social a.disabled {
+    display: none;
+}
+
+
+/* ===== Loading ===== */
+
+.regional-singers-loading {
+    padding: 30px 15px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* ===== Empty Result ===== */
+
+.regional-singers-empty {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .06);
+}
+
+.regional-singers-empty-icon {
+    margin-bottom: 10px;
+
+    font-size: 42px;
+}
+
+.regional-singers-empty h3 {
+    margin: 0 0 7px;
+
+    color: #333;
+
+    font-size: 18px;
+}
+
+.regional-singers-empty p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .regional-singer-card {
+        gap: 11px;
+
+        padding: 13px;
+
+        border-radius: 17px;
+      overflow: hidden;
+    }
+
+
+    .regional-singer-image {
+        width: 72px;
+        height: 72px;
+
+        flex-basis: 72px;
+    }
+
+    .regional-singer-image .default-mic {
+        font-size: 27px;
+    }
+
+    .regional-singer-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+}
+
+
+    .regional-singer-name {
+        font-size: 18px;
+    }
+
+
+    .regional-singer-area {
+        font-size: 12px;
+    }
+
+
+    .regional-singer-description {
+        font-size: 12px;
+
+        line-height: 1.55;
+    }
+
+
+    .regional-singer-social {
+        gap: 6px;
+
+        margin-top: 7px;
+    }
+
+
+    .regional-singer-social a {
+        min-height: 32px;
+
+        padding: 6px 10px;
+
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL SCREEN
+========================================= */
+
+@media (max-width: 360px) {
+
+    .regional-singer-card {
+        gap: 9px;
+
+        padding: 11px;
+    }
+
+
+    .regional-singer-image {
+        width: 64px;
+        height: 64px;
+    }
+
+
+    .regional-singer-name {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark-mode .regional-singer-card {
+    background: #1F1F1F;
+
+    border-color: #2A2A2A;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, .30);
+}
+
+
+/* Image */
+
+.dark-mode .regional-singer-image {
+    background: #263238;
+
+    border-color: #37474F;
+}
+
+
+/* Name */
+
+.dark-mode .regional-singer-name {
+    color: #fff;
+}
+
+
+/* Area */
+
+.dark-mode .regional-singer-area {
+    color: #64B5F6;
+}
+
+
+/* Description */
+
+.dark-mode .regional-singer-description {
+    color: #CCC;
+}
+
+
+/* Empty */
+
+.dark-mode .regional-singers-empty {
+    background: #1F1F1F;
+
+    box-shadow: none;
+}
+
+.dark-mode .regional-singers-empty h3 {
+    color: #fff;
+}
+
+.dark-mode .regional-singers-empty p {
+    color: #aaa;
+}
+
+
+/* Loading */
+
+.dark-mode .regional-singers-loading {
+    color: #aaa;
+}
+
+/* =========================================
+   REGIONAL SINGERS
+   Social Buttons + Details Button
+========================================= */
+
+
+/* ===== Social Buttons ===== */
+
+.regional-singer-social {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+}
+
+
+.regional-singer-social-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    min-height: 36px;
+
+    padding: 7px 13px;
+
+    border-radius: 10px;
+
+    color: #fff !important;
+
+    text-decoration: none !important;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    box-sizing: border-box;
+
+    transition: .2s ease;
+
+}
+
+
+.regional-singer-social-btn:active {
+
+    transform: scale(.94);
+
+}
+
+
+/* YouTube */
+
+.regional-singer-social-btn.youtube {
+
+    background: #FF0000;
+
+    box-shadow:
+        0 3px 8px rgba(255,0,0,.18);
+
+}
+
+
+/* Facebook */
+
+.regional-singer-social-btn.facebook {
+
+    background: #1877F2;
+
+    box-shadow:
+        0 3px 8px rgba(24,119,242,.18);
+
+}
+
+
+/* ===== Details Button ===== */
+
+.regional-singer-details-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 12px;
+
+    padding: 8px 13px;
+
+    border-radius: 10px;
+
+    background: #EAF4FF;
+
+    color: #1565C0;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: .2s ease;
+
+}
+
+
+.regional-singer-details-btn span {
+
+    font-size: 17px;
+
+    line-height: 1;
+
+}
+
+
+.regional-singer-card:active
+.regional-singer-details-btn {
+
+    background: #D8ECFF;
+
+}
+
+
+/* =========================================
+   Dark Mode
+========================================= */
+
+.dark-mode .regional-singer-details-btn {
+
+    background: #263B4A;
+
+    color: #64B5F6;
+
+}
+
+
+.dark-mode .regional-singer-card:active
+.regional-singer-details-btn {
+
+    background: #304B5D;
+
+}
+
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 480px) {
+
+    .regional-singer-social-btn {
+
+        min-height: 34px;
+
+        padding: 6px 11px;
+
+        font-size: 11px;
+
+    }
+
+
+    .regional-singer-details-btn {
+
+        padding: 7px 11px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* =========================================
+   REGIONAL SINGERS
+   Premium Card Animation
+========================================= */
+
+
+/* -----------------------------------------
+   Card Initial State
+----------------------------------------- */
+
+.regional-singer-card {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+
+    will-change: transform, opacity;
+
+    overflow: hidden;
+}
+
+
+/* -----------------------------------------
+   Card Visible State
+----------------------------------------- */
+
+.regional-singer-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+/* -----------------------------------------
+   Hover / Touch Feel
+----------------------------------------- */
+
+.regional-singer-card.show:hover {
+    transform: translateY(-6px) scale(1.01);
+
+    box-shadow:
+        0 12px 30px rgba(30, 136, 229, 0.16);
+}
+
+
+/* -----------------------------------------
+   Artist Image
+----------------------------------------- */
+
+.regional-singer-image {
+    overflow: hidden;
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease;
+}
+
+
+/* Image itself */
+
+.regional-singer-image img {
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease;
+}
+
+
+/* Hover image */
+
+.regional-singer-card.show:hover
+.regional-singer-image img {
+    transform: scale(1.06);
+
+    filter:
+        brightness(1.04)
+        saturate(1.05);
+}
+
+
+/* -----------------------------------------
+   Artist Name Animation
+----------------------------------------- */
+
+.regional-singer-name {
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease;
+}
+
+
+.regional-singer-card.show:hover
+.regional-singer-name {
+    transform: translateX(4px);
+    color: #1e88e5;
+}
+
+
+/* -----------------------------------------
+   Artist Info
+----------------------------------------- */
+
+.regional-singer-info {
+    transition:
+        transform 0.4s ease;
+}
+
+
+.regional-singer-card.show:hover
+.regional-singer-info {
+    transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------
+   Stagger Animation
+----------------------------------------- */
+
+.regional-singer-card:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.regional-singer-card:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.regional-singer-card:nth-child(3) {
+    transition-delay: 0.19s;
+}
+
+.regional-singer-card:nth-child(4) {
+    transition-delay: 0.26s;
+}
+
+.regional-singer-card:nth-child(5) {
+    transition-delay: 0.33s;
+}
+
+.regional-singer-card:nth-child(6) {
+    transition-delay: 0.40s;
+}
+
+
+/* -----------------------------------------
+   Reduce Motion
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .regional-singer-card,
+    .regional-singer-image,
+    .regional-singer-image img,
+    .regional-singer-name,
+    .regional-singer-info {
+
+        transition: none !important;
+        animation: none !important;
+
+    }
+
+}

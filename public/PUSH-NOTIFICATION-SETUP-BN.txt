@@ -1,0 +1,28 @@
+SMART PEKUA - PUSH NOTIFICATION SETUP (বাংলা)
+
+এই আপডেটে:
+- ওয়েব/PWA-তে ব্যবহারকারীর অনুমতি নিয়ে FCM token নিবন্ধন
+- বিদ্যমান service-worker.js-এ FCM background notification যুক্ত
+- Admin Dashboard-এ Push Notification পেজ
+- Cloud Function-এ server-side allowlist: jkrrony77@gmail.com
+- Admin থেকে পাঠানো বার্তা notifications collection-এ সংরক্ষণ
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা:
+1) এই কোড Web Push/PWA-এর জন্য। HopWeb দিয়ে তৈরি সাধারণ Android WebView APK-তে Push API/FCM স্বয়ংক্রিয়ভাবে কাজ করে না। APK-তে native FCM চালাতে HopWeb-এর native push bridge বা Android native wrapper-এ Firebase Messaging integration লাগবে।
+2) Cloud Function deploy না করা পর্যন্ত Admin-এর Send বোতাম কাজ করবে না।
+3) Firebase Console > Project settings > Cloud Messaging > Web configuration-এ Web Push certificate/VAPID key সক্রিয় আছে কি না নিশ্চিত করুন। কোডে থাকা VAPID public key অবশ্যই ওই Firebase project-এর Web Push key-এর সঙ্গে মিলতে হবে।
+4) Firebase Functions চালাতে Firebase project-এ billing/Blaze plan প্রয়োজন হতে পারে। Deploy-এর আগে Firebase Console-এ billing ও Functions setup যাচাই করুন।
+5) বর্তমান firestore.rules ফাইলে আগের মতোই broad allow read, write rule রয়েছে। এটি পুরো ডাটাবেসকে অনিরাপদ করে; এই আপডেটে সেটি পরিবর্তন করা হয়নি, কারণ অডিট ছাড়া বদলালে বিদ্যমান ফিচার ভেঙে যেতে পারে। লাইভ ব্যবহারের আগে সম্পূর্ণ Firestore rules আলাদা করে নিরাপদ করা জরুরি।
+
+Deploy (PC / Firebase CLI environment প্রয়োজন):
+1) ZIP extract করে SmartPekua project folder খুলুন।
+2) Firebase CLI login ও project select করুন:
+   firebase login
+   firebase use smart-pekua-abb44
+3) Functions deploy করুন:
+   firebase deploy --only functions
+4) Netlify-তে updated site deploy করুন।
+5) Android Chrome-এ https://smartpekua.netlify.app খুলুন, notification bell > “নোটিফিকেশন চালু করুন” চাপুন, Allow দিন।
+6) Admin Panel-এ একই অনুমোদিত ইমেইল দিয়ে login করে Push Notification পেজ থেকে test message পাঠান।
+
+সতর্কতা: Functions deploy করতে পারা এবং বাস্তব Android Chrome/PWA device-এ notification আসা আলাদা verification ধাপ। এই ZIP তৈরি করা হয়েছে; Firebase/Netlify-তে deploy করা হয়নি।

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Pekua Admin Login</title>
+
+<link rel="stylesheet" href="css/admin-login.css">
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="login-box">
+
+<img src="../images/logo.png" class="logo" alt="Smart Pekua Logo">
+
+<h1>Smart Pekua</h1>
+
+<p>Admin Panel</p>
+
+<form id="loginForm">
+
+<input
+type="email"
+id="email"
+placeholder="Admin Email"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<button type="submit">
+
+🔐 Login
+
+</button>
+
+</form>
+
+<p id="loginMessage"></p>
+
+</div>
+
+<script type="module" src="../js/admin-login.js"></script>
+<script>
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                navigator.serviceWorker
+                    .register("service-worker.js")
+                    .then((registration) => {
+
+                        console.log(
+                            "Smart Pekua Admin Service Worker registered:",
+                            registration.scope
+                        );
+
+                    })
+                    .catch((error) => {
+
+                        console.error(
+                            "Service Worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            }
+        );
+
+    }
+</script>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+/* ===========================
+   Smart Pekua Admin Dashboard
+=========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:"AdorshoLipi",sans-serif;
+
+background:#F5F7FB;
+
+}
+
+/* Header */
+
+.dashboard-header{
+
+background:linear-gradient(135deg,#1976D2,#0D47A1);
+
+color:#fff;
+
+text-align:center;
+
+padding:35px 20px;
+
+border-radius:0 0 30px 30px;
+
+box-shadow:0 6px 20px rgba(0,0,0,.15);
+
+}
+
+.dashboard-header h1{
+
+font-size:30px;
+
+margin-bottom:8px;
+
+}
+
+.dashboard-header p{
+
+font-size:17px;
+
+opacity:.9;
+
+}
+
+/* Container */
+
+.dashboard-container{
+
+padding:20px;
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+/* Card */
+
+.dashboard-card{
+
+background:#fff;
+
+border-radius:22px;
+
+padding:22px 15px;
+
+text-align:center;
+
+text-decoration:none;
+
+color:#222;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+transition:.25s;
+
+}
+
+.dashboard-card:hover{
+
+transform:translateY(-4px);
+
+}
+
+.dashboard-card:active{
+
+transform:scale(.97);
+
+}
+
+.dashboard-card .icon{
+
+font-size:42px;
+
+margin-bottom:12px;
+
+}
+
+.dashboard-card h3{
+
+font-size:20px;
+
+margin-bottom:6px;
+
+color:#1976D2;
+
+}
+
+.dashboard-card p{
+
+font-size:14px;
+
+color:#666;
+
+}
+
+/* Logout */
+
+.logout{
+
+background:#FFEBEE;
+
+}
+
+.logout h3{
+
+color:#D32F2F;
+
+}
+
+.logout .icon{
+
+color:#D32F2F;
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.dashboard-container{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:14px;
+
+padding:15px;
+
+}
+
+.dashboard-card{
+
+padding:18px 10px;
+
+}
+
+.dashboard-card .icon{
+
+font-size:36px;
+
+}
+
+.dashboard-card h3{
+
+font-size:18px;
+
+}
+
+.dashboard-card p{
+
+font-size:13px;
+
+}
+
+.dashboard-header h1{
+
+font-size:26px;
+
+}
+
+}

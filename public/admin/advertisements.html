@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="theme-color"
+    content="#1E88E5">
+
+<title>বিজ্ঞাপনসমূহ - Admin Panel</title>
+
+<link
+    rel="stylesheet"
+    href="css/admin-advertisements.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     Header
+================================= -->
+
+<header class="admin-header">
+
+    <div class="admin-header-left">
+
+        <a
+            href="dashboard.html"
+            class="admin-back-btn">
+
+            ←
+
+        </a>
+
+
+        <div>
+
+            <h1>
+                📢 বিজ্ঞাপনসমূহ
+            </h1>
+
+            <p>
+                ব্যবহারকারীদের বিজ্ঞাপনের আবেদন
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =================================
+     Content
+================================= -->
+
+<main class="admin-advertisements-page">
+
+
+    <!-- ==============================
+         Statistics
+    =============================== -->
+
+    <section class="advertisement-stats">
+
+
+        <div class="stat-card">
+
+            <span class="stat-icon">
+                📋
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    মোট আবেদন
+                </span>
+
+                <strong id="totalAdvertisements">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card pending">
+
+            <span class="stat-icon">
+                ⏳
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    Pending
+                </span>
+
+                <strong id="pendingAdvertisements">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card approved">
+
+            <span class="stat-icon">
+                ✅
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    Approved
+                </span>
+
+                <strong id="approvedAdvertisements">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card rejected">
+
+            <span class="stat-icon">
+                ❌
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    Rejected
+                </span>
+
+                <strong id="rejectedAdvertisements">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==============================
+         Search + Filter
+    =============================== -->
+
+    <section class="advertisement-filter">
+
+
+        <input
+            type="search"
+            id="advertisementSearch"
+            placeholder="🔍 ব্যবসা, নাম বা বিষয় খুঁজুন..."
+            autocomplete="off">
+
+
+
+        <select id="advertisementStatusFilter">
+
+            <option value="all">
+                সব আবেদন
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+            <option value="Approved">
+                Approved
+            </option>
+
+            <option value="Rejected">
+                Rejected
+            </option>
+
+        </select>
+
+
+    </section>
+
+
+
+    <!-- ==============================
+         Advertisements List
+    =============================== -->
+
+    <section
+        id="advertisementsList"
+        class="advertisements-list">
+
+
+        <div class="advertisements-loading">
+
+            ⏳ বিজ্ঞাপনের তথ্য লোড হচ্ছে...
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =================================
+     JavaScript
+================================= -->
+
+<script
+    type="module"
+    src="js/admin-advertisements.js">
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e3b">
+
+<title>অ্যাকাউন্ট সেটিংস - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#f3f7f5;
+    color:#18352a;
+    font-family:'Hind Siliguri',sans-serif;
+}
+
+/* Header */
+
+.settings-header{
+    background:linear-gradient(135deg,#064d32,#087a4b,#10a568);
+    color:white;
+    padding:25px 18px 35px;
+    border-radius:0 0 27px 27px;
+}
+
+.header-inner{
+    max-width:550px;
+    margin:auto;
+}
+
+.back-button{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.settings-header h1{
+    font-size:25px;
+    margin:0;
+    font-weight:700;
+}
+
+.settings-header p{
+    margin:5px 0 0;
+    font-size:13px;
+    opacity:.85;
+}
+
+/* Main */
+
+.settings-container{
+    max-width:550px;
+    margin:22px auto 35px;
+    padding:0 15px;
+}
+
+/* User Card */
+
+.user-card{
+    background:white;
+    border-radius:19px;
+    padding:17px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    box-shadow:0 5px 20px rgba(0,60,35,.07);
+    margin-bottom:23px;
+}
+
+.user-avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#e5f3eb;
+    border:3px solid #e5f3eb;
+}
+
+.user-details{
+    min-width:0;
+    flex:1;
+}
+
+.user-details h3{
+    margin:0;
+    font-size:17px;
+    overflow-wrap:anywhere;
+}
+
+.user-details p{
+    margin:4px 0 0;
+    font-size:12px;
+    color:#829087;
+    overflow-wrap:anywhere;
+}
+
+/* Section */
+
+.section-title{
+    font-size:15px;
+    font-weight:700;
+    margin:22px 5px 11px;
+    color:#42614e;
+}
+
+/* Settings List */
+
+.settings-card{
+    background:white;
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,60,35,.05);
+}
+
+.setting-item{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:16px;
+    text-decoration:none;
+    color:#294b39;
+    border-bottom:1px solid #edf2ee;
+    cursor:pointer;
+    width:100%;
+    background:white;
+    font-family:inherit;
+    font-size:15px;
+    text-align:left;
+}
+
+.setting-item:last-child{
+    border-bottom:0;
+}
+
+.setting-item:active{
+    background:#f4faf6;
+}
+
+.setting-icon{
+    width:42px;
+    height:42px;
+    min-width:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:#e8f5ec;
+    font-size:20px;
+}
+
+.setting-text{
+    flex:1;
+}
+
+.setting-text strong{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+}
+
+.setting-text small{
+    display:block;
+    font-size:11px;
+    color:#8a978e;
+    margin-top:3px;
+}
+
+.arrow{
+    color:#a3aea6;
+    font-size:21px;
+}
+
+.danger-item{
+    color:#c62828;
+}
+
+.danger-item .setting-icon{
+    background:#fff0f0;
+}
+
+/* Status */
+
+#settingsStatus{
+    text-align:center;
+    margin:17px 0;
+    font-size:13px;
+    color:#087346;
+    line-height:1.6;
+}
+
+/* Footer */
+
+.settings-footer{
+    text-align:center;
+    color:#9aa69e;
+    font-size:11px;
+    margin-top:27px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Header -->
+
+<header class="settings-header">
+
+    <div class="header-inner">
+
+        <a href="account.html" class="back-button">
+            ← প্রোফাইলে ফিরে যান
+        </a>
+
+        <h1>অ্যাকাউন্ট সেটিংস</h1>
+
+        <p>
+            আপনার অ্যাকাউন্ট ও নিরাপত্তা পরিচালনা করুন
+        </p>
+
+    </div>
+
+</header>
+
+
+<!-- Main -->
+
+<main class="settings-container">
+
+
+    <!-- User Information -->
+
+    <section class="user-card">
+
+        <img
+            id="settingsProfilePhoto"
+            class="user-avatar"
+            alt="Profile"
+        >
+
+        <div class="user-details">
+
+            <h3 id="settingsProfileName">
+                ব্যবহারকারী
+            </h3>
+
+            <p id="settingsProfileEmail">
+                অ্যাকাউন্ট লোড হচ্ছে...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Account Settings -->
+
+    <h2 class="section-title">
+        ব্যক্তিগত সেটিংস
+    </h2>
+
+    <section class="settings-card">
+
+        <a href="edit-profile.html"
+            class="setting-item"
+        >
+
+            <span class="setting-icon">✏️</span>
+
+            <span class="setting-text">
+
+                <strong>প্রোফাইল সম্পাদনা</strong>
+
+                <small>
+                    আপনার ব্যক্তিগত তথ্য পরিবর্তন
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+
+        <a
+            href="privacy.html"
+            class="setting-item"
+        >
+
+            <span class="setting-icon">🔒</span>
+
+            <span class="setting-text">
+
+                <strong>গোপনীয়তা ও নিরাপত্তা</strong>
+
+                <small>
+                    গোপনীয়তা নীতি ও তথ্য সুরক্ষা
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+    </section>
+
+
+    <!-- Account Management -->
+
+    <h2 class="section-title">
+        অ্যাকাউন্ট পরিচালনা
+    </h2>
+
+    <section class="settings-card">
+
+        <button
+            type="button"
+            id="deleteAccountBtn"
+            class="setting-item danger-item"
+        >
+
+            <span class="setting-icon">🗑️</span>
+
+            <span class="setting-text">
+
+                <strong>অ্যাকাউন্ট মুছে ফেলার অনুরোধ</strong>
+
+                <small>
+                    অ্যাডমিনের অনুমোদন সাপেক্ষে
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </button>
+
+
+        <div
+            id="deletionRequestStatus"
+            style="padding:0 16px 15px;font-size:13px;color:#087346;line-height:1.7;"
+        ></div>
+
+
+        <button
+            type="button"
+            id="settingsLogoutBtn"
+            class="setting-item danger-item"
+        >
+
+            <span class="setting-icon">🚪</span>
+
+            <span class="setting-text">
+
+                <strong>লগআউট</strong>
+
+                <small>
+                    আপনার অ্যাকাউন্ট থেকে বের হয়ে যান
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </button>
+
+    </section>
+
+
+    <!-- Support -->
+
+    <h2 class="section-title">
+        অন্যান্য
+    </h2>
+
+    <section class="settings-card">
+
+        <a
+            href="data-deletion.html"
+            class="setting-item"
+        >
+
+            <span class="setting-icon">📄</span>
+
+            <span class="setting-text">
+
+                <strong>অ্যাকাউন্ট মুছে ফেলার নিয়ম</strong>
+
+                <small>
+                    তথ্য মুছে ফেলার বিস্তারিত নির্দেশনা
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+
+        <a
+            href="index.html"
+            class="setting-item"
+        >
+
+            <span class="setting-icon">🏠</span>
+
+            <span class="setting-text">
+
+                <strong>হোমপেজে ফিরে যান</strong>
+
+                <small>
+                    Smart Pekua-এর মূল পেজ
+                </small>
+
+            </span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+    </section>
+
+
+    <div id="settingsStatus"></div>
+
+
+    <footer class="settings-footer">
+
+        Smart Pekua • পেকুয়ার সকল তথ্য ও সেবা
+
+    </footer>
+
+
+</main>
+
+
+<script type="module" src="js/account-settings.js"></script>
+
+</body>
+</html>

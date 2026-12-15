@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>নতুন হাসপাতাল যোগ করুন</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/add-hospital.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo" alt="Logo">
+
+<div>
+
+<h1>নতুন হাসপাতাল</h1>
+
+<p>Smart Pekua Admin Panel</p>
+
+</div>
+
+</div>
+
+<a href="admin-hospitals.html" class="back-btn">
+
+← Back
+
+</a>
+
+</header>
+
+<div class="page-container">
+
+<form id="hospitalForm">
+
+<div class="form-group">
+
+<label>🏥 হাসপাতালের নাম</label>
+
+<input
+type="text"
+id="name"
+placeholder="যেমন: পেকুয়া উপজেলা স্বাস্থ্য কমপ্লেক্স"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>🏷️ হাসপাতালের ধরন</label>
+
+<select id="type" required>
+
+<option value="">নির্বাচন করুন</option>
+
+<option>সরকারি হাসপাতাল</option>
+
+<option>বেসরকারি হাসপাতাল</option>
+
+<option>ডায়াগনস্টিক সেন্টার</option>
+
+<option>ক্লিনিক</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>📍 ইউনিয়ন</label>
+
+<input
+type="text"
+id="union"
+placeholder="যেমন: পেকুয়া সদর"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>📌 ঠিকানা</label>
+
+<textarea
+id="address"
+rows="3"
+placeholder="সম্পূর্ণ ঠিকানা"
+required></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>☎️ হাসপাতালের ফোন</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="01XXXXXXXXX">
+
+</div>
+
+<div class="form-group">
+
+<label>🚑 অ্যাম্বুলেন্স নম্বর</label>
+
+<input
+type="tel"
+id="ambulance"
+placeholder="01XXXXXXXXX">
+
+</div>
+
+<div class="form-group">
+
+<label>🗺️ Google Map Link</label>
+
+<input
+type="url"
+id="map"
+placeholder="https://maps.google.com/...">
+
+</div>
+
+<div class="form-group">
+
+<label>🖼️ ছবির নাম</label>
+
+<input
+type="text"
+id="image"
+placeholder="hospital-default.jpg">
+
+<small>
+
+ছবি রাখুন:
+
+<b>images/hospitals/</b>
+
+</small>
+
+</div>
+
+<div class="form-group">
+
+<label>📊 স্ট্যাটাস</label>
+
+<select id="status">
+
+<option value="active">Active</option>
+
+<option value="pending">Pending</option>
+
+<option value="inactive">Inactive</option>
+
+</select>
+
+</div>
+
+<button
+type="submit"
+class="save-btn">
+
+💾 হাসপাতাল সংরক্ষণ করুন
+
+</button>
+
+</form>
+
+</div>
+
+<script type="module" src="js/add-hospital.js"></script>
+
+</body>
+
+</html>

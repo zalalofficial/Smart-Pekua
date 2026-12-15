@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#075e3b">
+    <meta name="color-scheme" content="light">
+
+    <title>Smart Pekua</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/splash.css">
+</head>
+
+<body>
+
+    <main class="splash">
+
+        <!-- Background Decorations -->
+        <div class="splash-bg">
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+            <div class="splash-circle circle-one"></div>
+            <div class="splash-circle circle-two"></div>
+        </div>
+
+        <!-- Main Content -->
+        <section class="splash-content">
+
+            <!-- Logo -->
+            <div class="splash-logo-wrap">
+
+                <div class="logo-glow"></div>
+
+                <img
+                    src="images/logo.png"
+                    class="splash-logo"
+                    alt="Smart Pekua Logo"
+                    fetchpriority="high">
+
+            </div>
+
+            <!-- App Name -->
+            <div class="splash-brand">
+
+                <h1>Smart Pekua</h1>
+
+                <p>পেকুয়ার সকল তথ্য ও সেবা</p>
+
+            </div>
+
+          <div class="splash-version">
+    Version <span id="splashVersion">লোড হচ্ছে...</span>
+</div>
+            <!-- Loading Section -->
+            <div class="loading-box">
+
+                <div class="loading-heading">
+                    <span class="loading-dot"></span>
+                    <span>আপনার অভিজ্ঞতা প্রস্তুত হচ্ছে</span>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="অ্যাপ লোড হচ্ছে"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div
+                        id="progressBar"
+                        class="progress-bar">
+                    </div>
+
+                </div>
+
+                <div class="loading-info">
+
+                    <span id="loadingText">
+                        লোড হচ্ছে...
+                    </span>
+
+                    <span
+                        id="loadingPercent"
+                        class="loading-percent">
+                        0%
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="splash-footer">
+
+            <div class="footer-line"></div>
+
+            <span>SMART PEKUA</span>
+
+            <small>পেকুয়া • কক্সবাজার • বাংলাদেশ</small>
+
+        </footer>
+
+    </main>
+
+    <script src="js/splash.js" defer></script>
+
+</body>
+</html>

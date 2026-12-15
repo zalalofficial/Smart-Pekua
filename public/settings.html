@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⚙️ সেটিংস - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/more.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+<body>
+
+<header class="page-header">
+
+<a href="services.html" class="back-btn">←</a>
+
+<h1>⚙️ সেটিংস</h1>
+
+</header>
+
+<div class="page-content">
+
+<div class="container">
+
+<a href="about.html" class="card">
+
+<div class="icon">ℹ️</div>
+
+<h3>আমাদের সম্পর্কে</h3>
+
+</a>
+
+  <a href="contact.html" class="card">
+    <div class="icon">📞</div>
+    <h3>যোগাযোগ করুন</h3>
+</a>
+
+<a href="#" class="card" id="shareBtn">
+
+<div class="icon">📤</div>
+
+<h3>অ্যাপ শেয়ার করুন</h3>
+
+</a>
+
+<a href="#" class="card" id="rateApp">
+
+<div class="icon">⭐</div>
+
+<h3>অ্যাপ রেটিং</h3>
+
+</a>
+
+<a href="donate.html" class="card">
+
+<div class="icon">❤️</div>
+
+<h3>অ্যাপ উন্নয়নে সহযোগিতা করুন</h3>
+
+</a>
+
+<a href="privacy.html" class="card">
+
+<div class="icon">📄</div>
+
+<h3>Privacy Policy</h3>
+
+</a>
+
+<a href="#" class="card">
+
+<div class="icon">📜</div>
+
+<h3>Terms & Conditions</h3>
+
+</a>
+  
+    <a href="#" class="card" id="darkModeBtn">
+        <div class="icon">🌙</div>
+        <h3>Dark Mode</h3>
+    </a>
+  
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("shareApp").addEventListener("click", async function (e) {
+
+    e.preventDefault();
+
+    const shareData = {
+
+        title: "Smart Pekua",
+
+        text: "পেকুয়া উপজেলার হাসপাতাল, ডাক্তার, অ্যাম্বুলেন্স, রক্তদাতা ও জরুরি তথ্য এক অ্যাপে। Smart Pekua ব্যবহার করুন।",
+
+        // এখন সাময়িকভাবে এই লিংক রাখো।
+        // পরে Netlify বা Play Store-এর লিংক এখানে বসাবে।
+        url: "https://smartpekua.netlify.app"
+
+    };
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share(shareData);
+
+        } catch (err) {
+
+            console.log(err);
+
+        }
+
+    } else {
+
+        navigator.clipboard.writeText(shareData.url);
+
+        alert("আপনার ব্রাউজারে Share সাপোর্ট নেই। অ্যাপের লিংক কপি করা হয়েছে।");
+
+    }
+
+});
+
+}else{
+
+alert("আপনার ফোনে Share সাপোর্ট করে না।");
+
+}
+
+});
+
+document.getElementById("rateApp").addEventListener("click", function(e){
+
+e.preventDefault();
+
+alert("Play Store-এ প্রকাশ করার পর এখানে Rating যুক্ত করা হবে।");
+
+});
+
+</script>
+
+  <nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+    <div>🏠</div>
+    <span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+    <div>📂</div>
+    <span>সেবাসমূহ</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+    <div>⭐</div>
+    <span>ফেভারিট</span>
+</a>
+
+<a href="more.html" class="nav-item">
+    <div>☰</div>
+    <span>আরও</span>
+</a>
+
+</nav>
+
+  <script src="js/theme.js"></script>
+  
+</body>
+
+</html>

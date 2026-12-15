@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Pekua Admin Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo">
+
+<div>
+
+<h1>Smart Pekua</h1>
+
+<p>Admin Dashboard</p>
+
+</div>
+
+</div>
+
+<button id="logoutBtn" class="logout-btn">
+
+🚪 Logout
+
+</button>
+
+</header>
+
+<!-- =========================================
+     Dashboard Statistics
+========================================= -->
+
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">🩸</div>
+        <div class="stat-info">
+            <span>রক্তদাতা</span>
+            <strong id="statBloodDonors">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">🏥</div>
+        <div class="stat-info">
+            <span>হাসপাতাল</span>
+            <strong id="statHospitals">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">👨‍⚕️</div>
+        <div class="stat-info">
+            <span>ডাক্তার</span>
+            <strong id="statDoctors">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">🚑</div>
+        <div class="stat-info">
+            <span>অ্যাম্বুলেন্স</span>
+            <strong id="statAmbulances">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">🚗</div>
+        <div class="stat-info">
+            <span>রেন্ট-এ কার</span>
+            <strong id="statRentCars">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">🎥</div>
+        <div class="stat-info">
+            <span>কন্টেন্ট ক্রিয়েটর</span>
+            <strong id="statCreators">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">🎤</div>
+        <div class="stat-info">
+            <span>আঞ্চলিক শিল্পী</span>
+            <strong id="statSingers">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">📰</div>
+        <div class="stat-info">
+            <span>সাংবাদিক</span>
+            <strong id="statJournalists">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">📢</div>
+        <div class="stat-info">
+            <span>নোটিশ</span>
+            <strong id="statNotices">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">📣</div>
+        <div class="stat-info">
+            <span>বিজ্ঞাপন</span>
+            <strong id="statAdvertisements">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+            <span>অভিযোগ</span>
+            <strong id="statComplaints">—</strong>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">📤</div>
+        <div class="stat-info">
+            <span>তথ্য পাঠানো</span>
+            <strong id="statSubmissions">—</strong>
+        </div>
+    </div>
+
+</section>
+
+<!-- =========================================
+     Pending Alerts
+========================================= -->
+
+<section class="pending-alerts">
+
+    <a href="admin-complaints.html" class="pending-alert-card">
+
+        <div class="pending-alert-icon">
+            ⚠️
+        </div>
+
+        <div class="pending-alert-content">
+
+            <span class="pending-alert-title">
+                Pending Complaints
+            </span>
+
+            <strong id="pendingComplaintsDashboard">
+                0
+            </strong>
+
+            <small>
+                অপেক্ষমাণ অভিযোগ
+            </small>
+
+        </div>
+
+        <div class="pending-alert-arrow">
+            →
+        </div>
+
+    </a>
+
+
+    <a href="submissions.html" class="pending-alert-card">
+
+        <div class="pending-alert-icon">
+            📤
+        </div>
+
+        <div class="pending-alert-content">
+
+            <span class="pending-alert-title">
+                Pending Submissions
+            </span>
+
+            <strong id="pendingSubmissionsDashboard">
+                0
+            </strong>
+
+            <small>
+                অপেক্ষমাণ তথ্য
+            </small>
+
+        </div>
+
+        <div class="pending-alert-arrow">
+            →
+        </div>
+
+    </a>
+
+</section>
+
+<div class="dashboard-container">
+
+<a href="admin-complaints.html" class="dashboard-card">
+
+<div class="icon">📝</div>
+
+<h3>অভিযোগ</h3>
+
+<p>Complaints</p>
+
+</a>
+
+<a href="submissions.html" class="dashboard-card">
+
+<div class="icon">📤</div>
+
+<h3>তথ্য পাঠানো</h3>
+
+<p>Submissions</p>
+
+</a>
+
+<a href="admin-blood-donors.html" class="dashboard-card">
+
+<div class="icon">🩸</div>
+
+<h3>রক্তদাতা</h3>
+
+<p>Blood Donors</p>
+
+</a>
+
+<a href="admin-hospitals.html" class="dashboard-card">
+
+<div class="icon">🏥</div>
+
+<h3>হাসপাতাল</h3>
+
+<p>Hospitals</p>
+
+</a>
+
+<a href="admin-doctors.html" class="dashboard-card">
+
+<div class="icon">👨‍⚕️</div>
+
+<h3>ডাক্তার</h3>
+
+<p>Doctors</p>
+
+</a>
+
+<a href="admin-ambulances.html" class="dashboard-card">
+
+<div class="icon">🚑</div>
+
+<h3>অ্যাম্বুলেন্স</h3>
+
+<p>Ambulance</p>
+
+</a>
+
+<a href="admin-rent-a-cars.html" class="dashboard-card">
+
+<div class="icon">🚗</div>
+
+<h3>রেন্ট-এ কার</h3>
+
+<p>Rent-a Car</p>
+
+</a>
+
+<a href="admin-content-creators.html" class="dashboard-card">
+
+<div class="icon">🎥</div>
+
+<h3>কন্টেন্ট ক্রিয়েটর</h3>
+
+<p>Content Creators</p>
+
+</a>
+
+<a href="admin-regional-singers.html" class="dashboard-card">
+
+<div class="icon">🎤</div>
+
+<h3>আঞ্চলিক শিল্পী</h3>
+
+<p>Regional Singers</p>
+
+</a>
+
+<a href="admin-journalists.html" class="dashboard-card">
+
+<div class="icon">📰</div>
+
+<h3>সাংবাদিক</h3>
+
+<p>Journalists</p>
+
+</a>
+
+<a href="notifications.html" class="dashboard-card">
+
+<div class="icon">🔔</div>
+
+<h3>Push Notification</h3>
+
+<p>সব ব্যবহারকারীকে বার্তা পাঠান</p>
+
+</a>
+
+  
+<!-- USER ACCOUNT MANAGEMENT -->
+
+<a href="account-management.html" class="dashboard-card">
+
+    <div class="icon">👤</div>
+
+    <h3>ব্যবহারকারী অ্যাকাউন্ট</h3>
+
+    <p>Account Management & Deletion Requests</p>
+
+</a>
+
+<!-- APP VERSION MANAGEMENT -->
+
+<a href="app-version.html" class="dashboard-card">
+
+<div class="icon">📱</div>
+
+<h3>App Version Management</h3>
+
+<p>অ্যাপ ভার্সন ও APK আপডেট নিয়ন্ত্রণ</p>
+
+</a>
+
+<a href="admin-notices.html" class="dashboard-card">
+
+<div class="icon">📢</div>
+
+<h3>নোটিশ</h3>
+
+<p>Notices</p>
+
+</a>
+
+<a href="advertisements.html" class="dashboard-card">
+
+<div class="icon">📣</div>
+
+<h3>বিজ্ঞাপন</h3>
+
+<p>Advertisements</p>
+
+</a>
+
+<a href="settings.html" class="dashboard-card">
+
+<div class="icon">⚙️</div>
+
+<h3>Settings</h3>
+
+<p>System</p>
+
+</a>
+
+<a href="../index.html" class="dashboard-card">
+
+<div class="icon">📱</div>
+
+<h3>User App</h3>
+
+<p>Open App</p>
+
+</a>
+
+</div>
+
+<script type="module" src="js/dashboard.js"></script>
+
+</body>
+
+</html>

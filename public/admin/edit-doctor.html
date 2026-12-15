@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ডাক্তার সম্পাদনা</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/add-doctor.css">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div class="header-left">
+
+<img src="../images/logo.png" class="logo">
+
+<div>
+
+<h1>ডাক্তার সম্পাদনা</h1>
+
+<p>Smart Pekua Admin Panel</p>
+
+</div>
+
+</div>
+
+<a href="admin-doctors.html" class="back-btn">
+
+← Back
+
+</a>
+
+</header>
+
+<div class="page-container">
+
+<form id="doctorForm">
+
+<div class="form-group">
+
+<label>👨‍⚕️ ডাক্তারের নাম</label>
+
+<input type="text" id="name" required>
+
+</div>
+
+<div class="form-group">
+
+<label>🩺 Specialist</label>
+
+<input type="text" id="specialist" required>
+
+</div>
+
+<div class="form-group">
+
+<label>🎓 Degree</label>
+
+<input type="text" id="degree">
+
+</div>
+
+<div class="form-group">
+
+<label>🏥 Hospital</label>
+
+<input type="text" id="hospital">
+
+</div>
+
+<div class="form-group">
+
+<label>📍 Chamber</label>
+
+<input type="text" id="chamber">
+
+</div>
+
+<div class="form-group">
+
+<label>📞 Phone</label>
+
+<input type="text" id="phone">
+
+</div>
+
+<div class="form-group">
+
+<label>🕒 Visiting Time</label>
+
+<input type="text" id="time">
+
+</div>
+
+<div class="form-group">
+
+<label>📌 উপজেলা</label>
+
+<input type="text" id="upazila">
+
+</div>
+
+<div class="form-group">
+
+<label>📝 Description</label>
+
+<textarea id="description" rows="5"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>🖼️ ছবির নাম</label>
+
+<input type="text" id="image">
+
+<small>শুধু ছবির নাম লিখুন (images/doctors ফোল্ডারে থাকবে)</small>
+
+</div>
+
+<div class="form-group">
+
+<label>🗺️ Google Map Link</label>
+
+<input type="url" id="map">
+
+</div>
+
+<div class="form-group">
+
+<label>📊 Status</label>
+
+<select id="status">
+
+<option value="active">Active</option>
+
+<option value="pending">Pending</option>
+
+<option value="inactive">Inactive</option>
+
+</select>
+
+</div>
+
+<button type="submit" class="save-btn">
+
+💾 পরিবর্তন সংরক্ষণ করুন
+
+</button>
+
+</form>
+
+</div>
+
+<script type="module" src="js/edit-doctor.js"></script>
+
+</body>
+
+</html>

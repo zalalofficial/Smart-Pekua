@@ -1,0 +1,26 @@
+{
+  "name": "Smart Pekua Admin",
+  "short_name": "Smart Admin",
+  "description": "Smart Pekua Admin Panel",
+  "start_url": "./login.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1e3a8a",
+  "background_color": "#f5f7fb",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "../assets/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

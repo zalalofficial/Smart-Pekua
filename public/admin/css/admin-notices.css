@@ -1,0 +1,572 @@
+/* =========================================
+   SMART PEKUA
+   ADMIN NOTICE MANAGEMENT
+   Standalone CSS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fa !important;
+    color: #222;
+}
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 15px 50px !important;
+}
+
+
+/* =========================================
+   TOP AREA
+========================================= */
+
+.admin-top {
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+    padding: 18px;
+
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.admin-top > div {
+    min-width: 0;
+}
+
+.admin-top h2 {
+    margin: 0 0 5px !important;
+
+    color: #222 !important;
+
+    font-size: 21px !important;
+    line-height: 1.4;
+}
+
+.admin-top p {
+    margin: 0 !important;
+
+    color: #777 !important;
+
+    font-size: 13px !important;
+}
+
+
+/* =========================================
+   ADD NOTICE BUTTON
+========================================= */
+
+.add-notice-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 11px 15px !important;
+
+    background: #1e88e5 !important;
+    color: #ffffff !important;
+
+    border: 0 !important;
+    border-radius: 9px !important;
+
+    text-decoration: none !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    white-space: nowrap;
+
+    box-shadow: 0 3px 8px rgba(30, 136, 229, 0.22);
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-wrapper {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.search-wrapper .search-box,
+#noticeSearch {
+    display: block !important;
+
+    width: 100% !important;
+    height: 48px !important;
+
+    margin: 0 !important;
+    padding: 0 15px !important;
+
+    background: #ffffff !important;
+    color: #222 !important;
+
+    border: 1px solid #dcdfe4 !important;
+    border-radius: 10px !important;
+
+    outline: none !important;
+
+    font-family: inherit;
+    font-size: 14px !important;
+
+    box-shadow: none !important;
+}
+
+.search-wrapper .search-box:focus,
+#noticeSearch:focus {
+    border-color: #1e88e5 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(30, 136, 229, 0.10) !important;
+}
+
+
+/* =========================================
+   NOTICE COUNT
+========================================= */
+
+.notice-count {
+    display: block !important;
+
+    margin: 12px 0 15px !important;
+
+    padding: 9px 12px;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+
+    color: #555 !important;
+
+    font-size: 13px !important;
+}
+
+
+/* =========================================
+   NOTICE LIST
+========================================= */
+
+#noticeList {
+    width: 100% !important;
+}
+
+
+/* =========================================
+   NOTICE CARD
+========================================= */
+
+#noticeList .admin-notice-card {
+    width: 100% !important;
+
+    display: flex !important;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin: 0 0 15px !important;
+    padding: 15px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e1e5ea !important;
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.06) !important;
+
+    overflow: hidden !important;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+#noticeList .notice-image {
+    display: block !important;
+
+    width: 100px !important;
+    height: 100px !important;
+
+    min-width: 100px !important;
+    max-width: 100px !important;
+
+    margin: 0 !important;
+
+    object-fit: cover !important;
+
+    background: #eeeeee !important;
+
+    border-radius: 10px !important;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+#noticeList .admin-notice-content {
+    display: block !important;
+
+    flex: 1 1 auto !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* =========================================
+   CATEGORY / STATUS
+========================================= */
+
+#noticeList .notice-card-top {
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 0 0 7px !important;
+}
+
+#noticeList .notice-category {
+    display: inline-block !important;
+
+    padding: 4px 9px !important;
+
+    background: #e3f2fd !important;
+    color: #1565c0 !important;
+
+    border-radius: 20px !important;
+
+    font-size: 11px !important;
+    font-weight: 600 !important;
+
+    white-space: nowrap;
+}
+
+#noticeList .notice-status {
+    display: inline-block !important;
+
+    padding: 4px 9px !important;
+
+    border-radius: 20px !important;
+
+    font-size: 10px !important;
+    font-weight: 600 !important;
+
+    white-space: nowrap;
+}
+
+#noticeList .notice-status.published {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+#noticeList .notice-status.draft {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+#noticeList .admin-notice-content h3 {
+    display: block !important;
+
+    margin: 4px 0 7px !important;
+    padding: 0 !important;
+
+    color: #222 !important;
+
+    font-size: 17px !important;
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+#noticeList .notice-date {
+    display: block !important;
+
+    margin: 0 0 8px !important;
+
+    color: #777 !important;
+
+    font-size: 12px !important;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+#noticeList .admin-notice-content p {
+    display: -webkit-box !important;
+
+    margin: 0 0 13px !important;
+    padding: 0 !important;
+
+    color: #555 !important;
+
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+#noticeList .notice-actions {
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+#noticeList .edit-btn {
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px !important;
+
+    background: #e3f2fd !important;
+    color: #1565c0 !important;
+
+    border: 0 !important;
+    border-radius: 7px !important;
+
+    text-decoration: none !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+#noticeList .delete-btn {
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px !important;
+
+    background: #ffebee !important;
+    color: #c62828 !important;
+
+    border: 0 !important;
+    border-radius: 7px !important;
+
+    font-family: inherit;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer;
+}
+
+#noticeList .delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+#noticeList .loading-message {
+    display: block !important;
+
+    width: 100%;
+
+    padding: 35px 15px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+
+    text-align: center;
+
+    color: #777 !important;
+
+    font-size: 14px !important;
+}
+
+
+/* =========================================
+   NO RESULT
+========================================= */
+
+#noResult {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 35px 15px !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+
+    text-align: center;
+
+    color: #777 !important;
+
+    font-size: 14px !important;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .page-content {
+        padding: 15px 10px 35px !important;
+    }
+
+    .admin-top {
+        padding: 14px !important;
+        gap: 10px;
+    }
+
+    .admin-top h2 {
+        font-size: 18px !important;
+    }
+
+    .admin-top p {
+        font-size: 11px !important;
+    }
+
+    .add-notice-btn {
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+    }
+
+    #noticeList .admin-notice-card {
+        gap: 10px;
+
+        padding: 12px !important;
+
+        border-radius: 12px !important;
+    }
+
+    #noticeList .notice-image {
+        width: 75px !important;
+        height: 75px !important;
+
+        min-width: 75px !important;
+        max-width: 75px !important;
+    }
+
+    #noticeList .admin-notice-content h3 {
+        font-size: 14px !important;
+    }
+
+    #noticeList .admin-notice-content p {
+        font-size: 11px !important;
+
+        -webkit-line-clamp: 2;
+    }
+
+    #noticeList .edit-btn,
+    #noticeList .delete-btn {
+        padding: 7px 9px !important;
+
+        font-size: 11px !important;
+    }
+}
+
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .admin-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-notice-btn {
+        width: 100%;
+    }
+
+    #noticeList .notice-image {
+        width: 65px !important;
+        height: 65px !important;
+
+        min-width: 65px !important;
+        max-width: 65px !important;
+    }
+
+    #noticeList .admin-notice-card {
+        padding: 10px !important;
+    }
+}

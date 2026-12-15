@@ -1,0 +1,596 @@
+/* ==========================
+   Admin Content Creators
+========================== */
+
+body{
+    margin:0;
+    background:#F4F7FB;
+    font-family:"AdorshoLipi",sans-serif;
+}
+
+
+/* ==========================
+   Header
+========================== */
+
+.dashboard-header{
+
+    min-height:70px;
+
+    background:#1E88E5;
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:10px 18px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.15);
+
+    box-sizing:border-box;
+
+}
+
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    min-width:0;
+
+}
+
+
+.logo{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    object-fit:contain;
+
+    flex-shrink:0;
+
+}
+
+
+.header-left h1{
+
+    margin:0;
+
+    font-size:20px;
+
+    line-height:1.4;
+
+}
+
+
+.header-left p{
+
+    margin:2px 0 0;
+
+    font-size:13px;
+
+    opacity:.9;
+
+}
+
+
+/* ==========================
+   Back Button
+========================== */
+
+.back-btn{
+
+    background:#fff;
+
+    color:#1976D2;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+}
+
+
+/* ==========================
+   Page Content
+========================== */
+
+.page-content{
+
+    padding:18px;
+
+}
+
+
+/* ==========================
+   Top Actions
+========================== */
+
+.top-actions{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+#searchInput{
+
+    flex:1;
+
+    min-width:220px;
+
+    padding:14px 16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#fff;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    font-size:15px;
+
+    font-family:"AdorshoLipi",sans-serif;
+
+    outline:none;
+
+    box-sizing:border-box;
+
+}
+
+
+#searchInput:focus{
+
+    box-shadow:
+        0 0 0 3px rgba(30,136,229,.12),
+        0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+.add-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#2E7D32;
+
+    color:#fff;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+}
+
+
+/* ==========================
+   Creator Card
+========================== */
+
+.creator-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    transition:.2s;
+
+}
+
+
+.creator-card:active{
+
+    transform:scale(.99);
+
+}
+
+
+/* ==========================
+   Creator Image
+========================== */
+
+.creator-image{
+
+    width:85px;
+
+    height:85px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid #E3F2FD;
+
+    background:#eee;
+
+    flex-shrink:0;
+
+}
+
+
+/* ==========================
+   Creator Info
+========================== */
+
+.creator-info{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+.creator-name{
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    margin:0 0 5px;
+
+    color:#222;
+
+}
+
+
+.creator-category{
+
+    font-size:14px;
+
+    color:#1976D2;
+
+    margin-bottom:5px;
+
+}
+
+
+.creator-meta{
+
+    font-size:14px;
+
+    color:#666;
+
+    line-height:1.7;
+
+}
+
+
+/* ==========================
+   Social Links
+========================== */
+
+.creator-social{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin-top:8px;
+
+}
+
+
+.social-badge{
+
+    display:inline-block;
+
+    padding:5px 9px;
+
+    border-radius:20px;
+
+    color:#fff;
+
+    font-size:12px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+
+.facebook{
+
+    background:#1877F2;
+
+}
+
+
+.youtube{
+
+    background:#FF0000;
+
+}
+
+.whatsapp{
+    background:#25D366;
+}
+
+
+/* ==========================
+   Card Actions
+========================== */
+
+.card-actions{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    min-width:85px;
+
+}
+
+
+.edit-btn,
+.delete-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:40px;
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    box-sizing:border-box;
+
+    font-size:14px;
+
+    font-family:"AdorshoLipi",sans-serif;
+
+    font-weight:bold;
+
+}
+
+
+.edit-btn{
+
+    background:#1976D2;
+
+    color:#fff;
+
+    text-decoration:none;
+
+}
+
+
+.delete-btn{
+
+    background:#D32F2F;
+
+    color:#fff;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+/* ==========================
+   Empty Box
+========================== */
+
+.empty-box{
+
+    background:#fff;
+
+    padding:40px 20px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    color:#666;
+
+    font-size:16px;
+
+}
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:700px){
+
+    .dashboard-header{
+
+        align-items:center;
+
+        padding:10px 12px;
+
+    }
+
+
+    .logo{
+
+        width:45px;
+
+        height:45px;
+
+    }
+
+
+    .header-left h1{
+
+        font-size:16px;
+
+    }
+
+
+    .header-left p{
+
+        font-size:12px;
+
+    }
+
+
+    .back-btn{
+
+        padding:9px 11px;
+
+        font-size:13px;
+
+    }
+
+
+    .page-content{
+
+        padding:15px 12px;
+
+    }
+
+
+    .top-actions{
+
+        flex-direction:column;
+
+    }
+
+
+    #searchInput{
+
+        width:100%;
+
+        min-width:0;
+
+    }
+
+
+    .add-btn{
+
+        width:100%;
+
+        box-sizing:border-box;
+
+    }
+
+
+    .creator-card{
+
+        align-items:flex-start;
+
+        flex-wrap:wrap;
+
+        padding:14px;
+
+    }
+
+
+    .creator-image{
+
+        width:75px;
+
+        height:75px;
+
+    }
+
+
+    .creator-info{
+
+        flex:1;
+
+        min-width:calc(100% - 95px);
+
+    }
+
+
+    .creator-name{
+
+        font-size:18px;
+
+    }
+
+
+    .creator-category,
+    .creator-meta{
+
+        font-size:13px;
+
+    }
+
+
+    .card-actions{
+
+        width:100%;
+
+        flex-direction:row;
+
+        min-width:0;
+
+        margin-top:5px;
+
+    }
+
+
+    .edit-btn,
+    .delete-btn{
+
+        flex:1;
+
+    }
+
+}

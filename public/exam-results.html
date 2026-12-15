@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="theme-color"
+    content="#1E88E5">
+
+<title>পরীক্ষার ফলাফল - Smart Pekua</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<style>
+
+/* ==========================
+   Exam Results Page
+========================== */
+
+.results-page {
+
+    padding: 20px 15px 130px;
+
+}
+
+
+/* ==========================
+   Intro
+========================== */
+
+.results-intro {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.results-intro .results-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.results-intro h2 {
+
+    margin: 5px 0;
+
+    font-size: 23px;
+
+}
+
+
+.results-intro p {
+
+    margin: 5px 0;
+
+    color: #666;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================
+   Result Cards
+========================== */
+
+.results-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 14px;
+
+}
+
+
+.result-card {
+
+    text-decoration: none;
+
+    color: inherit;
+
+    background: #fff;
+
+    border-radius: 15px;
+
+    padding: 20px 12px;
+
+    text-align: center;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,0.08);
+
+    border: 1px solid #eee;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+/* Touch Effect */
+
+.result-card:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* Icon */
+
+.result-card .icon {
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* Title */
+
+.result-card h3 {
+
+    margin: 5px 0;
+
+    font-size: 17px;
+
+    color: #222;
+
+}
+
+
+/* Description */
+
+.result-card p {
+
+    margin: 5px 0 0;
+
+    font-size: 12px;
+
+    color: #777;
+
+}
+
+
+/* ==========================
+   Notice
+========================== */
+
+.results-note {
+
+    margin-top: 22px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: #f1f7ff;
+
+    color: #444;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 360px) {
+
+    .results-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="page-header">
+
+    <a
+        href="services.html"
+        class="back-btn">
+
+        ←
+
+    </a>
+
+
+    <h1>
+        📊 পরীক্ষার ফলাফল
+    </h1>
+
+</header>
+
+
+
+<!-- ==========================
+     Main Content
+========================== -->
+
+<main class="results-page">
+
+
+    <!-- Intro -->
+
+    <div class="results-intro">
+
+        <div class="results-icon">
+            📊
+        </div>
+
+
+        <h2>
+            পরীক্ষার ফলাফল
+        </h2>
+
+
+        <p>
+            আপনার প্রয়োজনীয় পরীক্ষার ফলাফল দেখুন
+        </p>
+
+    </div>
+
+
+
+    <!-- ==========================
+         Result Cards
+    ========================== -->
+
+    <div class="results-list">
+
+
+        <!-- ==========================
+             SSC
+        ========================== -->
+
+        <a
+            href="https://educationboardresults.gov.bd/v2/home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                📝
+            </div>
+
+
+            <h3>
+                SSC / সমমান
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+
+        <!-- ==========================
+             HSC
+        ========================== -->
+
+        <a
+            href="https://educationboardresults.gov.bd/v2/home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                🎓
+            </div>
+
+
+            <h3>
+                HSC / সমমান
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+
+        <!-- ==========================
+             Dakhil
+        ========================== -->
+
+        <a
+            href="https://educationboardresults.gov.bd/v2/home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                📚
+            </div>
+
+
+            <h3>
+                দাখিল / সমমান
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+
+        <!-- ==========================
+             Alim
+        ========================== -->
+
+        <a
+            href="https://educationboardresults.gov.bd/v2/home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                🎓
+            </div>
+
+
+            <h3>
+                আলিম / সমমান
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+
+        <!-- ==========================
+             Technical Education
+        ========================== -->
+
+        <a
+            href="https://educationboardresults.gov.bd/v2/home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                🛠️
+            </div>
+
+
+            <h3>
+                কারিগরি শিক্ষা
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+
+        <!-- ==========================
+             National University
+        ========================== -->
+
+        <a
+            href="https://results.nu.ac.bd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="result-card">
+
+
+            <div class="icon">
+                🏛️
+            </div>
+
+
+            <h3>
+                জাতীয় বিশ্ববিদ্যালয়
+            </h3>
+
+
+            <p>
+                ফলাফল দেখুন →
+            </p>
+
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- ==========================
+         Information Note
+    ========================== -->
+
+    <div class="results-note">
+
+        ℹ️ ফলাফল দেখতে সংশ্লিষ্ট সরকারি
+        শিক্ষা বোর্ড বা বিশ্ববিদ্যালয়ের
+        ওয়েবসাইটে যেতে হবে।
+
+        <br>
+
+        Smart Pekua কোনো পরীক্ষার ফলাফল
+        সংরক্ষণ বা প্রকাশ করে না।
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ==========================
+     Bottom Navigation
+========================== -->
+
+<nav class="bottom-nav">
+
+
+    <!-- Home -->
+
+    <a
+        href="index.html"
+        class="nav-item">
+
+
+        <div>
+            🏠
+        </div>
+
+
+        <span>
+            হোম
+        </span>
+
+
+    </a>
+
+
+
+    <!-- Services -->
+
+    <a
+        href="services.html"
+        class="nav-item active">
+
+
+        <div>
+            📂
+        </div>
+
+
+        <span>
+            সেবা
+        </span>
+
+
+    </a>
+
+
+
+    <!-- Favorites -->
+
+    <a
+        href="favorites.html"
+        class="nav-item">
+
+
+        <div>
+            ⭐
+        </div>
+
+
+        <span>
+            প্রিয়
+        </span>
+
+
+    </a>
+
+
+
+    <!-- More -->
+
+    <a
+        href="more.html"
+        class="nav-item">
+
+
+        <div>
+            ☰
+        </div>
+
+
+        <span>
+            আরও
+        </span>
+
+
+    </a>
+
+
+</nav>
+
+<script src="js/theme.js"></script>
+  
+</body>
+
+</html>

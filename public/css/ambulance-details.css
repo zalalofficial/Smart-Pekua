@@ -1,0 +1,383 @@
+/* =========================================
+   SMART PEKUA
+   Ambulance Details - Premium Design
+========================================= */
+
+.ambulance-details-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 20px auto 110px;
+    padding: 0 0 22px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border-radius: 26px;
+    overflow: hidden;
+
+    border: 1px solid #e8eef4;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   Ambulance Image
+========================================= */
+
+.ambulance-details-image {
+    display: block;
+
+    width: 100%;
+    height: 245px;
+
+    object-fit: cover;
+
+    background: #eef5fa;
+}
+
+
+/* =========================================
+   Owner Image
+========================================= */
+
+.owner-image-box {
+    position: relative;
+    z-index: 5;
+
+    width: 92px;
+    height: 92px;
+
+    margin: -46px auto 12px;
+
+    padding: 4px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+
+.owner-image {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    background: #edf2f6;
+}
+
+
+/* =========================================
+   Name
+========================================= */
+
+#ambulanceName {
+    margin: 0 18px 6px;
+
+    text-align: center;
+
+    color: #17202a;
+
+    font-size: 23px;
+    line-height: 1.4;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   Type
+========================================= */
+
+#ambulanceType {
+    display: table;
+
+    margin: 0 auto 22px;
+
+    padding: 6px 13px;
+
+    background: #eaf4ff;
+
+    border-radius: 20px;
+
+    color: #1976d2;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Information Area
+========================================= */
+
+.info-box {
+    position: relative;
+
+    margin: 0 16px 11px;
+
+    padding: 14px 15px 14px 52px;
+
+    box-sizing: border-box;
+
+    background: #f8fafc;
+
+    border: 1px solid #edf1f5;
+
+    border-radius: 16px;
+}
+
+
+/* Icon-style left spacing */
+
+.info-box::before {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f3ff;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+
+/* Address */
+
+.info-box:nth-of-type(1)::before {
+    content: "📍";
+}
+
+
+/* Service */
+
+.info-box:nth-of-type(2)::before {
+    content: "🕒";
+}
+
+
+/* Phone */
+
+.info-box:nth-of-type(3)::before {
+    content: "📞";
+}
+
+
+.info-box h3 {
+    margin: 0 0 4px;
+
+    color: #687580;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.info-box p {
+    margin: 0;
+
+    color: #202a33;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    font-weight: 600;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.ambulance-details-card .ambulance-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin: 20px 16px 0;
+}
+
+
+.ambulance-details-card .ambulance-buttons a {
+    flex: 1;
+
+    min-height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    border-radius: 15px;
+
+    text-decoration: none !important;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition:
+        transform .15s ease,
+        opacity .15s ease;
+}
+
+
+.ambulance-details-card
+.ambulance-buttons a:active {
+    transform: scale(.97);
+}
+
+
+/* Call */
+
+.ambulance-details-card .call-btn {
+    background: #2e9b52;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(46, 155, 82, .20);
+}
+
+
+/* Map */
+
+.ambulance-details-card .map-btn {
+    background: #1976d2;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(25, 118, 210, .20);
+}
+
+
+/* =========================================
+   Page Content
+========================================= */
+
+.page-content {
+    padding: 0 15px;
+}
+
+
+/* =========================================
+   Small Mobile
+========================================= */
+
+@media (max-width: 380px) {
+
+    .ambulance-details-card {
+        margin-top: 15px;
+
+        border-radius: 22px;
+    }
+
+
+    .ambulance-details-image {
+        height: 205px;
+    }
+
+
+    .owner-image-box {
+        width: 80px;
+        height: 80px;
+
+        margin-top: -40px;
+    }
+
+
+    #ambulanceName {
+        font-size: 20px;
+
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+
+    #ambulanceType {
+        font-size: 12px;
+
+        margin-bottom: 17px;
+    }
+
+
+    .info-box {
+        margin-left: 12px;
+        margin-right: 12px;
+
+        padding-left: 48px;
+    }
+
+
+    .info-box p {
+        font-size: 13px;
+    }
+
+
+    .ambulance-details-card
+    .ambulance-buttons {
+        margin-left: 12px;
+        margin-right: 12px;
+
+        gap: 8px;
+    }
+
+
+    .ambulance-details-card
+    .ambulance-buttons a {
+        min-height: 47px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   Larger Screen
+========================================= */
+
+@media (min-width: 600px) {
+
+    .ambulance-details-card {
+        margin-top: 30px;
+    }
+
+
+    .ambulance-details-image {
+        height: 300px;
+    }
+
+}

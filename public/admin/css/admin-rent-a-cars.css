@@ -1,0 +1,1266 @@
+/* =========================================================
+   SMART PEKUA
+   ADMIN - RENT A CAR
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    font-family:
+        "Hind Siliguri",
+        "Noto Sans Bengali",
+        Arial,
+        sans-serif;
+
+    background: #f4f7fb;
+    color: #263238;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1565c0,
+            #1e88e5
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 18px rgba(21, 101, 192, 0.22);
+}
+
+
+.admin-back-btn {
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.16);
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.admin-back-btn:active {
+    transform: scale(0.94);
+
+    background:
+        rgba(255, 255, 255, 0.25);
+}
+
+
+.admin-header-content {
+    min-width: 0;
+}
+
+
+.admin-header-content h1 {
+    margin: 0;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+
+.admin-header-content p {
+    margin: 2px 0 0;
+
+    color:
+        rgba(255, 255, 255, 0.82);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.admin-container {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 18px 14px 40px;
+}
+
+
+/* =========================================================
+   ADMIN CARD
+========================================================= */
+
+.admin-card {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding: 18px;
+
+    background: #ffffff;
+
+    border:
+        1px solid
+        rgba(30, 136, 229, 0.08);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 7px 24px
+        rgba(0, 0, 0, 0.055);
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+.section-title-icon {
+    flex: 0 0 45px;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #bbdefb
+        );
+
+    font-size: 21px;
+}
+
+
+.section-title h2 {
+    margin: 0;
+
+    color: #263238;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+
+.section-title p {
+    margin: 3px 0 0;
+
+    color: #78909c;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#rentCarForm {
+    width: 100%;
+}
+
+
+.form-group {
+    width: 100%;
+
+    margin-bottom: 15px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #37474f;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+.form-group label span {
+    color: #e53935;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    max-width: 100%;
+
+    display: block;
+
+    padding: 12px 13px;
+
+    border:
+        1px solid
+        #dce4ec;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #fbfcfe;
+
+    color: #263238;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-group input {
+    min-height: 46px;
+}
+
+
+.form-group select {
+    min-height: 46px;
+
+    cursor: pointer;
+}
+
+
+.form-group textarea {
+    min-height: 105px;
+
+    resize: vertical;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1e88e5;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(30, 136, 229, 0.10);
+}
+
+
+.form-group small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #90a4ae;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.save-btn,
+.cancel-btn {
+    min-height: 48px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    padding: 11px 15px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.save-btn {
+    flex: 1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1e88e5,
+            #1565c0
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 15px
+        rgba(21, 101, 192, 0.20);
+}
+
+
+.cancel-btn {
+    flex: 0 0 auto;
+
+    background: #eceff1;
+
+    color: #455a64;
+}
+
+
+.save-btn:active,
+.cancel-btn:active {
+    transform: scale(0.97);
+}
+
+
+.save-btn:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-card {
+    padding-bottom: 16px;
+}
+
+
+.search-box {
+    width: 100%;
+
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0 13px;
+
+    border:
+        1px solid
+        #dce4ec;
+
+    border-radius: 13px;
+
+    background: #fbfcfe;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.search-box:focus-within {
+    border-color: #1e88e5;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(30, 136, 229, 0.10);
+}
+
+
+.search-box span {
+    flex: 0 0 auto;
+
+    font-size: 18px;
+}
+
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+
+    height: 46px;
+
+    border: 0;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #263238;
+
+    font-family: inherit;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   COUNT
+========================================================= */
+
+.cars-count-box {
+    width: 100%;
+
+    margin-bottom: 13px;
+
+    padding: 11px 14px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #f5fbff
+        );
+
+    border:
+        1px solid
+        rgba(30, 136, 229, 0.08);
+
+    color: #1565c0;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   LIST
+========================================================= */
+
+.admin-rent-car-list {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+
+/* =========================================================
+   ADMIN CAR ITEM
+========================================================= */
+
+.admin-rent-car-item {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border:
+        1px solid
+        rgba(30, 136, 229, 0.08);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(0, 0, 0, 0.055);
+
+    animation:
+        adminCarIn
+        0.35s
+        ease
+        both;
+}
+
+
+/* =========================================================
+   ITEM TOP
+========================================================= */
+
+.admin-car-main {
+    display: flex;
+
+    gap: 13px;
+
+    padding: 14px;
+}
+
+
+.admin-car-image-box {
+    position: relative;
+
+    flex: 0 0 105px;
+
+    width: 105px;
+    height: 105px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #eef3f7;
+}
+
+
+.admin-car-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.admin-car-status {
+    position: absolute;
+
+    left: 6px;
+    bottom: 6px;
+
+    padding: 4px 7px;
+
+    border-radius: 20px;
+
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+
+.admin-car-status.available {
+    background: #2e7d32;
+}
+
+
+.admin-car-status.rented {
+    background: #c62828;
+}
+
+
+/* =========================================================
+   ITEM CONTENT
+========================================================= */
+
+.admin-car-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.admin-car-name {
+    margin: 0 0 5px;
+
+    color: #263238;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    line-height: 1.35;
+
+    word-break: break-word;
+}
+
+
+.admin-car-type {
+    margin-bottom: 8px;
+
+    color: #1565c0;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.admin-car-meta {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.admin-car-meta-item {
+    display: flex;
+
+    gap: 6px;
+
+    color: #607d8b;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    word-break: break-word;
+}
+
+
+.admin-car-description {
+    margin: 8px 0 0;
+
+    color: #78909c;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.admin-car-actions {
+    display: flex;
+
+    gap: 8px;
+
+    padding:
+        0
+        14px
+        14px;
+}
+
+
+.admin-edit-btn,
+.admin-delete-btn {
+    flex: 1;
+
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.admin-edit-btn {
+    background: #e3f2fd;
+
+    color: #1565c0;
+}
+
+
+.admin-delete-btn {
+    background: #ffebee;
+
+    color: #c62828;
+}
+
+
+.admin-edit-btn:active,
+.admin-delete-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading-box {
+    width: 100%;
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    color: #78909c;
+}
+
+
+.loading-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    background: #e3f2fd;
+
+    font-size: 32px;
+
+    animation:
+        adminLoading
+        1.2s
+        ease-in-out
+        infinite;
+}
+
+
+.loading-box p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-box {
+    width: 100%;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    border:
+        1px solid
+        #edf1f5;
+}
+
+
+.empty-icon {
+    margin-bottom: 10px;
+
+    font-size: 45px;
+}
+
+
+.empty-box h3 {
+    margin: 0 0 5px;
+
+    color: #455a64;
+
+    font-size: 17px;
+}
+
+
+.empty-box p {
+    margin: 0;
+
+    color: #90a4ae;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.admin-message {
+    position: fixed;
+
+    left: 50%;
+    bottom: 20px;
+
+    z-index: 2000;
+
+    width: calc(100% - 28px);
+    max-width: 500px;
+
+    transform:
+        translateX(-50%);
+
+    padding: 13px 15px;
+
+    border-radius: 13px;
+
+    background: #263238;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.20);
+
+    animation:
+        messageIn
+        0.3s
+        ease
+        both;
+}
+
+
+.admin-message.success {
+    background: #2e7d32;
+}
+
+
+.admin-message.error {
+    background: #c62828;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes adminCarIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes adminLoading {
+
+    0%,
+    100% {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.08);
+
+        opacity: 0.65;
+    }
+}
+
+
+@keyframes messageIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .admin-header {
+        min-height: 65px;
+
+        padding: 10px 12px;
+    }
+
+
+    .admin-back-btn {
+        flex-basis: 40px;
+
+        width: 40px;
+        height: 40px;
+    }
+
+
+    .admin-header-content h1 {
+        font-size: 19px;
+    }
+
+
+    .admin-container {
+        padding:
+            14px
+            10px
+            35px;
+    }
+
+
+    .admin-card {
+        padding: 14px;
+
+        border-radius: 17px;
+    }
+
+
+    .section-title {
+        gap: 10px;
+
+        margin-bottom: 16px;
+    }
+
+
+    .section-title-icon {
+        flex-basis: 40px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 19px;
+    }
+
+
+    .section-title h2 {
+        font-size: 16px;
+    }
+
+
+    .section-title p {
+        font-size: 11px;
+    }
+
+
+    .admin-car-main {
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+
+    .admin-car-image-box {
+        flex-basis: 90px;
+
+        width: 90px;
+        height: 90px;
+    }
+
+
+    .admin-car-name {
+        font-size: 15px;
+    }
+
+
+    .admin-car-actions {
+        padding:
+            0
+            12px
+            12px;
+    }
+}
+
+
+/* =========================================================
+   EXTRA SMALL
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .admin-container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+
+    .admin-car-main {
+        flex-direction: column;
+    }
+
+
+    .admin-car-image-box {
+        width: 100%;
+        height: 180px;
+
+        flex-basis: auto;
+    }
+
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+
+    .cancel-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark-mode,
+.dark-mode {
+    background: #121212;
+
+    color: #eeeeee;
+}
+
+
+body.dark-mode .admin-card,
+.dark-mode .admin-card,
+body.dark-mode .admin-rent-car-item,
+.dark-mode .admin-rent-car-item,
+body.dark-mode .loading-box,
+.dark-mode .loading-box,
+body.dark-mode .empty-box,
+.dark-mode .empty-box {
+    background: #1e1e1e;
+
+    border-color:
+        rgba(255, 255, 255, 0.07);
+
+    box-shadow:
+        0 7px 24px
+        rgba(0, 0, 0, 0.30);
+}
+
+
+body.dark-mode .section-title h2,
+.dark-mode .section-title h2,
+body.dark-mode .admin-car-name,
+.dark-mode .admin-car-name {
+    color: #f5f5f5;
+}
+
+
+body.dark-mode .section-title p,
+.dark-mode .section-title p,
+body.dark-mode .admin-car-meta-item,
+.dark-mode .admin-car-meta-item,
+body.dark-mode .admin-car-description,
+.dark-mode .admin-car-description {
+    color: #aab7bf;
+}
+
+
+body.dark-mode .form-group label,
+.dark-mode .form-group label {
+    color: #e0e0e0;
+}
+
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea,
+.dark-mode .form-group input,
+.dark-mode .form-group select,
+.dark-mode .form-group textarea {
+    background: #252525;
+
+    border-color:
+        rgba(255, 255, 255, 0.10);
+
+    color: #eeeeee;
+}
+
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .form-group textarea:focus,
+.dark-mode .form-group input:focus,
+.dark-mode .form-group select:focus,
+.dark-mode .form-group textarea:focus {
+    background: #292929;
+
+    border-color: #64b5f6;
+}
+
+
+body.dark-mode .search-box,
+.dark-mode .search-box {
+    background: #252525;
+
+    border-color:
+        rgba(255, 255, 255, 0.10);
+}
+
+
+body.dark-mode .search-box input,
+.dark-mode .search-box input {
+    color: #eeeeee;
+}
+
+
+body.dark-mode .cars-count-box,
+.dark-mode .cars-count-box {
+    background:
+        rgba(33, 150, 243, 0.12);
+
+    border-color:
+        rgba(144, 202, 249, 0.10);
+
+    color: #90caf9;
+}
+
+
+body.dark-mode .cancel-btn,
+.dark-mode .cancel-btn {
+    background: #303030;
+
+    color: #eeeeee;
+}
+
+
+body.dark-mode .empty-box h3,
+.dark-mode .empty-box h3 {
+    color: #eeeeee;
+}
+
+
+body.dark-mode .admin-edit-btn,
+.dark-mode .admin-edit-btn {
+    background:
+        rgba(33, 150, 243, 0.15);
+
+    color: #90caf9;
+}
+
+
+body.dark-mode .admin-delete-btn,
+.dark-mode .admin-delete-btn {
+    background:
+        rgba(198, 40, 40, 0.15);
+
+    color: #ef9a9a;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-rent-car-item,
+    .loading-icon,
+    .admin-message {
+        animation: none;
+    }
+
+    .save-btn,
+    .cancel-btn,
+    .admin-edit-btn,
+    .admin-delete-btn {
+        transition: none;
+    }
+}

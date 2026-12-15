@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Notice Management - Smart Pekua</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/admin-notices.css">
+  <link rel="stylesheet" href="css/admin-header.css">
+
+</head>
+
+
+<body>
+
+<!-- ==========================
+     Page Header
+========================== -->
+
+<header class="admin-header">
+
+    <a
+        href="index.html"
+        class="admin-back-btn"
+        aria-label="Back">
+
+        ←
+
+    </a>
+
+
+    <div class="admin-header-content">
+
+        <div class="admin-header-icon">
+            📢
+        </div>
+
+
+        <div class="admin-header-text">
+
+            <h1 class="admin-header-title">
+                নোটিশ ম্যানেজমেন্ট
+            </h1>
+
+            <p class="admin-header-subtitle">
+                Smart Pekua Admin
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-header-right">
+
+        <span class="admin-badge">
+            ADMIN
+        </span>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================
+     Admin Content
+========================== -->
+
+<main class="page-content">
+
+
+    <!-- Add Notice -->
+
+    <div class="admin-top">
+
+        <div>
+
+            <h2>📢 নোটিশসমূহ</h2>
+
+            <p>
+                নোটিশ যোগ, পরিবর্তন ও মুছে ফেলুন
+            </p>
+
+        </div>
+
+
+        <a
+            href="add-notice.html"
+            class="add-notice-btn">
+
+            ＋ নতুন নোটিশ
+
+        </a>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <div class="search-wrapper">
+
+        <input
+            type="text"
+            id="noticeSearch"
+            class="search-box"
+            placeholder="🔍 নোটিশ খুঁজুন...">
+
+    </div>
+
+
+    <!-- Notice Count -->
+
+    <div
+        id="noticeCount"
+        class="notice-count">
+
+        মোট নোটিশ: 0
+
+    </div>
+
+
+    <!-- Notice List -->
+
+    <div id="noticeList">
+
+        <div class="loading-message">
+
+            ⏳ নোটিশ লোড হচ্ছে...
+
+        </div>
+
+    </div>
+
+
+    <!-- No Result -->
+
+    <div
+        id="noResult"
+        class="no-result">
+
+        😔 কোনো নোটিশ পাওয়া যায়নি
+
+    </div>
+
+
+</main>
+
+
+<!-- ==========================
+     JavaScript
+========================== -->
+
+<script type="module" src="./js/admin-notices.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>আঞ্চলিক গানের শিল্পী - Admin | Smart Pekua</title>
+
+<!-- Root CSS -->
+<link rel="stylesheet" href="../css/style.css">
+
+<!-- Admin CSS -->
+<link rel="stylesheet" href="css/admin-regional-singers.css">
+
+</head>
+
+
+<body>
+
+
+<main class="admin-regional-page">
+
+
+<!-- =========================
+     Header
+========================= -->
+
+<header class="admin-regional-header">
+
+    <div class="admin-header-left">
+
+        <div class="admin-header-icon">
+            🎤
+        </div>
+
+        <div>
+
+            <h1>
+                আঞ্চলিক গানের শিল্পী
+            </h1>
+
+            <p>
+                শিল্পীদের তথ্য যোগ, সম্পাদনা ও মুছে ফেলুন
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="../services.html"
+        class="admin-back-btn"
+    >
+        ← ফিরে যান
+    </a>
+
+</header>
+
+
+
+<!-- =========================
+     Form
+========================= -->
+
+<section class="admin-form-card">
+
+
+    <div class="admin-form-heading">
+
+        <h2 id="formTitle">
+            নতুন শিল্পী যোগ করুন
+        </h2>
+
+        <p>
+            শিল্পীর প্রয়োজনীয় তথ্য দিন
+        </p>
+
+    </div>
+
+
+
+    <form
+        id="regionalSingerForm"
+        autocomplete="off"
+    >
+
+
+        <!-- Name -->
+
+        <div class="admin-form-group">
+
+            <label for="singerName">
+                শিল্পীর নাম <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                id="singerName"
+                placeholder="শিল্পীর নাম লিখুন"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- Image -->
+
+        <div class="admin-form-group">
+
+            <label for="singerImage">
+                ছবির Path
+            </label>
+
+            <input
+                type="text"
+                id="singerImage"
+                placeholder="images/singers/singer1.jpg"
+            >
+
+            <small class="admin-help-text">
+
+                ছবি রাখুন:
+                <strong>SmartPekua/images/singers/</strong>
+
+                <br>
+
+                Path দিন:
+                <strong>images/singers/filename.jpg</strong>
+
+            </small>
+
+
+            <!-- Preview -->
+
+            <div
+                id="singerImagePreview"
+                class="admin-image-preview"
+            >
+
+                <div class="preview-placeholder">
+
+                    🖼️
+
+                    <span>
+                        ছবির Preview
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Area -->
+
+        <div class="admin-form-group">
+
+            <label for="singerArea">
+                ঠিকানা / এলাকা
+            </label>
+
+            <input
+                type="text"
+                id="singerArea"
+                placeholder="যেমন: পেকুয়া সদর"
+            >
+
+        </div>
+
+
+
+        <!-- Description -->
+
+        <div class="admin-form-group">
+
+            <label for="singerDescription">
+                সংক্ষিপ্ত পরিচিতি
+            </label>
+
+            <textarea
+                id="singerDescription"
+                rows="4"
+                placeholder="শিল্পীর সংক্ষিপ্ত পরিচিতি লিখুন"
+            ></textarea>
+
+        </div>
+
+
+
+        <!-- YouTube -->
+
+        <div class="admin-form-group">
+
+            <label for="singerYoutube">
+                YouTube লিংক
+            </label>
+
+            <input
+                type="url"
+                id="singerYoutube"
+                placeholder="https://youtube.com/..."
+            >
+
+        </div>
+
+
+
+        <!-- Facebook -->
+
+        <div class="admin-form-group">
+
+            <label for="singerFacebook">
+                Facebook লিংক
+            </label>
+
+            <input
+                type="url"
+                id="singerFacebook"
+                placeholder="https://facebook.com/..."
+            >
+
+        </div>
+
+
+
+        <!-- Buttons -->
+
+        <div class="admin-form-buttons">
+
+            <button
+                type="submit"
+                id="saveSingerBtn"
+                class="admin-save-btn"
+            >
+                💾 সংরক্ষণ করুন
+            </button>
+
+
+            <button
+                type="button"
+                id="cancelEditBtn"
+                class="admin-cancel-btn"
+                style="display:none;"
+            >
+                ✕ বাতিল
+            </button>
+
+        </div>
+
+
+    </form>
+
+</section>
+
+
+
+<!-- =========================
+     Singer List
+========================= -->
+
+<section class="admin-list-card">
+
+
+    <div class="admin-list-heading">
+
+        <div>
+
+            <h2>
+                🎤 শিল্পীদের তালিকা
+            </h2>
+
+            <p>
+                বর্তমানে সংরক্ষিত শিল্পী
+            </p>
+
+        </div>
+
+
+        <span
+            id="singerCount"
+            class="singer-count"
+        >
+            0 জন
+        </span>
+
+    </div>
+
+
+
+    <div
+        id="adminRegionalSingersList"
+        class="admin-regional-singers-list"
+    >
+
+        <div class="admin-loading">
+
+            <div>
+                ⏳
+            </div>
+
+            তথ্য লোড হচ্ছে...
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- Admin JS -->
+
+<script
+    type="module"
+    src="js/admin-regional-singers.js"
+></script>
+
+
+</body>
+
+</html>

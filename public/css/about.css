@@ -1,0 +1,22 @@
+/* =========================================
+   About Page Header
+========================================= */
+
+.about-page-header .header-left{
+    display:flex;
+    align-items:center;
+    width:100%;
+}
+
+.about-page-header .back-btn{
+    flex-shrink:0;
+}
+
+.about-page-header h1{
+    margin:0;
+    padding:0;
+    margin-left:14px;
+
+    color:#fff;
+    white-space:nowrap;
+}

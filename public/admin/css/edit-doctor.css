@@ -1,0 +1,103 @@
+/* =======================================================
+   Smart Pekua Admin
+   Edit Doctor CSS
+   ======================================================= */
+
+.page-container{
+    max-width:700px;
+    margin:25px auto;
+    padding:20px;
+}
+
+#doctorForm{
+    background:#fff;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:600;
+    color:#333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    box-sizing:border-box;
+    font-size:15px;
+    outline:none;
+    transition:.25s;
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:#1976D2;
+    box-shadow:0 0 0 3px rgba(25,118,210,.12);
+}
+
+.form-group small{
+    display:block;
+    margin-top:6px;
+    color:#777;
+    font-size:13px;
+}
+
+.save-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#1976D2;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#0D47A1;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:#546E7A;
+    color:#fff;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#37474F;
+}
+
+@media(max-width:768px){
+
+    .page-container{
+        padding:12px;
+    }
+
+    #doctorForm{
+        padding:18px;
+    }
+
+}

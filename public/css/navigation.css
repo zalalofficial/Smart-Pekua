@@ -1,0 +1,3 @@
+/* Shared navigation compatibility layer */
+.bottom-nav{z-index:1000}
+.bottom-nav .nav-item{text-decoration:none;-webkit-tap-highlight-color:transparent}

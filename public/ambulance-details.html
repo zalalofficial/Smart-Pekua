@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🚑 অ্যাম্বুলেন্স বিস্তারিত - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/ambulance-details.css">
+</head>
+
+<body>
+
+<header class="page-header">
+
+<a href="javascript:history.back()" class="back-btn">←</a>
+
+<h1>🚑 অ্যাম্বুলেন্স বিস্তারিত</h1>
+
+</header>
+
+<div class="page-content">
+
+<div class="ambulance-details-card">
+
+    <!-- Ambulance Image -->
+
+    <img id="ambulanceImage"
+         class="ambulance-details-image"
+         src="images/avatar.png">
+
+    <!-- Owner Image -->
+
+    <div class="owner-image-box">
+
+        <img id="ownerImage"
+             class="owner-image"
+             src="images/avatar.png">
+
+    </div>
+
+    <!-- Name -->
+
+    <h2 id="ambulanceName"></h2>
+
+    <p id="ambulanceType"
+       class="ambulance-type"></p>
+
+    <!-- Information -->
+
+    <div class="info-box">
+
+        <h3>📍 ঠিকানা</h3>
+
+        <p id="ambulanceAddress"></p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>🕒 সার্ভিস</h3>
+
+        <p id="ambulanceTime"></p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>📞 মোবাইল নম্বর</h3>
+
+        <p id="ambulancePhone"></p>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="ambulance-buttons">
+
+        <a id="callBtn"
+           href="#"
+           class="call-btn">
+
+           📞 কল করুন
+
+        </a>
+
+        <a id="mapBtn"
+           href="#"
+           target="_blank"
+           class="map-btn">
+
+           📍 লোকেশন
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./js/firebase.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const id =
+    params.get("id");
+
+
+async function loadAmbulanceDetails() {
+
+    if (!id) {
+
+        showError(
+            "অ্যাম্বুলেন্সের ID পাওয়া যায়নি।"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const ambulanceRef =
+            doc(
+                db,
+                "ambulances",
+                id
+            );
+
+
+        const ambulanceSnap =
+            await getDoc(
+                ambulanceRef
+            );
+
+
+        if (!ambulanceSnap.exists()) {
+
+            showError(
+                "এই অ্যাম্বুলেন্সের তথ্য পাওয়া যায়নি।"
+            );
+
+            return;
+
+        }
+
+
+        const ambulance =
+            ambulanceSnap.data();
+
+
+        // =====================================
+        // Images
+        // =====================================
+
+        const ambulanceImage =
+            document.getElementById(
+                "ambulanceImage"
+            );
+
+
+        const ownerImage =
+            document.getElementById(
+                "ownerImage"
+            );
+
+
+        if (ambulance.ambulanceImage) {
+
+            ambulanceImage.src =
+                `images/ambulances/${ambulance.ambulanceImage}`;
+
+        }
+
+
+        if (ambulance.ownerImage) {
+
+            ownerImage.src =
+                `images/ambulances/${ambulance.ownerImage}`;
+
+        }
+
+
+        ambulanceImage.onerror =
+            function () {
+
+                this.src =
+                    "images/avatar.png";
+
+            };
+
+
+        ownerImage.onerror =
+            function () {
+
+                this.src =
+                    "images/avatar.png";
+
+            };
+
+
+        // =====================================
+        // Basic Information
+        // =====================================
+
+        document.getElementById(
+            "ambulanceName"
+        ).textContent =
+            ambulance.name || "নাম উল্লেখ নেই";
+
+
+        document.getElementById(
+            "ambulanceType"
+        ).textContent =
+            "🚑 " +
+            (
+                ambulance.type ||
+                "অ্যাম্বুলেন্স"
+            );
+
+
+        document.getElementById(
+            "ambulanceAddress"
+        ).textContent =
+            ambulance.address ||
+            "ঠিকানা উল্লেখ নেই";
+
+
+        document.getElementById(
+            "ambulanceTime"
+        ).textContent =
+            ambulance.time ||
+            "সেবা সময় উল্লেখ নেই";
+
+
+        document.getElementById(
+            "ambulancePhone"
+        ).textContent =
+            ambulance.phone ||
+            "মোবাইল নম্বর নেই";
+
+
+        // =====================================
+        // Owner
+        // =====================================
+
+        const ownerBox =
+            document.querySelector(
+                ".owner-image-box"
+            );
+
+
+        if (
+            ambulance.ownerImage
+        ) {
+
+            ownerBox.style.display =
+                "block";
+
+        } else {
+
+            ownerBox.style.display =
+                "none";
+
+        }
+
+
+        // =====================================
+        // Call Button
+        // =====================================
+
+        const callBtn =
+            document.getElementById(
+                "callBtn"
+            );
+
+
+        if (ambulance.phone) {
+
+            callBtn.href =
+                "tel:" +
+                ambulance.phone;
+
+        } else {
+
+            callBtn.style.display =
+                "none";
+
+        }
+
+
+        // =====================================
+        // Map Button
+        // =====================================
+
+        const mapBtn =
+            document.getElementById(
+                "mapBtn"
+            );
+
+
+        if (ambulance.map) {
+
+            mapBtn.href =
+                ambulance.map;
+
+        } else {
+
+            mapBtn.style.display =
+                "none";
+
+        }
+
+
+        // =====================================
+        // Page Title
+        // =====================================
+
+        document.title =
+            "🚑 " +
+            (
+                ambulance.name ||
+                "অ্যাম্বুলেন্স"
+            ) +
+            " - Smart Pekua";
+
+
+    } catch (error) {
+
+        console.error(
+            "Ambulance Details Error:",
+            error
+        );
+
+
+        showError(
+            "অ্যাম্বুলেন্সের তথ্য লোড করা যায়নি।"
+        );
+
+    }
+
+}
+
+
+// =========================================
+// Error
+// =========================================
+
+function showError(message) {
+
+    const card =
+        document.querySelector(
+            ".ambulance-details-card"
+        );
+
+
+    if (!card) {
+        return;
+    }
+
+
+    card.innerHTML = `
+
+        <div style="
+            text-align:center;
+            padding:40px 20px;
+        ">
+
+            <div style="
+                font-size:50px;
+                margin-bottom:15px;
+            ">
+                🚑
+            </div>
+
+            <h2>
+                ${message}
+            </h2>
+
+            <p style="
+                color:#777;
+                margin-top:10px;
+            ">
+                অনুগ্রহ করে আবার চেষ্টা করুন।
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+// =========================================
+// Start
+// =========================================
+
+loadAmbulanceDetails();
+
+</script>
+
+  <nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+    <div>🏠</div>
+    <span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+    <div>📂</div>
+    <span>সেবাসমূহ</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+    <div>⭐</div>
+    <span>ফেভারিট</span>
+</a>
+
+<a href="more.html" class="nav-item">
+    <div>☰</div>
+    <span>আরও</span>
+</a>
+
+</nav>
+  <script src="js/theme.js"></script>
+  
+</body>
+</html>

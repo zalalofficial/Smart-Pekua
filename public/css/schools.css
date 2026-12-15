@@ -1,0 +1,542 @@
+/* ==========================================
+   schools.css — শিক্ষা প্রতিষ্ঠান পেজ
+   Smart Pekua (schools.js এর কাঠামো অনুযায়ী)
+========================================== */
+
+.schools-page,
+.school-details-page {
+    --sc-primary: var(--primary, #1E88E5);
+    --sc-primary-dark: #1565C0;
+    --sc-primary-soft: #E3F2FD;
+    --sc-bg: var(--bg, #F4F7FB);
+    --sc-card: var(--card-bg, #FFFFFF);
+    --sc-text: var(--text, #1F2933);
+    --sc-muted: var(--text-muted, #64748B);
+    --sc-border: #E2E8F0;
+    --sc-note-bg: #FFF8E1;
+    --sc-note-border: #FFD54F;
+
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px 100px; /* নিচে bottom-nav এর জায়গা */
+    color: var(--sc-text);
+    box-sizing: border-box;
+}
+
+.schools-page *,
+.schools-page *::before,
+.schools-page *::after,
+.school-details-page *,
+.school-details-page *::before,
+.school-details-page *::after {
+    box-sizing: border-box;
+}
+
+body.dark .schools-page,
+body.dark-mode .schools-page,
+[data-theme="dark"] .schools-page,
+body.dark .school-details-page,
+body.dark-mode .school-details-page,
+[data-theme="dark"] .school-details-page {
+    --sc-primary-soft: #16324D;
+    --sc-bg: #0F172A;
+    --sc-card: #1E293B;
+    --sc-text: #E2E8F0;
+    --sc-muted: #94A3B8;
+    --sc-border: #334155;
+    --sc-note-bg: #3A3113;
+    --sc-note-border: #8A6D1A;
+}
+
+
+/* ==========================================
+   Intro
+========================================== */
+
+.schools-intro {
+    text-align: center;
+    padding: 22px 18px;
+    margin-bottom: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #1E88E5, #1565C0);
+    border-radius: 20px;
+}
+
+.schools-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.schools-intro h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.schools-intro p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.92;
+}
+
+
+/* ==========================================
+   Search
+========================================== */
+
+.school-search {
+    margin-bottom: 14px;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--sc-text);
+    background: var(--sc-card);
+    border: 2px solid var(--sc-border);
+    border-radius: 14px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box::placeholder {
+    color: var(--sc-muted);
+}
+
+.search-box:focus {
+    border-color: var(--sc-primary);
+    box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.15);
+}
+
+
+/* ==========================================
+   Institution List
+========================================== */
+
+.schools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* কার্ড হলো <a>, তাই লিংকের ডিফল্ট স্টাইল বন্ধ করা হয়েছে */
+.school-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    padding: 12px;
+    color: var(--sc-text);
+    text-decoration: none;
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s, border-color 0.2s;
+}
+
+.school-card:active {
+    transform: scale(0.98);
+    border-color: var(--sc-primary);
+}
+
+.school-card:focus-visible {
+    outline: 3px solid var(--sc-primary);
+    outline-offset: 2px;
+}
+
+
+/* ---------- ছবি ---------- */
+
+.school-image {
+    flex: 0 0 100px;
+    width: 92px;
+    min-height: 92px;
+    overflow: hidden;
+    background: var(--sc-primary-soft);
+    border-radius: 12px;
+}
+
+.school-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: 12px;
+    color: var(--sc-muted);
+}
+
+
+/* ---------- লেখা ---------- */
+
+.school-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.school-content h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sc-text);
+    word-break: break-word;
+}
+
+.school-location {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--sc-primary-dark);
+}
+
+body.dark .school-location,
+body.dark-mode .school-location,
+[data-theme="dark"] .school-location {
+    color: #90CAF9;
+}
+
+.school-description {
+    margin: 0 0 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--sc-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.school-details-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sc-primary-dark);
+    background: var(--sc-primary-soft);
+    border-radius: 999px;
+}
+
+body.dark .school-details-btn,
+body.dark-mode .school-details-btn,
+[data-theme="dark"] .school-details-btn {
+    color: #90CAF9;
+}
+
+
+/* ==========================================
+   No Result
+========================================== */
+
+.no-school-result {
+    margin: 20px 0;
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--sc-muted);
+    background: var(--sc-card);
+    border: 2px dashed var(--sc-border);
+    border-radius: 16px;
+}
+
+
+/* ==========================================
+   Official Contact Note
+========================================== */
+
+.school-note {
+    margin-top: 20px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--sc-text);
+    background: var(--sc-note-bg);
+    border: 1px solid var(--sc-note-border);
+    border-radius: 14px;
+}
+
+.school-note a {
+    display: inline-block;
+    padding: 2px 14px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    background: var(--sc-primary);
+    border-radius: 999px;
+}
+
+.school-note a:focus-visible {
+    outline: 3px solid var(--sc-primary);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   বড় স্ক্রিন
+========================================== */
+
+@media (min-width: 640px) {
+    .schools-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .schools-intro h2 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-card,
+    .search-box {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   ==========  বিস্তারিত পেজ  ==========
+   school-details.html
+========================================== */
+.back-btn{
+    
+    left:18px;
+    top:20px;
+    transform:translateY(-50%);
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    color:#fff;
+    font-size:28px;
+}
+
+.school-details-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px 100px; /* নিচে bottom-nav এর জায়গা */
+    color: var(--sc-text);
+}
+
+
+/* ---------- মূল কার্ড ---------- */
+
+.school-detail-card {
+    overflow: hidden;
+    background: var(--sc-card);
+    border: 1px solid var(--sc-border);
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.school-detail-image {
+    width: 100%;
+    height: 200px;
+    background: var(--sc-primary-soft);
+}
+
+.school-detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: 13px;
+    color: var(--sc-muted);
+}
+
+.school-detail-content {
+    padding: 20px 18px 18px;
+}
+
+.school-detail-content h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sc-text);
+}
+
+.school-detail-description {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--sc-muted);
+}
+
+
+/* ---------- তথ্যের সারি ---------- */
+
+.school-info-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--sc-border);
+}
+
+.school-info-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    background: var(--sc-primary-soft);
+    border-radius: 12px;
+}
+
+.school-info-row > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.school-info-row small {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--sc-muted);
+}
+
+.school-info-row p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--sc-text);
+    word-break: break-word;
+}
+
+
+/* ---------- বাটন ---------- */
+
+.school-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sc-border);
+}
+
+.school-call-btn,
+.school-map-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s;
+}
+
+.school-call-btn {
+    color: #fff;
+    background: #2E7D32;
+}
+
+.school-map-btn {
+    color: var(--sc-primary-dark);
+    background: var(--sc-primary-soft);
+}
+
+body.dark .school-map-btn,
+body.dark-mode .school-map-btn,
+[data-theme="dark"] .school-map-btn {
+    color: #90CAF9;
+}
+
+.school-call-btn:active,
+.school-map-btn:active {
+    transform: scale(0.97);
+}
+
+.school-call-btn:focus-visible,
+.school-map-btn:focus-visible,
+.school-not-found a:focus-visible {
+    outline: 3px solid var(--sc-primary);
+    outline-offset: 2px;
+}
+
+
+/* ---------- পাওয়া যায়নি ---------- */
+
+.school-not-found {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 48px;
+    line-height: 1.4;
+    background: var(--sc-card);
+    border: 2px dashed var(--sc-border);
+    border-radius: 20px;
+}
+
+.school-not-found h2 {
+    margin: 8px 0 16px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--sc-text);
+}
+
+.school-not-found a {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    background: var(--sc-primary);
+    border-radius: 999px;
+}
+
+
+/* ---------- বড় স্ক্রিন ---------- */
+
+@media (min-width: 640px) {
+    .school-detail-image {
+        height: 280px;
+    }
+
+    .school-detail-content {
+        padding: 24px 24px 22px;
+    }
+
+    .school-detail-content h2 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-call-btn,
+    .school-map-btn {
+        transition: none;
+    }
+}

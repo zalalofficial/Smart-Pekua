@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e3b">
+<title>নোটিফিকেশন | Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f2f6f3;
+  color:#26352d;
+  font-family:inherit;
+}
+.notification-wrap{
+  max-width:700px;
+  margin:35px auto;
+  padding:15px;
+}
+.notification-card{
+  background:#fff;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 25px #1232;
+}
+.brand{
+  color:#075e3b;
+  font-weight:800;
+  font-size:14px;
+  margin-bottom:20px;
+}
+.notification-icon{
+  font-size:35px;
+  margin-bottom:12px;
+}
+h1{
+  color:#075e3b;
+  font-size:24px;
+  line-height:1.5;
+  margin:0 0 12px;
+}
+.date{
+  color:#78867e;
+  font-size:13px;
+  margin-bottom:22px;
+}
+.message{
+  font-size:16px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.action-link{
+  display:none;
+  margin-top:25px;
+  padding:13px 18px;
+  background:#075e3b;
+  color:white;
+  text-decoration:none;
+  border-radius:10px;
+  text-align:center;
+  font-weight:700;
+}
+.back-link{
+  display:inline-block;
+  margin-top:20px;
+  color:#075e3b;
+  text-decoration:none;
+  font-weight:700;
+}
+.status{
+  text-align:center;
+  padding:30px 10px;
+  color:#65736c;
+  line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<main class="notification-wrap">
+<section class="notification-card">
+
+<div class="brand">SMART PEKUA • NOTIFICATION</div>
+
+<div class="notification-icon">🔔</div>
+
+<div id="notificationContent">
+  <div class="status">নোটিফিকেশন লোড হচ্ছে...</div>
+</div>
+
+<a href="index.html" class="back-link">← Smart Pekua হোমপেজে ফিরে যান</a>
+
+</section>
+</main>
+
+<script type="module">
+const content = document.getElementById("notificationContent");
+
+function showError(message){
+  content.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "status";
+  box.textContent = message;
+  content.appendChild(box);
+}
+
+function formatDate(value){
+  if(!value) return "তারিখ পাওয়া যায়নি";
+
+  const date = new Date(value);
+
+  if(isNaN(date.getTime())) return "তারিখ পাওয়া যায়নি";
+
+  return date.toLocaleString("bn-BD",{
+    dateStyle:"long",
+    timeStyle:"short"
+  });
+}
+
+async function loadNotification(){
+  const id = new URLSearchParams(location.search).get("id");
+
+  if(!id){
+    showError("নোটিফিকেশন ID পাওয়া যায়নি। সঠিক নোটিফিকেশন লিংক ব্যবহার করুন।");
+    return;
+  }
+
+  try{
+    const response = await fetch(
+      `/.netlify/functions/get-notification?id=${encodeURIComponent(id)}`,
+      {cache:"no-store"}
+    );
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      throw new Error(result.message || "নোটিফিকেশন পাওয়া যায়নি।");
+    }
+
+    const item = result.notification;
+
+    content.innerHTML = "";
+
+    const title = document.createElement("h1");
+    title.textContent = item.title || "নোটিফিকেশন";
+
+    const date = document.createElement("div");
+    date.className = "date";
+    date.textContent = "📅 " + formatDate(item.createdAt);
+
+    const message = document.createElement("div");
+    message.className = "message";
+    message.textContent = item.body || "";
+
+    content.append(title,date,message);
+
+    if(item.targetUrl){
+      try{
+        const target = new URL(item.targetUrl,location.origin);
+
+        if(
+          target.origin === location.origin &&
+          target.pathname.startsWith("/") &&
+          !target.pathname.startsWith("//")
+        ){
+          const link = document.createElement("a");
+          link.className = "action-link";
+          link.href = target.pathname + target.search + target.hash;
+          link.textContent = "সম্পর্কিত পেজ দেখুন →";
+          link.style.display = "block";
+          content.appendChild(link);
+        }
+      }catch(error){
+        console.warn("Invalid target URL");
+      }
+    }
+
+    document.title = (item.title || "নোটিফিকেশন") + " | Smart Pekua";
+
+  }catch(error){
+    console.error(error);
+    showError(error.message || "নোটিফিকেশন লোড করা যায়নি।");
+  }
+}
+
+loadNotification();
+</script>
+
+</body>
+</html>

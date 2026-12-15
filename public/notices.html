@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>সকল নোটিশ - Smart Pekua</title>
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+  
+  <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Notices CSS -->
+    <link
+        rel="stylesheet"
+        href="css/notices.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="notice-page-header">
+
+    <a
+        href="index.html"
+        class="notice-back-btn"
+        aria-label="Back">
+
+        ←
+
+    </a>
+
+
+    <div class="notice-header-icon">
+        📢
+    </div>
+
+
+    <div class="notice-header-text">
+
+        <h1>
+            সকল নোটিশ
+        </h1>
+
+        <p>
+            Smart Pekua
+        </p>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================
+     Main
+========================== -->
+
+<main class="notices-page">
+
+
+    <!-- Page Intro -->
+
+    <section class="notices-intro">
+
+        <div class="notices-intro-icon">
+            📢
+        </div>
+
+
+        <div>
+
+            <h2>
+                নোটিশ ও ঘোষণা
+            </h2>
+
+            <p>
+                Smart Pekua-এর সর্বশেষ নোটিশ ও গুরুত্বপূর্ণ তথ্য এখানে দেখুন।
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Search -->
+
+    <div class="notices-search-wrapper">
+
+        <input
+            type="search"
+            id="noticeSearch"
+            class="notices-search"
+            placeholder="🔍 নোটিশ খুঁজুন..."
+            autocomplete="off">
+
+    </div>
+
+
+    <!-- Count -->
+
+    <div
+        id="noticeCount"
+        class="notices-count">
+
+        মোট নোটিশ: 0
+
+    </div>
+
+
+    <!-- Notices -->
+
+    <section id="noticesList">
+
+        <div class="notices-loading">
+
+            ⏳ নোটিশ লোড হচ্ছে...
+
+        </div>
+
+    </section>
+
+
+    <!-- No Result -->
+
+    <div
+        id="noNotices"
+        class="no-notices">
+
+        😔 কোনো নোটিশ পাওয়া যায়নি।
+
+    </div>
+
+
+</main>
+
+
+<!-- ==========================
+     JavaScript
+========================== -->
+
+<script
+    type="module"
+    src="js/notices.js">
+</script>
+<script src="js/theme.js"></script>
+
+</body>
+
+</html>

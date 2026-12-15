@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1E88E5"
+    >
+
+    <title>🚗 রেন্ট-এ কার - Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="css/admin-rent-a-cars.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="admin-header">
+
+        <a
+            href="admin-dashboard.html"
+            class="admin-back-btn"
+        >
+            ←
+        </a>
+
+        <div class="admin-header-content">
+            <h1>🚗 রেন্ট-এ কার</h1>
+            <p>গাড়ির তথ্য পরিচালনা করুন</p>
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-container">
+
+
+        <!-- =================================================
+             ADD CAR FORM
+        ================================================== -->
+
+        <section class="admin-card">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    ➕
+                </div>
+
+                <div>
+                    <h2>গাড়ির তথ্য যোগ করুন</h2>
+                    <p>নতুন রেন্ট-এ কারের তথ্য সংরক্ষণ করুন</p>
+                </div>
+
+            </div>
+
+
+            <form id="rentCarForm">
+
+
+                <!-- গাড়ির নাম -->
+
+                <div class="form-group">
+
+                    <label for="carName">
+                        🚗 গাড়ির নাম
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="carName"
+                        name="name"
+                        placeholder="যেমন: Toyota Noah"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- গাড়ির ধরন -->
+
+                <div class="form-group">
+
+                    <label for="carType">
+                        🚐 গাড়ির ধরন
+                        <span>*</span>
+                    </label>
+
+                    <select
+                        id="carType"
+                        name="type"
+                        required
+                    >
+
+                        <option value="">
+                            গাড়ির ধরন নির্বাচন করুন
+                        </option>
+
+                        <option value="প্রাইভেট কার">
+                            প্রাইভেট কার
+                        </option>
+
+                        <option value="মাইক্রোবাস">
+                            মাইক্রোবাস
+                        </option>
+
+                        <option value="নোহা">
+                            নোহা
+                        </option>
+
+                        <option value="হাইএস">
+                            হাইএস
+                        </option>
+
+                        <option value="জিপ">
+                            জিপ
+                        </option>
+
+                        <option value="সিএনজি">
+                            সিএনজি
+                        </option>
+
+                        <option value="অন্যান্য">
+                            অন্যান্য
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- গাড়ির ছবি -->
+
+                <div class="form-group">
+
+                    <label for="carImage">
+                        🖼️ গাড়ির ছবির পাথ
+                    </label>
+
+                    <input
+                        type="text"
+                        id="carImage"
+                        name="image"
+                        placeholder="যেমন: images/rent-car/noah.jpg"
+                    >
+
+                    <small>
+                        ছবির ফাইল আগে প্রজেক্টের images ফোল্ডারে রাখুন।
+                    </small>
+
+                </div>
+
+
+                <!-- মডেল / সাল -->
+
+                <div class="form-group">
+
+                    <label for="carModel">
+                        📅 মডেল / সাল
+                    </label>
+
+                    <input
+                        type="text"
+                        id="carModel"
+                        name="model"
+                        placeholder="যেমন: 2018 / 2019"
+                    >
+
+                </div>
+
+
+                <!-- আসন -->
+
+                <div class="form-group">
+
+                    <label for="carSeats">
+                        👥 আসন সংখ্যা
+                    </label>
+
+                    <input
+                        type="number"
+                        id="carSeats"
+                        name="seats"
+                        min="1"
+                        max="100"
+                        placeholder="যেমন: 7"
+                    >
+
+                </div>
+
+
+                <!-- লোকেশন -->
+
+                <div class="form-group">
+
+                    <label for="carLocation">
+                        📍 বর্তমান লোকেশন
+                    </label>
+
+                    <input
+                        type="text"
+                        id="carLocation"
+                        name="location"
+                        placeholder="যেমন: পেকুয়া বাজার"
+                    >
+
+                </div>
+
+
+                <!-- চালক অপশন -->
+
+                <div class="form-group">
+
+                    <label for="driverOption">
+                        👨‍✈️ চালক
+                    </label>
+
+                    <select
+                        id="driverOption"
+                        name="driverOption"
+                    >
+
+                        <option value="">
+                            নির্বাচন করুন
+                        </option>
+
+                        <option value="চালকসহ">
+                            চালকসহ
+                        </option>
+
+                        <option value="চালক ছাড়া">
+                            চালক ছাড়া
+                        </option>
+
+                        <option value="দুইভাবেই পাওয়া যায়">
+                            দুইভাবেই পাওয়া যায়
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- চালকের নাম -->
+
+                <div class="form-group">
+
+                    <label for="driverName">
+                        👤 চালকের নাম
+                    </label>
+
+                    <input
+                        type="text"
+                        id="driverName"
+                        name="driverName"
+                        placeholder="চালকের নাম"
+                    >
+
+                </div>
+
+
+                <!-- ফোন -->
+
+                <div class="form-group">
+
+                    <label for="carPhone">
+                        📞 যোগাযোগ নম্বর
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="carPhone"
+                        name="phone"
+                        placeholder="01XXXXXXXXX"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- বিবরণ -->
+
+                <div class="form-group">
+
+                    <label for="carDescription">
+                        📝 গাড়ি সম্পর্কে
+                    </label>
+
+                    <textarea
+                        id="carDescription"
+                        name="description"
+                        rows="4"
+                        placeholder="গাড়ি সম্পর্কে প্রয়োজনীয় তথ্য লিখুন..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- স্ট্যাটাস -->
+
+                <div class="form-group">
+
+                    <label for="carStatus">
+                        📌 স্ট্যাটাস
+                    </label>
+
+                    <select
+                        id="carStatus"
+                        name="status"
+                    >
+
+                        <option value="Available">
+                            🟢 Available
+                        </option>
+
+                        <option value="Rented">
+                            🔴 Rented
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Google Map -->
+
+                <div class="form-group">
+
+                    <label for="carMap">
+                        🗺️ Google Map লিংক
+                    </label>
+
+                    <input
+                        type="url"
+                        id="carMap"
+                        name="map"
+                        placeholder="https://maps.google.com/..."
+                    >
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="saveCarBtn"
+                        class="save-btn"
+                    >
+                        💾 গাড়ির তথ্য সংরক্ষণ করুন
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditBtn"
+                        class="cancel-btn"
+                        style="display:none;"
+                    >
+                        ✕ Edit বাতিল
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <section class="admin-card search-card">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    🔍
+                </div>
+
+                <div>
+                    <h2>গাড়ি খুঁজুন</h2>
+                    <p>নাম, ধরন, লোকেশন বা ফোন দিয়ে খুঁজুন</p>
+                </div>
+
+            </div>
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="search"
+                    id="searchRentCars"
+                    placeholder="গাড়ি খুঁজুন..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             COUNT
+        ================================================== -->
+
+        <div class="cars-count-box">
+
+            🚗
+
+            <span id="carsCount">
+                গাড়ির তথ্য লোড হচ্ছে...
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             CAR LIST
+        ================================================== -->
+
+        <section
+            id="adminRentCarList"
+            class="admin-rent-car-list"
+        >
+
+            <div class="loading-box">
+
+                <div class="loading-icon">
+                    🚗
+                </div>
+
+                <p>
+                    গাড়ির তথ্য লোড হচ্ছে...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MESSAGE
+        ================================================== -->
+
+        <div
+            id="adminMessage"
+            class="admin-message"
+            style="display:none;"
+        ></div>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        type="module"
+        src="js/admin-rent-a-cars.js"
+    ></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "upazila-health-complex",
+    "name": "উপজেলা স্বাস্থ্য কমপ্লেক্স, পেকুয়া",
+    "type": "সরকারি হাসপাতাল",
+    "address": "চৌমুহনীর দক্ষিণ পাশে, উপজেলা পরিষদ এরিয়া, পেকুয়া, কক্সবাজার",
+    "phone": "01730324843",
+    "time": "২৪ ঘন্টা খোলা",
+    "map": "https://maps.app.goo.gl/jTEaAruLnLGkKsg59",
+    "image": "images/hospitals/upazila-health-complex.jpg"
+  },
+  {
+    "id": "pekua-life-care",
+    "name": "পেকুয়া লাইফ কেয়ার হাসপাতাল",
+    "type": "প্রাইভেট হাসপাতাল",
+    "address": "মোঃ বদিউল আলম কমপ্লেক্স, চৌমুহনীর পশ্চিম পাশে, পেকুয়া, কক্সবাজার",
+    "phone": "01852280018",
+    "time": "২৪ ঘন্টা খোলা",
+    "map": "https://maps.app.goo.gl/7qvubnBvRuQmFZRj8",
+    "image": "images/hospitals/pekua-life-care.jpg"
+  },
+  {
+    "id": "pekua-general",
+    "name": "পেকুয়া জেনারেল হাসপাতাল এন্ড ডায়াগনস্টিক সেন্টার",
+    "type": "প্রাইভেট হাসপাতাল",
+    "address": "সুমন জনতা কমপ্লেক্স, আলহাজ্ব কবির আহমদ চৌধুরী বাজারের পূর্ব পাশে (জনতা ব্যাংক বিল্ডিং), পেকুয়া, কক্সবাজার",
+    "phone": "01883356010",
+    "time": "২৪ ঘন্টা খোলা",
+    "map": "https://maps.app.goo.gl/w2hhAVvXpKUJ5xtS9",
+    "image": "images/hospitals/pekua-general.jpg"
+  },
+  {
+    "id": "al-baraka",
+    "name": "পেকুয়া আল-বারাকা হাসপাতাল এন্ড ডায়াগনস্টিক সেন্টার",
+    "type": "প্রাইভেট হাসপাতাল",
+    "address": "আলহাজ্ব কবির আহমদ চৌধুরী বাজারের পূর্ব পাশে, পেকুয়া, কক্সবাজার",
+    "phone": "01600837183",
+    "time": "২৪ ঘন্টা খোলা",
+    "map": "https://maps.app.goo.gl/TxoMfSg6FUVRsmsGA",
+    "image": "images/hospitals/al-baraka.jpg"
+  }
+]

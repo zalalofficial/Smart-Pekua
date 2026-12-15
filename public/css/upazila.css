@@ -1,0 +1,241 @@
+/* ===========================
+   UPAZILA PAGE
+=========================== */
+
+.page-content{
+    padding:20px;
+    padding-bottom:100px;
+}
+
+/* Search */
+
+.search-box{
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 20px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    font-size:17px;
+}
+
+/* Card */
+
+.upazila-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 22px rgba(0,0,0,.10);
+
+}
+
+/* Image */
+
+.upazila-image{
+
+    width:100%;
+
+    height:240px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+/* Content */
+
+.upazila-content{
+
+    padding:22px;
+
+}
+
+.upazila-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:15px;
+
+}
+
+.upazila-description{
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    color:#555;
+
+    margin-bottom:20px;
+
+}
+
+/* Info Box */
+
+.info-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.info-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+    background:#F8FAFD;
+
+    border-left:6px solid #1976D2;
+
+    border-radius:16px;
+
+    padding:16px;
+
+}
+
+.info-icon{
+
+    font-size:28px;
+
+    width:40px;
+
+    text-align:center;
+
+}
+
+.info-content{
+
+    flex:1;
+
+}
+
+.info-title{
+
+    font-size:15px;
+
+    color:#1976D2;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.info-text{
+
+    font-size:17px;
+
+    color:#333;
+
+    line-height:1.6;
+
+}
+
+/* Buttons */
+
+.button-group{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.button-group a{
+
+    flex:1;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#fff;
+
+}
+
+.call-btn{
+
+    background:#2E7D32;
+
+}
+
+.map-btn{
+
+    background:#1976D2;
+
+}
+
+/* Loading */
+
+.loading-box{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    color:#666;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.upazila-title{
+
+    font-size:26px;
+
+}
+
+.upazila-image{
+
+    height:210px;
+
+}
+
+.button-group{
+
+    flex-direction:column;
+
+}
+
+}

@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e3b">
+
+<title>🤝 সার্বিক সহযোগিতায় - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contributors.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<style>
+
+/* =========================================
+   SMART PEKUA - CONTRIBUTORS PAGE
+========================================= */
+
+.contributors-page {
+    max-width: 750px;
+    margin: auto;
+    padding: 18px 15px 115px;
+}
+
+/* Header */
+
+.contributors-header {
+    position: relative;
+    padding: 23px 15px 26px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(140deg, #06452f, #08794c, #11945e);
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 7px 22px rgba(7, 94, 59, .18);
+}
+
+.contributors-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.contributors-header p {
+    margin: 7px 0 0;
+    color: rgba(255,255,255,.9);
+    font-size: 13px;
+}
+
+.contributors-header .back-btn {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255,255,255,.15);
+    border-radius: 50%;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+/* Intro Card */
+
+.contributors-intro {
+    position: relative;
+    overflow: hidden;
+    margin: 5px 0 22px;
+    padding: 24px 19px;
+    text-align: center;
+    background: linear-gradient(145deg, #eaf7f0, #f7fcf8);
+    border: 1px solid #dceee3;
+    border-radius: 22px;
+}
+
+.contributors-intro::after {
+    content: "🤝";
+    position: absolute;
+    right: -12px;
+    bottom: -25px;
+    font-size: 85px;
+    opacity: .055;
+    transform: rotate(-15deg);
+}
+
+.contributors-intro-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(7,94,59,.09);
+    font-size: 29px;
+}
+
+.contributors-intro h2 {
+    margin: 0 0 8px;
+    color: #075e3b;
+    font-size: 20px;
+}
+
+.contributors-intro p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #64756b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* List Heading */
+
+.contributors-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 2px 14px;
+    color: #075e3b;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.contributors-section-heading span {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf7f0;
+    border-radius: 11px;
+}
+
+/* Contributors List Container */
+
+.contributors-list {
+    display: grid;
+    gap: 13px;
+}
+
+/* Loading */
+
+.contributors-loading {
+    padding: 28px 15px;
+    color: #718078;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5eee8;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Dynamically Generated Cards */
+
+.contributors-list > * {
+    min-width: 0;
+}
+
+/* Generic Card Styling */
+
+.contributors-list .contributor-card,
+.contributors-list .contributor-item,
+.contributors-list .contributor {
+    position: relative;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e5eee8;
+    border-radius: 19px;
+    box-shadow: 0 5px 17px rgba(0,70,40,.055);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.contributors-list .contributor-card:active,
+.contributors-list .contributor-item:active,
+.contributors-list .contributor:active {
+    transform: scale(.985);
+}
+
+/* Contributor Names */
+
+.contributors-list h2,
+.contributors-list h3 {
+    color: #075e3b;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Contributor Description */
+
+.contributors-list p {
+    color: #68776e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Images */
+
+.contributors-list img {
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Links and Buttons */
+
+.contributors-list a {
+    color: #ffffff;
+}
+
+.contributors-list button {
+    cursor: pointer;
+}
+
+/* Footer */
+
+.contributors-footer {
+    margin-top: 25px;
+    padding: 20px 15px;
+    text-align: center;
+    color: #78877e;
+    background: #f2f8f4;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.contributors-footer strong {
+    color: #075e3b;
+}
+
+/* Mobile */
+
+@media(max-width: 480px) {
+
+    .contributors-page {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .contributors-header {
+        padding: 20px 12px 22px;
+    }
+
+    .contributors-header h1 {
+        font-size: 20px;
+    }
+
+    .contributors-header .back-btn {
+        left: 11px;
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
+    .contributors-intro {
+        padding: 21px 15px;
+    }
+
+    .contributors-intro p {
+        font-size: 13px;
+    }
+
+}
+
+/* Small Screen */
+
+@media(max-width: 360px) {
+
+    .contributors-header h1 {
+        font-size: 18px;
+    }
+
+    .contributors-section-heading {
+        font-size: 16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="contributors-header">
+
+    <a href="more.html" class="back-btn">←</a>
+
+    <h1>🤝 সার্বিক সহযোগিতায়</h1>
+
+    <p>Smart Pekua-এর অগ্রযাত্রায় যারা পাশে আছেন</p>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="page-content contributors-page">
+
+
+    <!-- INTRO -->
+
+    <section class="contributors-intro">
+
+        <div class="contributors-intro-icon">
+            🤝
+        </div>
+
+        <h2>আমাদের সহযোগীরা</h2>
+
+        <p>
+            Smart Pekua অ্যাপের তথ্য সংগ্রহ,
+            উন্নয়ন ও পরিচালনায় যারা মূল্যবান সময়,
+            তথ্য এবং সহযোগিতা দিয়ে পাশে আছেন,
+            তাদের প্রত্যেকের প্রতি আন্তরিক কৃতজ্ঞতা।
+        </p>
+
+    </section>
+
+
+    <!-- CONTRIBUTORS LIST -->
+
+    <h3 class="contributors-section-heading">
+        <span>🌟</span>
+        সহযোগীদের তালিকা
+    </h3>
+
+    <section
+        id="contributorsList"
+        class="contributors-list">
+
+        <div class="contributors-loading">
+            ⏳ সহযোগীদের তথ্য লোড হচ্ছে...
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <section class="contributors-footer">
+
+        ❤️ সকল সহযোগীর প্রতি কৃতজ্ঞতা।
+
+        <br>
+
+        <strong>Smart Pekua Team</strong>
+
+        <br>
+
+        পেকুয়ার সকল তথ্য ও সেবা
+
+    </section>
+
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবাসমূহ</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="more.html" class="nav-item">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+</nav>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/contributors.js"></script>
+<script src="js/theme.js"></script>
+
+</body>
+</html>

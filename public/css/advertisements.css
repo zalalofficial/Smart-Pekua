@@ -1,0 +1,548 @@
+
+/* =========================================
+   SMART PEKUA
+   HOME PAGE - ADVERTISEMENTS
+   Fixed responsive Bengali text layout
+========================================= */
+
+.advertisements-section {
+    width: calc(100% - 30px);
+    max-width: 100%;
+    min-width: 0;
+    margin: 25px 15px 120px;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    writing-mode: horizontal-tb;
+    direction: ltr;
+}
+
+.advertisements-section *,
+.advertisements-section *::before,
+.advertisements-section *::after {
+    box-sizing: border-box;
+}
+
+.advertisements-section h2,
+.advertisements-section h3,
+.advertisements-section h4,
+.advertisements-section p,
+.advertisements-section span,
+.advertisements-section small,
+.advertisements-section div {
+    writing-mode: horizontal-tb;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Section heading */
+
+.advertisements-section .advertisements-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 17px;
+}
+
+.advertisements-section .advertisements-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: #153b70;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.advertisements-section .advertisements-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #e0f0ff, #c8e4ff);
+    font-size: 24px;
+}
+
+/* Advertisement list */
+
+#advertisementsList {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* Card */
+
+#advertisementsList .advertisement-card {
+    display: block;
+    position: relative;
+    width: 100% !important;
+    margin-bottom: 12px;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e7edf5;
+    border-radius: 25px;
+    box-shadow: 0 8px 26px rgba(22, 54, 91, 0.09);
+    animation: adCardAppear 0.45s ease both;
+}
+
+@keyframes adCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Image */
+
+#advertisementsList .advertisement-image-box {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    height: 240px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #eaf2fb;
+}
+
+#advertisementsList .advertisement-image {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+    opacity: 0;
+    transform: scale(1.025);
+    animation: adImageAppear 0.7s ease forwards;
+    transition: transform 0.7s ease;
+}
+
+@keyframes adImageAppear {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (hover: hover) {
+    #advertisementsList .advertisement-card:hover
+    .advertisement-image {
+        transform: scale(1.045);
+    }
+}
+
+/* Image placeholder */
+
+#advertisementsList .advertisement-image-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    color: #4678ad;
+    background: linear-gradient(135deg, #e5f1ff, #f7faff);
+    font-size: 42px;
+}
+
+#advertisementsList
+.advertisement-image-placeholder-visible {
+    z-index: 2;
+}
+
+#advertisementsList
+.advertisement-image-placeholder-loaded {
+    display: none;
+}
+
+/* Image loading shimmer */
+
+#advertisementsList .advertisement-image-shimmer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: adImageShimmer 1.7s linear infinite;
+}
+
+@keyframes adImageShimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Content */
+
+#advertisementsList .advertisement-content {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 21px 20px 24px !important;
+    overflow: visible;
+    background: #ffffff;
+    text-align: left;
+}
+
+/* Business name */
+
+#advertisementsList .advertisement-business-name {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    color: #202b3d;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.65;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+/* Advertisement subject */
+
+#advertisementsList .advertisement-subject {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 0 16px !important;
+    padding: 0 0 0 12px !important;
+    color: #1976d2;
+    border-left: 4px solid #2788e5;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* Description */
+
+#advertisementsList .advertisement-description {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    color: #657184;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.95;
+    text-align: left;
+    white-space: pre-line;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Category */
+
+#advertisementsList .advertisement-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 0 15px !important;
+    padding: 7px 13px !important;
+    color: #08724f;
+    background: #e8f8ef;
+    border: 1px solid #d2f0df;
+    border-radius: 25px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Address */
+
+#advertisementsList .advertisement-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 20px 0;
+    padding: 8px;
+    background: #f3f7fc;
+    border: 1px solid #e5edf7;
+    border-radius: 16px;
+}
+
+#advertisementsList .advertisement-address-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #dfedff;
+    font-size: 15px;
+}
+
+#advertisementsList .advertisement-address-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: auto;
+    min-width: 0;
+}
+
+#advertisementsList .advertisement-address-label {
+    display: block;
+    width: 100%;
+    color: #6b7c92;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+#advertisementsList .advertisement-address-value {
+    display: block;
+    width: 100%;
+    color: #34455c;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Contact button */
+
+#advertisementsList .advertisement-call-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto !important;
+    max-width: 100%;
+    min-width: 150px;
+    min-height: 49px;
+    margin: 20px 0 0 !important;
+    padding: 12px 21px !important;
+    color: #ffffff;
+    background: linear-gradient(120deg, #168de8, #0864c5);
+    border: 0;
+    border-radius: 30px;
+    box-shadow: 0 5px 14px rgba(8, 100, 197, 0.2);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+#advertisementsList .advertisement-call-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+#advertisementsList .advertisement-call-arrow {
+    font-size: 23px;
+    line-height: 1;
+}
+
+#advertisementsList .advertisement-call-btn:active {
+    transform: scale(0.97);
+}
+
+/* Loading */
+
+.public-advertisements-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 90px;
+    padding: 20px;
+    color: #65758b;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.ad-loading-spinner {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    border: 3px solid #dceafa;
+    border-top-color: #1684df;
+    border-radius: 50%;
+    animation: adSpinner 0.8s linear infinite;
+}
+
+@keyframes adSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty / error state */
+
+#advertisementsList .advertisements-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 25px 16px;
+    color: #65758b;
+    background: #ffffff;
+    border: 1px solid #e7edf6;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#advertisementsList .advertisements-message p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#advertisementsList .ad-message-icon {
+    font-size: 32px;
+}
+
+#advertisementsList .ad-message-subtitle {
+    font-size: 13px;
+}
+
+#advertisementsList .advertisement-retry-btn {
+    padding: 11px 20px;
+    color: #ffffff;
+    background: #1178d4;
+    border: 0;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .advertisements-section {
+        width: calc(100% - 30px);
+        margin: 22px 15px 125px;
+      margin-bottom: 18px;
+    }
+
+    #advertisementsList .advertisement-image-box {
+        height: 220pxpx    }
+
+    #advertisementsList .advertisement-content {
+        padding: 19px 18px 22px !important;
+    }
+
+    #advertisementsList .advertisement-business-name {
+        font-size: 18px;
+    }
+
+    #advertisementsList .advertisement-subject {
+        font-size: 13px;
+    }
+
+    #advertisementsList .advertisement-description {
+        font-size: 12px;
+    }
+}
+
+/* Very small screens */
+
+@media (max-width: 360px) {
+    .advertisements-section {
+        width: calc(100% - 20px);
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    #advertisementsList .advertisement-image-box {
+        height: 185px;
+    }
+
+    #advertisementsList .advertisement-content {
+        padding: 16px 14px 19px !important;
+    }
+
+    #advertisementsList .advertisement-business-name {
+        font-size: 18px;
+    }
+
+    #advertisementsList .advertisement-subject {
+        font-size: 12px;
+    }
+
+    #advertisementsList .advertisement-description {
+        font-size: 11px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #advertisementsList .advertisement-card,
+    #advertisementsList .advertisement-image,
+    #advertisementsList .advertisement-image-shimmer,
+    #advertisementsList .ad-loading-spinner {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #advertisementsList .advertisement-image {
+        opacity: 1;
+        transform: none;
+    }
+}

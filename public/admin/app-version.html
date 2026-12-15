@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Version Management | Smart Pekua</title>
+<link rel="stylesheet" href="css/dashboard.css">
+
+<style>
+*{box-sizing:border-box}
+.version-wrap{max-width:850px;margin:24px auto;padding:0 15px 40px}
+.version-card{background:#fff;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.version-card h2{font-size:20px;margin:0 0 8px;color:#075e3b}
+.version-description{font-size:13px;color:#666;line-height:1.7;margin-bottom:20px}
+.version-form label{display:block;font-weight:600;font-size:14px;margin:17px 0 7px;color:#333}
+.version-form input,.version-form textarea,.version-form select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit;outline:none;background:#fff}
+.version-form input:focus,.version-form textarea:focus,.version-form select:focus{border-color:#0b7a4b;box-shadow:0 0 0 2px rgba(11,122,75,.10)}
+.version-form textarea{min-height:110px;resize:vertical}
+.version-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.version-check{display:flex;align-items:center;gap:10px;margin-top:20px;padding:14px;background:#fff8e7;border-radius:9px}
+.version-check input{width:19px;height:19px;accent-color:#075e3b}
+.version-check label{margin:0;font-size:14px;font-weight:600}
+.version-save{width:100%;border:0;border-radius:9px;padding:14px;margin-top:22px;background:#075e3b;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.version-save:disabled{opacity:.6;cursor:not-allowed}
+.version-status{display:none;padding:12px;border-radius:8px;margin-top:15px;font-size:14px;line-height:1.6}
+.version-status.success{display:block;background:#e8f7ee;color:#126b37}
+.version-status.error{display:block;background:#fdecec;color:#b42318}
+.current-version{background:#f1f8f4;border-left:4px solid #0b7a4b;padding:14px;border-radius:7px;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:550px){.version-row{grid-template-columns:1fr}.version-card{padding:17px}}
+</style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="header-content">
+        <h1>📱 App Version Management</h1>
+        <p>Smart Pekua অ্যাপের ভার্সন ও আপডেট নিয়ন্ত্রণ</p>
+    </div>
+</header>
+
+<main class="version-wrap">
+
+    <section class="version-card">
+        <h2>📌 প্রকাশিত ভার্সন</h2>
+        <p class="version-description">
+            বর্তমানে ব্যবহারকারীদের জন্য প্রকাশিত অ্যাপ ভার্সনের তথ্য।
+        </p>
+        <div class="current-version" id="currentVersion">
+            ভার্সনের তথ্য লোড হচ্ছে...
+        </div>
+    </section>
+
+    <section class="version-card">
+        <h2>⚙️ Version Settings</h2>
+        <p class="version-description">
+            নতুন APK প্রকাশ করার সময় এখানে ভার্সন, ডাউনলোড লিংক এবং আপডেটের বিবরণ সেট করো।
+        </p>
+
+        <form id="versionForm" class="version-form">
+
+            <div class="version-row">
+                <div>
+                    <label for="versionName">নতুন ভার্সন নাম</label>
+                    <input type="text" id="versionName" placeholder="যেমন: 1.0.9" required>
+                </div>
+                <div>
+                    <label for="versionCode">Version Code</label>
+                    <input type="number" id="versionCode" min="1" step="1" placeholder="যেমন: 9" required>
+                </div>
+            </div>
+
+            <label for="apkUrl">APK Download Link</label>
+            <input type="url" id="apkUrl" placeholder="https://example.com/app.apk" required>
+
+            <label for="releaseNotes">What's New / আপডেট বিবরণ</label>
+            <textarea id="releaseNotes" placeholder="প্রতিটি নতুন ফিচার বা পরিবর্তন আলাদা লাইনে লিখো।" required></textarea>
+
+            <p style="font-size:12px;color:#777;margin-top:6px">
+                প্রতিটি নতুন আপডেটের বিবরণ আলাদা লাইনে লিখবে।
+            </p>
+
+            <div class="version-row">
+                <div>
+                    <label for="minimumVersionName">Minimum Supported Version Name</label>
+                    <input type="text" id="minimumVersionName" placeholder="যেমন: 1.0.5" value="1.0.0" required>
+                </div>
+                <div>
+                    <label for="minimumVersionCode">Minimum Supported Version Code</label>
+                    <input type="number" id="minimumVersionCode" min="0" step="1" value="1" required>
+                </div>
+            </div>
+
+            <label for="versionStatus">আপডেটের ধরন</label>
+            <select id="versionStatus">
+                <option value="optional">সাধারণ আপডেট</option>
+                <option value="forced">বাধ্যতামূলক আপডেট</option>
+            </select>
+
+            <div class="version-check">
+                <input type="checkbox" id="forceUpdate">
+                <label for="forceUpdate">
+                    পুরোনো ভার্সনের ব্যবহারকারীদের আপডেট করতে বাধ্য করো
+                </label>
+            </div>
+
+            <button type="submit" class="version-save" id="saveVersionBtn">
+                💾 ভার্সন তথ্য প্রকাশ ও সংরক্ষণ
+            </button>
+
+            <div id="versionStatusMessage" class="version-status" role="status"></div>
+
+        </form>
+    </section>
+
+    <p style="text-align:center;margin-top:20px;">
+        <a href="dashboard.html" style="color:#075e3b;text-decoration:none;font-weight:600;">
+            ← অ্যাডমিন ড্যাশবোর্ডে ফিরে যাও
+        </a>
+    </p>
+
+</main>
+
+<script type="module" src="js/app-version.js"></script>
+</body>
+</html>

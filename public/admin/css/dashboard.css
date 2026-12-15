@@ -1,0 +1,561 @@
+/* ==========================
+   Smart Pekua Admin Dashboard
+========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:"AdorshoLipi",sans-serif;
+background:#F4F7FC;
+}
+
+/* Header */
+
+.dashboard-header{
+
+background:linear-gradient(135deg,#1976D2,#0D47A1);
+
+color:#fff;
+
+padding:18px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+
+}
+
+.header-left{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.logo{
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+background:#fff;
+
+padding:4px;
+
+}
+
+.header-left h1{
+
+font-size:24px;
+
+margin-bottom:4px;
+
+}
+
+.header-left p{
+
+font-size:14px;
+
+opacity:.9;
+
+}
+
+/* Logout */
+
+.logout-btn{
+
+border:none;
+
+background:#D32F2F;
+
+color:#fff;
+
+padding:10px 18px;
+
+border-radius:12px;
+
+font-size:15px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+.logout-btn:hover{
+
+background:#B71C1C;
+
+}
+
+.logout-btn:active{
+
+transform:scale(.96);
+
+}
+
+/* Grid */
+
+.dashboard-container{
+
+padding:20px;
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+/* Card */
+
+.dashboard-card{
+
+background:#fff;
+
+border-radius:20px;
+
+padding:22px 15px;
+
+text-align:center;
+
+text-decoration:none;
+
+color:#222;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+transition:.25s;
+
+}
+
+.dashboard-card:hover{
+
+transform:translateY(-4px);
+
+}
+
+.dashboard-card:active{
+
+transform:scale(.98);
+
+}
+
+.dashboard-card .icon{
+
+font-size:42px;
+
+margin-bottom:12px;
+
+}
+
+.dashboard-card h3{
+
+font-size:20px;
+
+margin-bottom:6px;
+
+color:#1976D2;
+
+}
+
+.dashboard-card p{
+
+font-size:14px;
+
+color:#666;
+
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+.dashboard-header{
+
+padding:15px;
+
+}
+
+.logo{
+
+width:45px;
+
+height:45px;
+
+}
+
+.header-left h1{
+
+font-size:20px;
+
+}
+
+.header-left p{
+
+font-size:13px;
+
+}
+
+.logout-btn{
+
+padding:8px 14px;
+
+font-size:14px;
+
+}
+
+.dashboard-container{
+
+padding:15px;
+
+gap:14px;
+
+}
+
+.dashboard-card{
+
+padding:18px 10px;
+
+}
+
+.dashboard-card .icon{
+
+font-size:36px;
+
+}
+
+.dashboard-card h3{
+
+font-size:17px;
+
+}
+
+.dashboard-card p{
+
+font-size:13px;
+
+}
+
+}
+
+/* =========================================
+   Dashboard Statistics
+========================================= */
+
+.dashboard-stats{
+
+    padding:20px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:15px;
+
+}
+
+
+.stat-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    box-shadow:
+        0 6px 16px
+        rgba(0,0,0,.07);
+
+    transition:.25s;
+
+}
+
+
+.stat-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+.stat-icon{
+
+    width:52px;
+
+    height:52px;
+
+    min-width:52px;
+
+    border-radius:15px;
+
+    background:#E3F2FD;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+}
+
+
+.stat-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+}
+
+
+.stat-info span{
+
+    font-size:14px;
+
+    color:#666;
+
+}
+
+
+.stat-info strong{
+
+    font-size:25px;
+
+    color:#1976D2;
+
+    line-height:1;
+
+}
+
+
+/* =========================================
+   Statistics Loading
+========================================= */
+
+.stat-info strong.loading{
+
+    font-size:20px;
+
+    opacity:.6;
+
+}
+
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media(max-width:700px){
+
+    .dashboard-stats{
+
+        padding:15px;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap:12px;
+
+    }
+
+
+    .stat-card{
+
+        padding:14px;
+
+        gap:10px;
+
+        border-radius:16px;
+
+    }
+
+
+    .stat-icon{
+
+        width:44px;
+
+        height:44px;
+
+        min-width:44px;
+
+        border-radius:12px;
+
+        font-size:23px;
+
+    }
+
+
+    .stat-info span{
+
+        font-size:12px;
+
+    }
+
+
+    .stat-info strong{
+
+        font-size:21px;
+
+    }
+
+}
+
+
+@media(max-width:380px){
+
+    .dashboard-stats{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+/* =========================================
+   Pending Alerts
+========================================= */
+
+.pending-alerts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.pending-alert-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    text-decoration: none;
+    color: inherit;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.pending-alert-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.12);
+}
+
+.pending-alert-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #fff3cd;
+
+    font-size: 25px;
+}
+
+.pending-alert-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.pending-alert-title {
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+.pending-alert-content strong {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.pending-alert-content small {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    opacity: 0.65;
+}
+
+.pending-alert-arrow {
+    font-size: 24px;
+    opacity: 0.55;
+}
+
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 600px) {
+
+    .pending-alerts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 15px 0;
+    }
+
+    .pending-alert-card {
+        padding: 15px;
+    }
+
+    .pending-alert-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .pending-alert-content strong {
+        font-size: 25px;
+    }
+
+}

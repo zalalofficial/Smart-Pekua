@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#1E88E5">
+
+    <title>🚗 গাড়ির বিস্তারিত - Smart Pekua</title>
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+    <!-- Rent A Car Details CSS -->
+    <link
+        rel="stylesheet"
+        href="css/rent-a-car-details.css">
+
+    <!-- Animation CSS -->
+    <link
+        rel="stylesheet"
+        href="css/animations.css">
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PAGE HEADER
+===================================================== -->
+
+<header class="page-header">
+
+    <a
+        href="javascript:history.back()"
+        class="back-btn">
+        ←
+    </a>
+
+    <h1>
+        🚗 গাড়ির বিস্তারিত
+    </h1>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main
+    class="page-content rent-car-details-page">
+
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
+    <div
+        id="rentCarDetailsLoading"
+        class="rent-car-details-loading">
+
+        <div class="details-loading-icon">
+            🚗
+        </div>
+
+        <p>
+            গাড়ির তথ্য লোড হচ্ছে...
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DETAILS CONTAINER
+    ================================================== -->
+
+    <section
+        id="rentCarDetails"
+        class="rent-car-details"
+        style="display:none;">
+
+        <!--
+            rent-a-car-details.js
+            এখানে সম্পূর্ণ গাড়ির তথ্য দেখাবে।
+        -->
+
+    </section>
+
+
+
+    <!-- =================================================
+         ERROR / EMPTY
+    ================================================== -->
+
+    <div
+        id="rentCarDetailsMessage"
+        class="rent-car-details-message"
+        style="display:none;">
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     BOTTOM NAVIGATION
+===================================================== -->
+
+<nav class="bottom-nav">
+
+    <a
+        href="index.html"
+        class="nav-item">
+
+        <div>🏠</div>
+
+        <span>
+            হোম
+        </span>
+
+    </a>
+
+
+    <a
+        href="services.html"
+        class="nav-item active">
+
+        <div>📂</div>
+
+        <span>
+            সেবাসমূহ
+        </span>
+
+    </a>
+
+
+    <a
+        href="favorites.html"
+        class="nav-item">
+
+        <div>⭐</div>
+
+        <span>
+            ফেভারিট
+        </span>
+
+    </a>
+
+
+    <a
+        href="more.html"
+        class="nav-item">
+
+        <div>☰</div>
+
+        <span>
+            আরও
+        </span>
+
+    </a>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script
+    type="module"
+    src="js/rent-a-car-details.js">
+</script>
+
+
+<script
+    src="js/theme.js">
+</script>
+
+
+</body>
+
+</html>

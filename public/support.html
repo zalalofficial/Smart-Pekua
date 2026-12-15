@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#075eaa">
+
+<title>সহযোগিতা করুন | Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/support.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<style>
+/* =========================
+   SMART PEKUA SUPPORT PAGE
+========================= */
+
+.sp-support {
+    padding: 16px;
+    padding-bottom: 95px;
+    max-width: 750px;
+    margin: auto;
+    color: var(--text-color, #222);
+}
+
+.sp-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 27px 20px;
+    border-radius: 22px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(135deg,#075eaa,#1688d5,#21a6bd);
+    box-shadow: 0 8px 22px rgba(7,94,170,.18);
+}
+
+.sp-hero::before,
+.sp-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+}
+
+.sp-hero::before {
+    width: 150px;
+    height: 150px;
+    top: -75px;
+    right: -35px;
+}
+
+.sp-hero::after {
+    width: 110px;
+    height: 110px;
+    bottom: -65px;
+    left: -25px;
+}
+
+.sp-heart {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: rgba(255,255,255,.18);
+    font-size: 34px;
+}
+
+.sp-hero h2 {
+    font-size: 22px;
+    margin: 8px 0;
+    position: relative;
+}
+
+.sp-hero p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 10px 0 0;
+    color: rgba(255,255,255,.95);
+    position: relative;
+}
+
+.sp-section {
+    margin-top: 27px;
+}
+
+.sp-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 13px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sp-section-title span {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    background: #e8f3ff;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.sp-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.sp-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+    padding: 16px 13px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-bg,#fff);
+    border: 1px solid rgba(100,120,140,.13);
+    border-radius: 17px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.045);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.sp-card:active {
+    transform: scale(.97);
+}
+
+.sp-card-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #edf5ff;
+    font-size: 23px;
+    margin-bottom: 11px;
+}
+
+.sp-card h3 {
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.sp-card p {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: .72;
+    margin: 0;
+}
+
+.sp-card .sp-arrow {
+    margin-top: auto;
+    padding-top: 9px;
+    font-size: 12px;
+    color: #1680c8;
+    font-weight: 600;
+}
+
+.sp-donate {
+    border-top: 3px solid #8b5cf6;
+}
+
+.sp-info {
+    border-top: 3px solid #16a085;
+}
+
+.sp-contribute {
+    border-top: 3px solid #e59b24;
+}
+
+.sp-general {
+    border-top: 3px solid #2587c9;
+}
+
+.sp-note {
+    margin-top: 25px;
+    padding: 21px 17px;
+    border-radius: 19px;
+    text-align: center;
+    background: linear-gradient(135deg,#eaf6ff,#f0f9ff);
+    color: #164b72;
+}
+
+.sp-note .note-icon {
+    font-size: 31px;
+}
+
+.sp-note h3 {
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+.sp-note p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.sp-thanks {
+    text-align: center;
+    font-size: 12px;
+    opacity: .7;
+    margin: 20px 0 5px;
+}
+
+@media (min-width:600px) {
+    .sp-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .sp-card {
+        background: var(--card-bg,#202a35);
+    }
+
+    .sp-card-icon {
+        background: rgba(50,130,200,.18);
+    }
+
+    .sp-note {
+        background: #172f42;
+        color: #d7efff;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="page-header">
+    <a href="more.html" class="back-btn">←</a>
+    <h1>❤️ সহযোগিতা করুন</h1>
+</header>
+
+<main class="sp-support">
+
+    <!-- HERO -->
+    <section class="sp-hero">
+        <div class="sp-heart">❤️</div>
+
+        <h2>আপনার সহযোগিতায় এগিয়ে যাবে Smart Pekua</h2>
+
+        <p>
+            পেকুয়ার মানুষের জন্য একটি সমৃদ্ধ ডিজিটাল তথ্য ও সেবার
+            প্ল্যাটফর্ম গড়ে তুলতে আপনার পাশে থাকা আমাদের অনুপ্রেরণা।
+        </p>
+    </section>
+
+    <!-- DONATION -->
+    <section class="sp-section">
+
+        <h2 class="sp-section-title">
+            <span>💰</span>
+            আর্থিক সহযোগিতা
+        </h2>
+
+        <div class="sp-grid">
+
+            <a href="donate.html" class="sp-card sp-donate">
+                <div class="sp-card-icon">💜</div>
+                <h3>বিকাশ</h3>
+                <p>বিকাশের মাধ্যমে সহযোগিতা করুন।</p>
+                <div class="sp-arrow">সহযোগিতা করুন →</div>
+            </a>
+
+            <a href="donate.html" class="sp-card sp-donate">
+                <div class="sp-card-icon">🧡</div>
+                <h3>নগদ</h3>
+                <p>নগদের মাধ্যমে সহযোগিতা করুন।</p>
+                <div class="sp-arrow">সহযোগিতা করুন →</div>
+            </a>
+
+            <a href="donate.html" class="sp-card sp-donate">
+                <div class="sp-card-icon">💙</div>
+                <h3>রকেট</h3>
+                <p>রকেটের মাধ্যমে সহযোগিতা করুন।</p>
+                <div class="sp-arrow">সহযোগিতা করুন →</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="sp-section">
+
+        <h2 class="sp-section-title">
+            <span>📋</span>
+            তথ্য দিয়ে সহযোগিতা করুন
+        </h2>
+
+        <div class="sp-grid">
+
+            <a href="submit-info.html" class="sp-card sp-info">
+                <div class="sp-card-icon">➕</div>
+                <h3>নতুন তথ্য দিন</h3>
+                <p>পেকুয়ার নতুন তথ্য যুক্ত করতে সাহায্য করুন।</p>
+                <div class="sp-arrow">তথ্য পাঠান →</div>
+            </a>
+
+            <a href="submit-info.html" class="sp-card sp-info">
+                <div class="sp-card-icon">🐞</div>
+                <h3>ভুল তথ্য জানান</h3>
+                <p>ভুল বা পুরোনো তথ্য সংশোধনে সাহায্য করুন।</p>
+                <div class="sp-arrow">জানিয়ে দিন →</div>
+            </a>
+
+            <a href="submit-info.html" class="sp-card sp-info">
+                <div class="sp-card-icon">📷</div>
+                <h3>ছবি পাঠান</h3>
+                <p>স্থানীয় স্থান ও প্রতিষ্ঠানের ছবি পাঠান।</p>
+                <div class="sp-arrow">ছবি পাঠান →</div>
+            </a>
+
+            <a href="submit-info.html" class="sp-card sp-info">
+                <div class="sp-card-icon">✍️</div>
+                <h3>পরামর্শ দিন</h3>
+                <p>আপনার মতামত ও নতুন আইডিয়া জানান।</p>
+                <div class="sp-arrow">পরামর্শ দিন →</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CONTRIBUTION -->
+    <section class="sp-section">
+
+        <h2 class="sp-section-title">
+            <span>🤝</span>
+            Smart Pekua-তে অবদান রাখুন
+        </h2>
+
+        <div class="sp-grid">
+
+            <a href="contact.html" class="sp-card sp-contribute">
+                <div class="sp-card-icon">📍</div>
+                <h3>নতুন স্থান</h3>
+                <p>দর্শনীয় স্থান ও গুরুত্বপূর্ণ ঠিকানা জানান।</p>
+                <div class="sp-arrow">তথ্য দিন →</div>
+            </a>
+
+            <a href="contact.html" class="sp-card sp-contribute">
+                <div class="sp-card-icon">🏥</div>
+                <h3>হাসপাতাল</h3>
+                <p>হাসপাতাল ও চিকিৎসা প্রতিষ্ঠানের তথ্য দিন।</p>
+                <div class="sp-arrow">তথ্য দিন →</div>
+            </a>
+
+            <a href="contact.html" class="sp-card sp-contribute">
+                <div class="sp-card-icon">👨‍⚕️</div>
+                <h3>ডাক্তার</h3>
+                <p>চিকিৎসক ও চেম্বারের তথ্য জানান।</p>
+                <div class="sp-arrow">তথ্য দিন →</div>
+            </a>
+
+            <a href="contact.html" class="sp-card sp-contribute">
+                <div class="sp-card-icon">📞</div>
+                <h3>জরুরি নম্বর</h3>
+                <p>জরুরি সেবার সঠিক নম্বর জানিয়ে দিন।</p>
+                <div class="sp-arrow">তথ্য দিন →</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sp-section">
+
+        <h2 class="sp-section-title">
+            <span>⭐</span>
+            Smart Pekua
+        </h2>
+
+        <div class="sp-grid">
+
+            <a href="about.html" class="sp-card sp-general">
+                <div class="sp-card-icon">📢</div>
+                <h3>আমাদের সম্পর্কে</h3>
+                <p>Smart Pekua সম্পর্কে বিস্তারিত জানুন।</p>
+                <div class="sp-arrow">দেখুন →</div>
+            </a>
+
+            <a href="contact.html" class="sp-card sp-general">
+                <div class="sp-card-icon">📞</div>
+                <h3>যোগাযোগ</h3>
+                <p>আমাদের সঙ্গে যোগাযোগ করুন।</p>
+                <div class="sp-arrow">যোগাযোগ করুন →</div>
+            </a>
+
+            <a href="settings.html" class="sp-card sp-general">
+                <div class="sp-card-icon">⚙️</div>
+                <h3>সেটিংস</h3>
+                <p>অ্যাপের সেটিংস ও পছন্দ পরিবর্তন করুন।</p>
+                <div class="sp-arrow">সেটিংস দেখুন →</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="sp-note">
+        <div class="note-icon">🌱</div>
+
+        <h3>একসাথে গড়ে তুলি স্মার্ট পেকুয়া</h3>
+
+        <p>
+            আপনার দেওয়া প্রতিটি সঠিক তথ্য, পরামর্শ ও সহযোগিতা
+            পেকুয়ার মানুষের জন্য এই প্ল্যাটফর্মকে আরও কার্যকর
+            করে তুলতে সাহায্য করবে।
+            <br><br>
+            <strong>❤️ ধন্যবাদ Smart Pekua-এর পাশে থাকার জন্য।</strong>
+        </p>
+    </section>
+
+    <p class="sp-thanks">
+        Smart Pekua • পেকুয়ার সকল তথ্য ও সেবা
+    </p>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবাসমূহ</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>ফেভারিট</span>
+    </a>
+
+    <a href="more.html" class="nav-item">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+</nav>
+
+<script src="js/theme.js"></script>
+
+</body>
+</html>

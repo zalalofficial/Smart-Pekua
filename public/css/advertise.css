@@ -1,0 +1,500 @@
+/* =========================================
+   SMART PEKUA
+   Advertisement Page
+========================================= */
+
+
+/* =========================================
+   Page
+========================================= */
+
+.advertise-page {
+
+    padding: 20px 15px 110px;
+
+}
+
+
+/* =========================================
+   Intro
+========================================= */
+
+.advertise-intro {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.advertise-main-icon {
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #EAF4FF;
+
+    border-radius: 22px;
+
+    font-size: 38px;
+
+}
+
+
+.advertise-intro h2 {
+
+    margin: 5px 0 8px;
+
+    color: #222;
+
+    font-size: 22px;
+
+    line-height: 1.4;
+
+}
+
+
+.advertise-intro p {
+
+    margin: 0 auto;
+
+    max-width: 420px;
+
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   Advertisement Card
+========================================= */
+
+.advertise-card {
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    padding: 20px 17px;
+
+    border: 1px solid #eee;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, .07);
+
+}
+
+
+/* =========================================
+   Form Group
+========================================= */
+
+.advertise-form-group {
+
+    margin-bottom: 17px;
+
+}
+
+
+.advertise-form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #333;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.advertise-form-group label span {
+
+    color: #999;
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+}
+
+
+/* =========================================
+   Inputs
+========================================= */
+
+.advertise-form-group input,
+.advertise-form-group select,
+.advertise-form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e1e1e1;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #fff;
+
+    color: #222;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.advertise-form-group input:focus,
+.advertise-form-group select:focus,
+.advertise-form-group textarea:focus {
+
+    border-color: #1E88E5;
+
+    box-shadow:
+        0 0 0 3px rgba(30, 136, 229, .10);
+
+}
+
+
+.advertise-form-group textarea {
+
+    min-height: 130px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   File Input
+========================================= */
+
+.advertise-form-group input[type="file"] {
+
+    padding: 10px;
+
+    background: #f8fbff;
+
+    cursor: pointer;
+
+}
+
+
+.advertise-form-group small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #888;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   Submit Button
+========================================= */
+
+.advertise-submit-btn {
+
+    width: 100%;
+
+    border: none;
+
+    padding: 14px 15px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1E88E5,
+            #42A5F5
+        );
+
+    color: #fff;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(30, 136, 229, .22);
+
+    transition:
+        transform .2s ease,
+        opacity .2s ease;
+
+}
+
+
+.advertise-submit-btn:active {
+
+    transform: scale(.98);
+
+}
+
+
+.advertise-submit-btn:disabled {
+
+    opacity: .6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   Success Box
+========================================= */
+
+.advertise-success {
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+}
+
+
+.success-icon {
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #E8F5E9;
+
+    border-radius: 50%;
+
+    font-size: 35px;
+
+}
+
+
+.advertise-success h3 {
+
+    margin: 0 0 8px;
+
+    color: #2E7D32;
+
+    font-size: 20px;
+
+}
+
+
+.advertise-success p {
+
+    margin: 0 auto 20px;
+
+    max-width: 380px;
+
+    color: #666;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+.success-home-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border-radius: 25px;
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+    text-decoration: none !important;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   Important Note
+========================================= */
+
+.advertise-note {
+
+    margin-top: 18px;
+
+    padding: 16px;
+
+    border-radius: 15px;
+
+    background: #F1F7FF;
+
+    border: 1px solid #E1EEFC;
+
+}
+
+
+.advertise-note h3 {
+
+    margin: 0 0 7px;
+
+    color: #1E88E5;
+
+    font-size: 15px;
+
+}
+
+
+.advertise-note p {
+
+    margin: 0;
+
+    color: #666;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   Small Screen
+========================================= */
+
+@media (max-width: 360px) {
+
+    .advertise-page {
+
+        padding: 17px 12px 105px;
+
+    }
+
+
+    .advertise-card {
+
+        padding: 17px 13px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .advertise-main-icon {
+
+        width: 62px;
+        height: 62px;
+
+        font-size: 32px;
+
+        border-radius: 19px;
+
+    }
+
+
+    .advertise-intro h2 {
+
+        font-size: 20px;
+
+    }
+
+
+    .advertise-intro p {
+
+        font-size: 13px;
+
+    }
+
+
+    .advertise-form-group {
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .advertise-form-group input,
+    .advertise-form-group select,
+    .advertise-form-group textarea {
+
+        padding: 11px 12px;
+
+        font-size: 13px;
+
+    }
+
+
+    .advertise-submit-btn {
+
+        font-size: 14px;
+
+        padding: 13px;
+
+    }
+
+}
+
+
+/* =========================================
+   Larger Screens
+========================================= */
+
+@media (min-width: 600px) {
+
+    .advertise-page {
+
+        max-width: 650px;
+
+        margin: 0 auto;
+
+    }
+
+}

@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e3b">
+    <meta name="color-scheme" content="light">
+
+    <title>আমাদের সম্পর্কে - Smart Pekua</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        /* =====================================
+           SMART PEKUA — ABOUT PAGE PREMIUM
+        ===================================== */
+
+        :root {
+            --about-green: #075e3b;
+            --about-light: #eaf7f0;
+            --about-text: #24352c;
+            --about-muted: #718078;
+            --about-border: #e8eee9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f8f5;
+        }
+
+        .about-page {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 18px 15px 115px;
+        }
+
+        /* Header */
+
+        .about-page-header {
+            background: var(--about-green) !important;
+            color: #fff !important;
+        }
+
+        .about-page-header h1 {
+            color: #fff !important;
+        }
+
+        .about-page-header .back-btn {
+            color: #fff !important;
+        }
+
+        /* Hero */
+
+        .about-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 18px 28px;
+            margin-bottom: 18px;
+            text-align: center;
+            border-radius: 25px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(255,255,255,.16),
+                    transparent 55%),
+                linear-gradient(145deg, #08764a, #03452f);
+            box-shadow: 0 10px 28px rgba(7, 94, 59, .16);
+            color: #fff;
+        }
+
+        .about-hero::before,
+        .about-hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .about-hero::before {
+            width: 170px;
+            height: 170px;
+            top: -105px;
+            right: -55px;
+        }
+
+        .about-hero::after {
+            width: 125px;
+            height: 125px;
+            bottom: -85px;
+            left: -40px;
+        }
+
+        .about-logo {
+            position: relative;
+            z-index: 1;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 15px;
+            padding: 9px;
+            border-radius: 27px;
+            background: #fff;
+            box-shadow:
+                0 12px 30px rgba(0,0,0,.20),
+                0 0 0 7px rgba(255,255,255,.10);
+        }
+
+        .about-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .about-hero h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 7px;
+            color: #fff;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .about-hero p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: rgba(255,255,255,.85);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-tag {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,255,255,.20);
+            border-radius: 30px;
+            background: rgba(255,255,255,.10);
+            color: #d8ffe9;
+            font-size: 12px;
+        }
+
+        /* Common Cards */
+
+        .about-card {
+            padding: 21px;
+            margin-bottom: 16px;
+            border: 1px solid var(--about-border);
+            border-radius: 21px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(22, 55, 36, .045);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--about-light);
+            font-size: 21px;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: var(--about-text);
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .about-card p {
+            margin: 0;
+            color: #637168;
+            font-size: 14px;
+            line-height: 1.95;
+        }
+
+        .about-card p + p {
+            margin-top: 12px;
+        }
+
+        .about-card strong {
+            color: var(--about-green);
+        }
+
+        /* Mission */
+
+        .about-mission {
+            position: relative;
+            overflow: hidden;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid #d8eee1;
+            background: linear-gradient(140deg, #effaf3, #e5f5eb);
+        }
+
+        .mission-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 19px;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(7,94,59,.08);
+            font-size: 29px;
+        }
+
+        .about-mission h3 {
+            margin: 0 0 9px;
+            color: var(--about-green);
+            font-size: 20px;
+        }
+
+        .about-mission p {
+            color: #4f6d5b;
+        }
+
+        /* Services */
+
+        .services-card {
+            padding-bottom: 20px;
+        }
+
+        .services-intro {
+            margin: -4px 0 16px !important;
+            font-size: 13px !important;
+            color: var(--about-muted) !important;
+        }
+
+        .about-services {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .about-service-item {
+            min-height: 67px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 10px;
+            border: 1px solid #edf1ed;
+            border-radius: 15px;
+            background: #f8faf8;
+            color: #3d5145;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .service-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #e9f5ed;
+            font-size: 18px;
+        }
+
+        /* Contact */
+
+        .about-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .about-contact-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .about-contact-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--about-light);
+            font-size: 21px;
+        }
+
+        .about-contact-text {
+            min-width: 0;
+        }
+
+        .about-contact-text small {
+            display: block;
+            margin-bottom: 4px;
+            color: #89948d;
+            font-size: 11px;
+        }
+
+        .about-contact-text strong {
+            display: block;
+            color: #304238;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .about-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .about-btn {
+            min-height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 8px;
+            border-radius: 13px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s ease, opacity .2s ease;
+        }
+
+        .email-btn {
+            background: #e9f5ed;
+            color: #075e3b;
+        }
+
+        .youtube-btn {
+            background: #fff0f0;
+            color: #d32f2f;
+        }
+
+        /* Information Notice */
+
+        .about-disclaimer {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px;
+            margin: 4px 0 17px;
+            border: 1px solid #e9e8d7;
+            border-radius: 17px;
+            background: #fffdf3;
+        }
+
+        .disclaimer-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .about-disclaimer p {
+            margin: 0;
+            color: #77745f;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* Footer */
+
+        .about-footer {
+            padding: 13px 12px 20px;
+            text-align: center;
+            color: #89948d;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .about-footer strong {
+            color: var(--about-green);
+            font-size: 14px;
+        }
+
+        /* Bottom Navigation */
+
+        .bottom-nav {
+            z-index: 100;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 380px) {
+            .about-page {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .about-card {
+                padding: 17px;
+            }
+
+            .about-hero {
+                padding: 25px 13px;
+            }
+
+            .about-hero h2 {
+                font-size: 26px;
+            }
+
+            .about-service-item {
+                gap: 7px;
+                padding: 9px 7px;
+                font-size: 12px;
+            }
+
+            .service-icon {
+                width: 31px;
+                height: 31px;
+                font-size: 16px;
+            }
+
+            .about-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="page-header about-page-header">
+        <a href="more.html" class="back-btn" aria-label="পেছনে যান">←</a>
+        <h1>ℹ️ আমাদের সম্পর্কে</h1>
+    </header>
+
+    <main class="about-page">
+
+        <!-- Hero -->
+        <section class="about-hero">
+
+            <div class="about-logo">
+                <img src="images/logo.png" alt="Smart Pekua Logo">
+            </div>
+
+            <h2>Smart Pekua</h2>
+
+            <p>
+                পেকুয়ার তথ্য ও প্রয়োজনীয় সেবা<br>
+                এক জায়গায়, সবার হাতের নাগালে।
+            </p>
+
+            <div class="hero-tag">
+                <span>📍</span>
+                পেকুয়া • কক্সবাজার • বাংলাদেশ
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="about-card">
+
+            <div class="section-heading">
+                <div class="section-icon">🏠</div>
+                <h3>Smart Pekua কী?</h3>
+            </div>
+
+            <p>
+                <strong>Smart Pekua</strong> পেকুয়া উপজেলার
+                স্থানীয় তথ্য, প্রয়োজনীয় সেবা এবং গুরুত্বপূর্ণ
+                যোগাযোগের তথ্য সহজে মানুষের কাছে পৌঁছে দেওয়ার
+                একটি ডিজিটাল উদ্যোগ।
+            </p>
+
+            <p>
+                আমাদের লক্ষ্য হলো পেকুয়ার মানুষের প্রয়োজনীয়
+                তথ্যগুলোকে একটি সহজ, সুন্দর ও ব্যবহারবান্ধব
+                প্ল্যাটফর্মে একত্রিত করা।
+            </p>
+
+        </section>
+
+        <!-- Mission -->
+        <section class="about-card about-mission">
+
+            <div class="mission-icon">🎯</div>
+
+            <h3>আমাদের লক্ষ্য</h3>
+
+            <p>
+                “পেকুয়ার তথ্য ও সেবা—
+                এক জায়গায়, সবার হাতের নাগালে।”
+            </p>
+
+        </section>
+
+        <!-- Services -->
+        <section class="about-card services-card">
+
+            <div class="section-heading">
+                <div class="section-icon">📂</div>
+                <h3>আমাদের সেবাসমূহ</h3>
+            </div>
+
+            <p class="services-intro">
+                Smart Pekua-তে বিভিন্ন প্রয়োজনীয় তথ্য ও সেবা একসঙ্গে পাবেন।
+            </p>
+
+            <div class="about-services">
+
+                <div class="about-service-item">
+                    <span class="service-icon">🏛️</span>
+                    <span>উপজেলা</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🏘️</span>
+                    <span>ইউনিয়ন পরিষদ</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🏥</span>
+                    <span>হাসপাতাল</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">👨‍⚕️</span>
+                    <span>ডাক্তার</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🩸</span>
+                    <span>রক্তদাতা</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🚑</span>
+                    <span>অ্যাম্বুলেন্স</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">👮</span>
+                    <span>থানা - পুলিশ</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🚒</span>
+                    <span>ফায়ার সার্ভিস</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">⚖️</span>
+                    <span>আইনজীবী</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">📰</span>
+                    <span>সাংবাদিক</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🎥</span>
+                    <span>কন্টেন্ট ক্রিয়েটর</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🎓</span>
+                    <span>শিক্ষা প্রতিষ্ঠান</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">💡</span>
+                    <span>পল্লী বিদ্যুৎ</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🏨</span>
+                    <span>হোটেল</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🚌</span>
+                    <span>বাস কাউন্টার</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">📰</span>
+                    <span>স্থানীয় খবর</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">📍</span>
+                    <span>দর্শনীয় স্থান</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">🚨</span>
+                    <span>জরুরি নম্বর</span>
+                </div>
+
+                <div class="about-service-item">
+                    <span class="service-icon">📩</span>
+                    <span>অভিযোগ</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact -->
+        <section class="about-card">
+
+            <div class="section-heading">
+                <div class="section-icon">📞</div>
+                <h3>যোগাযোগ করুন</h3>
+            </div>
+
+            <div class="about-contact-item">
+
+                <div class="about-contact-icon">📧</div>
+
+                <div class="about-contact-text">
+                    <small>অফিসিয়াল Support Email</small>
+                    <strong>support.smartpekua@gmail.com</strong>
+                </div>
+
+            </div>
+
+            <div class="about-contact-item">
+
+                <div class="about-contact-icon">▶️</div>
+
+                <div class="about-contact-text">
+                    <small>Official YouTube Channel</small>
+                    <strong>Smart Pekua</strong>
+                </div>
+
+            </div>
+
+            <div class="about-buttons">
+
+                <a
+                    href="mailto:support.smartpekua@gmail.com"
+                    class="about-btn email-btn">
+                    📧 ইমেইল করুন
+                </a>
+
+                <a
+                    href="https://youtube.com/@smartpekua"
+                    class="about-btn youtube-btn"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ▶️ YouTube চ্যানেল
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Vision -->
+        <section class="about-card about-mission">
+
+            <div class="mission-icon">💚</div>
+
+            <h3>আমাদের অঙ্গীকার</h3>
+
+            <p>
+                পেকুয়া উপজেলার প্রয়োজনীয় তথ্য, স্থানীয় সেবা,
+                প্রতিষ্ঠান এবং গুরুত্বপূর্ণ যোগাযোগের তথ্য
+                সহজে মানুষের কাছে পৌঁছে দিতে আমরা কাজ করছি।
+            </p>
+
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="about-disclaimer">
+
+            <div class="disclaimer-icon">ℹ️</div>
+
+            <p>
+                Smart Pekua একটি স্থানীয় তথ্য ও সেবা প্ল্যাটফর্ম।
+                বিভিন্ন প্রতিষ্ঠান, সেবা ও যোগাযোগের তথ্য সময়ের
+                সাথে পরিবর্তিত হতে পারে। গুরুত্বপূর্ণ কোনো
+                দাপ্তরিক প্রয়োজনে সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল
+                উৎস থেকে তথ্য যাচাই করার অনুরোধ করা হচ্ছে।
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="about-footer">
+
+            <strong>© 2026 Smart Pekua</strong>
+
+            <br>
+
+            পেকুয়ার তথ্য ও প্রয়োজনীয় সেবা —
+            এক জায়গায়, সবার হাতের নাগালে। ❤️
+
+        </footer>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+        <a href="index.html" class="nav-item">
+            <div>🏠</div>
+            <span>হোম</span>
+        </a>
+
+        <a href="services.html" class="nav-item">
+            <div>📂</div>
+            <span>সেবাসমূহ</span>
+        </a>
+
+        <a href="favorites.html" class="nav-item">
+            <div>⭐</div>
+            <span>ফেভারিট</span>
+        </a>
+
+        <a href="more.html" class="nav-item">
+            <div>☰</div>
+            <span>আরও</span>
+        </a>
+
+    </nav>
+
+    <script src="js/theme.js"></script>
+
+</body>
+</html>

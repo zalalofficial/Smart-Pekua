@@ -1,0 +1,264 @@
+/* ==========================
+   Ambulance Module
+========================== */
+
+body{
+    margin:0;
+    background:#F5F7FB;
+    font-family:"AdorshoLipi",sans-serif;
+}
+
+/* Header */
+
+.page-header{
+    position:relative;
+    background:#D32F2F;
+    color:#fff;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+.page-header h1{
+    margin:0;
+    font-size:22px;
+}
+
+.back-btn{
+    position:absolute;
+    left:15px;
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+    color:#fff;
+    text-decoration:none;
+    font-size:24px;
+}
+
+/* Page */
+
+.page-content{
+    padding:18px;
+}
+
+/* Search */
+
+.search-box{
+    width:100%;
+    padding:15px 18px;
+    border:none;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    font-size:17px;
+    margin-bottom:20px;
+    box-sizing:border-box;
+}
+
+/* Card */
+
+.ambulance-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    margin-bottom:22px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.25s;
+}
+
+.ambulance-card:hover{
+    transform:translateY(-2px);
+}
+
+/* Image */
+
+.ambulance-image{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+}
+
+/* Content */
+
+.ambulance-info{
+    padding:18px;
+}
+
+.ambulance-name{
+    margin:0;
+    font-size:24px;
+    color:#222;
+    line-height:1.4;
+}
+
+.ambulance-type{
+    display:inline-block;
+    margin-top:12px;
+    background:#FFECEC;
+    color:#D32F2F;
+    padding:7px 15px;
+    border-radius:30px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.ambulance-address,
+.ambulance-time{
+    margin-top:12px;
+    color:#555;
+    font-size:16px;
+    line-height:1.7;
+}
+
+/* Buttons */
+
+.ambulance-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:20px;
+}
+
+.ambulance-buttons a{
+    width:100%;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+.call-btn,
+.map-btn,
+.details-btn{
+    display:block;
+    padding:14px;
+    border-radius:14px;
+    text-decoration:none;
+    color:#fff;
+    font-weight:bold;
+    font-size:17px;
+}
+
+.call-btn{
+    background:#2E7D32;
+}
+
+.map-btn{
+    background:#FB8C00;
+}
+
+.details-btn{
+    background:#1976D2;
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+    .ambulance-name{
+        font-size:21px;
+    }
+
+    .ambulance-image{
+        height:170px;
+    }
+
+    .ambulance-buttons{
+        flex-direction:column;
+    }
+
+}
+/* ==========================
+   Ambulance Details
+========================== */
+
+.ambulance-details-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.ambulance-details-image{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.owner-image-box{
+    display:flex;
+    justify-content:center;
+    margin-top:-55px;
+}
+
+.owner-image{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:5px solid #fff;
+    object-fit:cover;
+    background:#fff;
+}
+
+.ambulance-details-card h2{
+    text-align:center;
+    margin-top:15px;
+    font-size:26px;
+}
+
+.info-box{
+    background:#F8FAFC;
+    margin:18px;
+    padding:15px;
+    border-left:5px solid #D32F2F;
+    border-radius:12px;
+}
+
+.info-box h3{
+    margin:0 0 8px;
+    color:#D32F2F;
+}
+
+.info-box p{
+    margin:0;
+    color:#555;
+    line-height:1.7;
+}
+.ambulance-card{
+    position:relative;
+}
+
+.favorite-btn{
+    position:absolute;
+    top:12px;
+    right:12px;
+
+    width:42px;
+    height:42px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#fff;
+    box-shadow:0 3px 8px rgba(0,0,0,.2);
+
+    font-size:22px;
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    z-index:99;
+}
+
+.favorite-btn.active{
+    background:#ffe5e5;
+}

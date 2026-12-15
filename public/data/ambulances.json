@@ -1,0 +1,14 @@
+[
+  {
+    "id": "shahadat-sazzad",
+    "name": "শাহাদাত-সাজ্জাদ এম্বুলেন্স সার্ভিস",
+    "owner": "শাহাদাত",
+    "type": "এসি নন / এসি এম্বুলেন্স",
+    "phone": "01832099193",
+    "address": "নুর হাসপাতাল প্রাঃ লিঃ, পেকুয়া, কক্সবাজার",
+    "time": "২৪ ঘন্টা সার্ভিস",
+    "map": "https://maps.app.goo.gl/BC1JyHa95J4u3iD26",
+    "ownerImage": "images/ambulances/shahadat.jpg",
+    "ambulanceImage": "images/ambulances/shahadat-sazzad-express.jpg"
+  }
+]

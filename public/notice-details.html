@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>নোটিশ - Smart Pekua</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css">
+
+<link
+    rel="stylesheet"
+    href="css/notice-details.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+
+<body>
+
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="notice-details-header">
+
+    <a
+        href="javascript:history.back()"
+        class="notice-back-btn"
+        aria-label="ফিরে যান">
+
+        ←
+
+    </a>
+
+
+    <div class="notice-header-title">
+
+        <span class="notice-header-icon">
+            📢
+        </span>
+
+        <h1>
+            নোটিশের বিস্তারিত
+        </h1>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="shareNoticeBtn"
+        class="notice-share-btn"
+        aria-label="শেয়ার">
+
+        ↗
+
+    </button>
+
+</header>
+
+
+
+<!-- ==========================
+     Main
+========================== -->
+
+<main class="notice-details-page">
+
+
+    <!-- Loading -->
+
+    <div
+        id="loadingMessage"
+        class="notice-details-loading">
+
+        <div class="loading-icon">
+            📢
+        </div>
+
+        <p>
+            নোটিশ লোড হচ্ছে...
+        </p>
+
+    </div>
+
+
+
+    <!-- Error -->
+
+    <div
+        id="errorMessage"
+        class="notice-details-error"
+        style="display:none;">
+
+        <div class="error-icon">
+            ⚠️
+        </div>
+
+        <h2>
+            নোটিশ পাওয়া যায়নি
+        </h2>
+
+        <p id="errorText">
+            এই নোটিশটি পাওয়া যায়নি বা মুছে ফেলা হয়েছে।
+        </p>
+
+        <a
+            href="notices.html"
+            class="back-to-notices-btn">
+
+            ← সকল নোটিশ দেখুন
+
+        </a>
+
+    </div>
+
+
+
+    <!-- Notice -->
+
+    <article
+        id="noticeDetails"
+        class="notice-details-card"
+        style="display:none;">
+
+
+        <!-- Category + Status -->
+
+        <div class="notice-details-top">
+
+
+            <span
+                id="noticeCategory"
+                class="notice-details-category">
+
+                সাধারণ
+
+            </span>
+
+
+            <span
+                id="noticeStatus"
+                class="notice-details-status">
+
+                ✅ প্রকাশিত
+
+            </span>
+
+
+        </div>
+
+
+
+        <!-- Title -->
+
+        <h2
+            id="noticeTitle"
+            class="notice-details-title">
+
+        </h2>
+
+
+
+        <!-- Date -->
+
+        <div
+            id="noticeDate"
+            class="notice-details-date">
+
+            📅 --
+
+        </div>
+
+
+
+        <!-- Image -->
+
+        <div
+            id="noticeImageWrapper"
+            class="notice-details-image-wrapper"
+            style="display:none;">
+
+            <img
+                id="noticeImage"
+                class="notice-details-image"
+                src=""
+                alt="নোটিশের ছবি">
+
+        </div>
+
+
+
+        <!-- Description -->
+
+        <div class="notice-details-body">
+
+            <div class="notice-body-label">
+                📝 বিস্তারিত
+            </div>
+
+
+            <div
+                id="noticeDescription"
+                class="notice-description">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Bottom -->
+
+        <div class="notice-details-footer">
+
+            <button
+                type="button"
+                id="shareNoticeBtnBottom"
+                class="share-notice-btn">
+
+                ↗ নোটিশটি শেয়ার করুন
+
+            </button>
+
+
+            <a
+                href="notices.html"
+                class="all-notices-btn">
+
+                📢 সকল নোটিশ দেখুন
+
+            </a>
+
+        </div>
+
+
+    </article>
+
+
+</main>
+
+
+
+<!-- ==========================
+     JavaScript
+========================== -->
+
+<script
+    type="module"
+    src="js/notice-details.js">
+</script>
+
+
+</body>
+
+</html>

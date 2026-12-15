@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>📤 তথ্য পাঠান - Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/submit-info.css">
+<link rel="stylesheet" href="css/animations.css">
+  
+</head>
+
+<body>
+
+<header class="page-header">
+
+<a href="support.html" class="back-btn">←</a>
+
+<h1>📤 তথ্য পাঠান</h1>
+
+</header>
+
+<div class="page-content">
+
+<!-- Intro Card -->
+
+<div class="submit-card">
+
+<div class="submit-icon">📤</div>
+
+<h2>Smart Pekua-তে তথ্য পাঠান</h2>
+
+<p>
+আপনার দেওয়া তথ্য যাচাই করে Smart Pekua-তে প্রকাশ করা হবে।
+</p>
+
+</div>
+
+<!-- Form -->
+
+<form id="infoForm">
+
+<label for="name">👤 আপনার নাম <span class="required">*</span></label>
+
+<input
+type="text"
+id="name"
+placeholder="আপনার নাম লিখুন"
+required>
+
+<label for="phone">📱 মোবাইল নম্বর (ঐচ্ছিক)</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="01XXXXXXXXX">
+
+<label for="category">📂 বিভাগ <span class="required">*</span></label>
+
+<select id="category" required>
+
+<option value="">বিভাগ নির্বাচন করুন</option>
+
+<option>হাসপাতাল</option>
+
+<option>ডাক্তার</option>
+
+<option>অ্যাম্বুলেন্স</option>
+
+<option>রক্তদাতা</option>
+
+<option>ফার্মেসি</option>
+
+<option>পুলিশ</option>
+
+<option>ফায়ার সার্ভিস</option>
+
+<option>নতুন তথ্য</option>
+
+<option>ভুল তথ্য</option>
+
+<option>পরামর্শ</option>
+
+<option>অন্যান্য</option>
+
+</select>
+
+<label for="location">📍 স্থান</label>
+
+<input
+type="text"
+id="location"
+placeholder="যেমন: চৌমুহনী, পেকুয়া">
+
+<label for="details">📝 বিস্তারিত লিখুন <span class="required">*</span></label>
+
+<textarea
+id="details"
+rows="6"
+placeholder="আপনার তথ্য বিস্তারিত লিখুন..."
+required></textarea>
+
+<label for="photo">📷 ছবি (ঐচ্ছিক)</label>
+
+<input
+type="file"
+id="photo"
+accept="image/*">
+
+<button
+type="submit"
+class="submit-btn">
+
+📨 তথ্য পাঠান
+
+</button>
+
+</form>
+
+<!-- Notice -->
+
+<div class="notice-box">
+
+<h3>ℹ️ গুরুত্বপূর্ণ</h3>
+
+<p>
+
+✔ শুধুমাত্র সঠিক তথ্য পাঠান।<br><br>
+
+✔ তথ্য যাচাই করার পর Smart Pekua-তে প্রকাশ করা হবে।<br><br>
+
+✔ প্রয়োজনে আপনার সাথে যোগাযোগ করা হতে পারে।
+
+</p>
+
+</div>
+
+</div>
+
+<script type="module" src="js/submit-info.js"></script>
+
+  <nav class="bottom-nav">
+
+<a href="index.html" class="nav-item">
+    <div>🏠</div>
+    <span>হোম</span>
+</a>
+
+<a href="services.html" class="nav-item">
+    <div>📂</div>
+    <span>সেবাসমূহ</span>
+</a>
+
+<a href="favorites.html" class="nav-item">
+    <div>⭐</div>
+    <span>ফেভারিট</span>
+</a>
+
+<a href="more.html" class="nav-item">
+    <div>☰</div>
+    <span>আরও</span>
+</a>
+
+</nav>
+  <script src="js/theme.js"></script>
+  
+</body>
+
+</html>

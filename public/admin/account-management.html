@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e3b">
+
+    <title>Account Management | Smart Pekua</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .account-page {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .account-heading {
+            background: linear-gradient(135deg,#075e3b,#0b7a4b);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+
+        .account-heading h2 {
+            margin: 0 0 8px;
+        }
+
+        .account-heading p {
+            margin: 0;
+            opacity: .9;
+        }
+
+        .account-summary {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+            text-align: center;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 8px;
+        }
+
+        .request-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+            overflow-wrap: anywhere;
+        }
+
+        .request-card h3 {
+            margin-top: 0;
+        }
+
+        .request-meta {
+            color: #555;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .request-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .request-actions button {
+            border: 0;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .approve-btn {
+            background: #087f45;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #c62828;
+            color: white;
+        }
+
+        .empty-message,
+        .loading-message {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #075e3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width:600px) {
+            .account-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .request-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <div class="header-left">
+            <img src="../images/logo.png" class="logo">
+
+            <div>
+                <h1>Smart Pekua</h1>
+                <p>Account Management</p>
+            </div>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn">
+            🚪 Logout
+        </button>
+
+    </header>
+
+    <main class="account-page">
+
+        <a href="dashboard.html" class="back-link">
+            ← Dashboard-এ ফিরে যান
+        </a>
+
+        <section class="account-heading">
+            <h2>👤 ব্যবহারকারী অ্যাকাউন্ট ব্যবস্থাপনা</h2>
+            <p>অ্যাকাউন্ট মুছে ফেলার অনুরোধ যাচাই ও পরিচালনা করুন।</p>
+        </section>
+
+        <section class="account-summary">
+
+            <div class="summary-card">
+                অপেক্ষমাণ অনুরোধ
+                <strong id="pendingCount">—</strong>
+            </div>
+
+            <div class="summary-card">
+                অনুমোদিত অনুরোধ
+                <strong id="approvedCount">—</strong>
+            </div>
+
+            <div class="summary-card">
+                বাতিল অনুরোধ
+                <strong id="rejectedCount">—</strong>
+            </div>
+
+        </section>
+
+        <section>
+            <h2>অ্যাকাউন্ট মুছে ফেলার অনুরোধ</h2>
+
+            <div id="requestList" class="request-list">
+
+                <div class="loading-message">
+                    অনুরোধের তালিকা লোড হচ্ছে...
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/account-management.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1E88E5">
+<meta name="color-scheme" content="light">
+
+<title>Smart Pekua</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/advertisement.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/moving-notice.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/advertisements.css">
+
+<!-- ==========================
+SMART PEKUA AI STYLE
+========================== -->
+
+<style>
+
+.sp-ai-section { margin: 18px 15px 22px; }
+.sp-ai-card {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; min-height:164px;
+  display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; gap:14px 10px;
+  padding:18px; border:1px solid rgba(112,177,255,.25); border-radius:22px;
+  background: radial-gradient(circle at 90% 5%,rgba(65,160,255,.28),transparent 34%),
+              linear-gradient(135deg,#071a36 0%,#0b3260 52%,#075b83 100%);
+  color:#fff; text-align:left; cursor:pointer; box-shadow:0 10px 26px rgba(8,47,91,.20);
+  font-family:inherit; -webkit-tap-highlight-color:transparent;
+}
+.sp-ai-card::before,.sp-ai-card::after { content:""; position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.10); border-radius:50%; pointer-events:none; }
+.sp-ai-card::before { width:190px;height:190px;right:-65px;top:-105px; }
+.sp-ai-card::after { width:135px;height:135px;right:-38px;top:-78px; }
+.sp-ai-card:active { transform:scale(.99); }
+.sp-ai-topline { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sp-ai-brand { display:flex; align-items:center; gap:10px; min-width:0; }
+.sp-ai-icon { width:46px;height:46px; flex:0 0 46px; display:grid;place-items:center; border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.22); font-size:25px; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
+.sp-ai-info { min-width:0; }
+.sp-ai-info h2 { margin:0 0 3px; color:#fff; font-size:17px; font-weight:800; letter-spacing:.1px; }
+.sp-ai-info p { margin:0; color:rgba(231,243,255,.82); font-size:11px; line-height:1.5; }
+.sp-ai-live { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid rgba(137,255,201,.25);
+  border-radius:20px; background:rgba(22,163,106,.15); color:#a8f5d0; font-size:10px; white-space:nowrap; }
+.sp-ai-live::before { content:""; width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 9px #4ade80; }
+.sp-ai-prompt { grid-column:1/-1; display:flex; align-items:center; gap:10px; min-width:0; padding:11px 13px;
+  border:1px solid rgba(255,255,255,.20); border-radius:14px; background:rgba(255,255,255,.10); color:rgba(238,246,255,.82);
+  font-size:12px; line-height:1.4; backdrop-filter:blur(8px); }
+.sp-ai-prompt-text { flex:1; min-width:0; }
+.sp-ai-prompt-arrow { width:29px;height:29px; flex:0 0 29px; display:grid;place-items:center; border-radius:10px; background:#fff; color:#075b91; font-size:17px; font-weight:800; }
+@media (max-width:360px) { .sp-ai-card{padding:15px;gap:12px 8px}.sp-ai-info h2{font-size:15px}.sp-ai-live{font-size:9px;padding:5px 7px}.sp-ai-icon{width:42px;height:42px;flex-basis:42px} }
+
+/* AI CHAT OVERLAY — polished assistant experience */
+.sp-ai-overlay{position:fixed;inset:0;z-index:99999;background:rgba(3,13,29,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .22s ease}
+.sp-ai-overlay.show{display:flex;opacity:1}
+.sp-ai-window{width:100%;max-width:560px;height:min(90dvh,820px);background:#f4f8fd;border:1px solid rgba(255,255,255,.65);border-radius:25px 25px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 50px rgba(0,20,50,.24);animation:spAiWindowIn .28s cubic-bezier(.2,.8,.2,1);contain:layout paint}
+@keyframes spAiWindowIn{from{transform:translateY(34px);opacity:.65}to{transform:translateY(0);opacity:1}}
+.sp-ai-header{position:relative;flex:0 0 auto;background:linear-gradient(120deg,#052b55 0%,#075eaa 55%,#1689e8 100%);color:#fff;padding:14px 15px;display:flex;align-items:center;gap:11px;box-shadow:0 3px 14px rgba(0,54,105,.16)}
+.sp-ai-header:after{content:"";position:absolute;width:150px;height:150px;right:48px;top:-105px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.sp-ai-header-icon{width:45px;height:45px;flex:0 0 45px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:inset 0 1px 8px rgba(255,255,255,.1)}
+.sp-ai-header-info{flex:1;min-width:0}.sp-ai-header-info h3{margin:0;font-size:16px;font-weight:800;letter-spacing:.1px;color:#fff}.sp-ai-header-info p{margin:4px 0 0;font-size:11px;color:rgba(255,255,255,.86)}
+.sp-ai-close{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:23px;cursor:pointer}
+.sp-ai-status{flex:0 0 auto;min-height:27px;padding:7px 14px;background:#edf4fb;color:#54718e;font-size:11px;border-bottom:1px solid #e4edf6}
+.sp-ai-messages{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c5d5e5 transparent;padding:15px 13px 18px;background:radial-gradient(ellipse at top,#f8fbff 0%,#f1f6fc 72%);display:flex;flex-direction:column;gap:13px;contain:content}
+.sp-ai-message{max-width:90%;padding:12px 14px;border-radius:17px;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 8px rgba(26,66,105,.045);animation:spAiBubbleIn .18s ease both}
+@keyframes spAiBubbleIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sp-ai-message.assistant{align-self:flex-start;background:#fff;color:#25384d;border:1px solid #e2eaf3;border-bottom-left-radius:5px}
+.sp-ai-message.user{align-self:flex-end;background:linear-gradient(135deg,#0875c9,#1689e8);color:#fff;border:1px solid rgba(255,255,255,.25);border-bottom-right-radius:5px}
+.sp-ai-message.loading{color:#42627e;background:#fff;border:1px solid #dce9f5;font-style:normal;display:flex;align-items:center;gap:10px}
+.sp-ai-message.error{color:#a52a22;background:#fff3f1;border-color:#ffd9d4}
+.sp-ai-thinking{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}.sp-ai-thinking i{width:6px;height:6px;border-radius:50%;background:#1689e8;animation:spAiDot 1.1s infinite ease-in-out}.sp-ai-thinking i:nth-child(2){animation-delay:.15s}.sp-ai-thinking i:nth-child(3){animation-delay:.3s}
+@keyframes spAiDot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+.sp-ai-suggestions{flex:0 0 auto;display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:9px 12px;background:#fff;border-top:1px solid #e8eef5;scrollbar-width:none}.sp-ai-suggestions::-webkit-scrollbar{display:none}
+.sp-ai-suggestions button{flex-shrink:0;padding:8px 11px;border:1px solid #d7e7f7;border-radius:20px;background:#f2f8ff;color:#0874c9;font-size:11px;cursor:pointer}
+.sp-ai-input-area{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid #e5edf5;box-shadow:0 -4px 14px rgba(28,66,105,.04)}
+.sp-ai-input{flex:1;min-width:0;height:45px;border:1px solid #dce6f0;border-radius:24px;padding:0 16px;outline:none;font-family:inherit;font-size:13px;background:#f7fafe;color:#222;transition:border-color .18s,box-shadow .18s}.sp-ai-input:focus{border-color:#1689e8;box-shadow:0 0 0 3px rgba(22,137,232,.11)}
+.sp-ai-send{width:45px;height:45px;flex-shrink:0;border:0;border-radius:50%;background:linear-gradient(135deg,#075eaa,#1689e8);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(8,112,190,.25);transition:transform .15s,opacity .15s}.sp-ai-send:active{transform:scale(.94)}.sp-ai-send:disabled{opacity:.55;cursor:wait;box-shadow:none}
+body.sp-ai-lock-scroll{overflow:hidden}
+@media(min-width:600px){.sp-ai-overlay{align-items:center;padding:18px}.sp-ai-window{height:min(790px,88dvh);border-radius:24px}.sp-ai-messages{padding:18px}}
+@media(prefers-reduced-motion:reduce){.sp-ai-overlay,.sp-ai-window,.sp-ai-message,.sp-ai-thinking i{animation:none!important;transition:none!important}.sp-ai-messages{scroll-behavior:auto}}
+
+
+.sp-ai-header-actions { display:flex; align-items:center; gap:6px; }
+.sp-ai-header-action { width:34px; height:34px; border:0; border-radius:50%; background:rgba(255,255,255,.18); color:#fff; font-size:20px; cursor:pointer; }
+.sp-ai-history-panel { max-height:42%; overflow:auto; background:#fff; border-bottom:1px solid #e5eaf0; padding:10px 12px; }
+.sp-ai-history-panel[hidden] { display:none; }
+.sp-ai-history-heading { display:flex; align-items:center; justify-content:space-between; color:#24445f; font-size:13px; padding:2px 2px 8px; }
+.sp-ai-history-heading button { border:0; background:#eef4fa; color:#456; width:27px; height:27px; border-radius:50%; font-size:19px; }
+.sp-ai-history-list { display:flex; flex-direction:column; gap:6px; }
+.sp-ai-history-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:1px solid #e4edf5; border-radius:10px; padding:9px 10px; background:#f8fbff; color:#29445b; font:inherit; cursor:pointer; }
+.sp-ai-history-item span { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+.sp-ai-history-item small { color:#8493a3; font-size:10px; white-space:nowrap; }
+.sp-ai-history-empty { color:#8794a2; font-size:12px; padding:12px 4px; text-align:center; }
+
+
+.sp-ai-history-row { display:flex; align-items:center; gap:5px; }
+.sp-ai-history-row .sp-ai-history-item { flex:1; min-width:0; }
+.sp-ai-history-tool { flex:0 0 32px; width:32px; height:34px; border:0; border-radius:9px; background:#edf4fa; cursor:pointer; }
+.sp-ai-history-tool.danger { background:#fff0f0; }
+.sp-ai-mic { width:42px; min-width:42px; border:0; border-radius:13px; background:#edf5fc; color:#176ca8; font-size:19px; cursor:pointer; }
+.sp-ai-mic.listening { background:#ffe8e8; }
+.sp-ai-answer-tools { display:flex; gap:7px; margin-top:10px; padding-top:8px; border-top:1px solid #e8eef4; }
+.sp-ai-answer-tools button { border:0; border-radius:9px; background:#eef5fb; color:#315b7b; padding:5px 10px; font-size:13px; cursor:pointer; }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ==========================
+Header
+========================== -->
+
+<header class="app-header">
+
+    <div class="header-top">
+
+        <div class="logo-box">
+            <img src="images/logo.png" alt="Smart Pekua Logo">
+        </div>
+
+        <div class="title-box">
+            <h1>Smart Pekua</h1>
+            <p>পেকুয়ার সকল তথ্য ও সেবা</p>
+        </div>
+
+        <div
+            class="notify"
+            id="notifyButton"
+            role="button"
+            tabindex="0"
+            aria-label="নোটিফিকেশন চালু করুন"
+            title="নোটিফিকেশন চালু করুন"
+        >
+            🔔
+        </div>
+
+    </div>
+
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="homeSearch"
+            class="search-box"
+            placeholder="🔍 সেবা খুঁজুন...">
+
+    </div>
+
+</header>
+
+
+<!-- ==========================
+Banner Slider
+========================== -->
+
+<div class="slider-container">
+
+    <div class="slider-track">
+
+        <img src="images/banner1.jpg" class="slide" alt="">
+        <img src="images/banner2.jpg" class="slide" alt="">
+        <img src="images/banner3.jpg" class="slide" alt="">
+        <img src="images/banner4.jpg" class="slide" alt="">
+        <img src="images/banner5.jpg" class="slide" alt="">
+        <img src="images/banner6.jpg" class="slide" alt="">
+        <img src="images/banner7.jpg" class="slide" alt="">
+
+    </div>
+
+    <div class="dots">
+
+        <span class="dot active-dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================
+Smart Pekua Moving Notice
+========================== -->
+
+<div class="moving-notice">
+
+    <div class="moving-notice-icon">
+        📢
+    </div>
+
+    <div class="moving-notice-content">
+
+        <div class="moving-notice-text">
+
+            Smart Pekua-তে আপনাকে স্বাগতম • পেকুয়ার সকল তথ্য ও প্রয়োজনীয় সেবা এখন এক জায়গায় • নতুন তথ্য যুক্ত হচ্ছে নিয়মিত • প্রয়োজনীয় তথ্য পাঠাতে Smart Pekua অ্যাপের নিচে থাকা "আরও" অপশনে গিয়ে "তথ্য পাঠান" অথবা "অভিযোগ" বোতামে চাপুন • অথবা Smart Pekua এডমিন মোঃ জালাল উদ্দীন এর সাথে যোগাযোগ করুন : 01817-193333 (WhatsApp)
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================
+SMART PEKUA AI
+Moving Notice-এর নিচে
+========================== -->
+
+<section class="sp-ai-section">
+
+    <button
+        type="button"
+        class="sp-ai-card"
+        id="spAiOpenBtn"
+        aria-label="Smart Pekua AI চালু করুন"
+    >
+        <div class="sp-ai-topline">
+            <div class="sp-ai-brand">
+                <div class="sp-ai-icon" aria-hidden="true">✦</div>
+                <div class="sp-ai-info">
+                    <h2>Smart Pekua AI</h2>
+                    <p>আপনার স্মার্ট সহকারী</p>
+                </div>
+            </div>
+            <span class="sp-ai-live">AI সহকারী</span>
+        </div>
+        <div class="sp-ai-prompt">
+            <span class="sp-ai-prompt-text">পেকুয়া বা যেকোনো বিষয়ে আমাকে জিজ্ঞাসা করুন...</span>
+            <span class="sp-ai-prompt-arrow" aria-hidden="true">➤</span>
+        </div>
+    </button>
+
+</section>
+
+
+<!-- ==========================
+Popular Services
+========================== -->
+
+<div class="section-header">
+
+    <h2>⭐ জনপ্রিয় সেবা</h2>
+
+    <a href="services.html">
+        সব দেখুন
+    </a>
+
+</div>
+
+
+<!-- ==========================
+Service Cards
+========================== -->
+
+<div class="container">
+
+    <a href="hospitals.html" class="card">
+        <div class="icon">🏥</div>
+        <h3>হাসপাতাল</h3>
+    </a>
+
+    <a href="ambulances.html" class="card">
+        <div class="icon">🚑</div>
+        <h3>অ্যাম্বুলেন্স</h3>
+    </a>
+
+    <a href="blood-donors.html" class="card">
+        <div class="icon">🩸</div>
+        <h3>রক্তদাতা</h3>
+    </a>
+
+    <a href="doctors.html" class="card">
+        <div class="icon">👨‍⚕️</div>
+        <h3>ডাক্তার</h3>
+    </a>
+
+    <a href="police.html" class="card">
+        <div class="icon">👮</div>
+        <h3>থানা - পুলিশ</h3>
+    </a>
+
+    <a href="fire.html" class="card">
+        <div class="icon">🚒</div>
+        <h3>ফায়ার সার্ভিস</h3>
+    </a>
+
+    <a href="upazila-details.html" class="card">
+        <div class="icon">🏛️</div>
+        <h3>উপজেলা</h3>
+    </a>
+
+    <a href="union.html" class="card">
+        <div class="icon">🏘️</div>
+        <h3>ইউনিয়ন পরিষদ</h3>
+    </a>
+
+</div>
+
+
+<!-- ==========================
+All Services Card
+========================== -->
+
+<a href="services.html" class="all-services-card">
+
+    <div>
+
+        <h3>📂 সকল সেবা</h3>
+
+        <p>পেকুয়ার সকল তথ্য এক জায়গায়</p>
+
+    </div>
+
+    <span>➜</span>
+
+</a>
+
+
+<!-- ==========================
+Advertisements
+========================== -->
+
+<section class="advertisements-section">
+
+    <div class="advertisements-header">
+
+        <h2 class="advertisements-title">
+
+            <span class="advertisements-title-icon">📢</span>
+            বিজ্ঞাপন
+
+        </h2>
+
+    </div>
+
+    <div
+        id="advertisementsList"
+        class="advertisements-list">
+
+        <div class="public-advertisements-loading">
+            ⏳ বিজ্ঞাপন লোড হচ্ছে...
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+Latest Notices
+========================== -->
+
+<section class="latest-notices-section">
+
+    <div class="latest-notices-header">
+
+        <h2>
+            📢 সর্বশেষ নোটিশ
+        </h2>
+
+        <a
+            href="notices.html"
+            class="view-all-notices">
+
+            সব দেখুন →
+
+        </a>
+
+    </div>
+
+    <div id="latestNotices">
+
+        <div class="notice-loading">
+            ⏳ নোটিশ লোড হচ্ছে...
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+Advertisement Banner
+========================== -->
+
+<div class="advertisement-banner">
+
+    <div class="advertisement-content">
+
+        <div class="advertisement-icon">
+            📢
+        </div>
+
+        <div class="advertisement-text">
+
+            <h2>
+                আপনার ব্যবসার প্রচার করুন
+            </h2>
+
+            <p>
+                Smart Pekua-তে আপনার ব্যবসা, প্রতিষ্ঠান
+                বা সেবার বিজ্ঞাপন দিন।
+            </p>
+
+        </div>
+
+    </div>
+
+    <a
+        href="advertise.html"
+        class="advertisement-btn">
+
+        বিজ্ঞাপন দিন →
+
+    </a>
+
+</div>
+
+
+<!-- ==========================
+Support Banner
+========================== -->
+
+<a href="donate.html" class="support-banner">
+
+    <div class="support-banner-text">
+
+        <h2>❤️ Smart Pekua উন্নয়নে সহযোগিতা করুন</h2>
+
+        <p>
+            আপনার ছোট্ট সহযোগিতা Smart Pekua-কে আরও সমৃদ্ধ করতে পারে।
+        </p>
+
+    </div>
+
+    <div class="support-banner-btn">
+        সহযোগিতা করুন →
+    </div>
+
+</a>
+
+
+<!-- ==========================
+Floating Support Button
+========================== -->
+
+<a href="support.html" class="fab">
+    💬
+</a>
+
+
+
+<!-- ==========================
+Bottom Navigation
+========================== -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item active">
+        <div>🏠</div>
+        <span>হোম</span>
+    </a>
+
+    <a href="services.html" class="nav-item">
+        <div>📂</div>
+        <span>সেবা</span>
+    </a>
+
+    <a href="favorites.html" class="nav-item">
+        <div>⭐</div>
+        <span>প্রিয়</span>
+    </a>
+
+    <a href="more.html" class="nav-item">
+        <div>☰</div>
+        <span>আরও</span>
+    </a>
+
+    <a href="account.html" class="nav-item">
+        <div>👤</div>
+        <span>অ্যাকাউন্ট</span>
+    </a>
+
+</nav>
+
+
+<!-- ==========================
+SMART PEKUA AI CHAT WINDOW
+========================== -->
+
+<div
+    class="sp-ai-overlay"
+    id="spAiOverlay"
+    aria-hidden="true"
+>
+
+    <div
+        class="sp-ai-window"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Smart Pekua AI Chat"
+    >
+
+        <!-- AI Header -->
+
+        <div class="sp-ai-header">
+
+            <div class="sp-ai-header-icon">
+                🤖
+            </div>
+
+            <div class="sp-ai-header-info">
+
+                <h3>Smart Pekua AI</h3>
+
+                <p>আপনার ডিজিটাল তথ্য সহকারী</p>
+
+            </div>
+
+            <div class="sp-ai-header-actions">
+                <button type="button" class="sp-ai-header-action" id="spAiNewChatBtn" aria-label="নতুন চ্যাট" title="নতুন চ্যাট">＋</button>
+                <button type="button" class="sp-ai-header-action" id="spAiHistoryBtn" aria-label="চ্যাট হিস্ট্রি" title="চ্যাট হিস্ট্রি">◷</button>
+                <button
+                    type="button"
+                    class="sp-ai-close"
+                    id="spAiCloseBtn"
+                    aria-label="বন্ধ করুন"
+                >
+                    ×
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Saved chat history -->
+        <div class="sp-ai-history-panel" id="spAiHistoryPanel" hidden>
+            <div class="sp-ai-history-heading">
+                <strong>আগের কথোপকথন</strong>
+                <button type="button" id="spAiHistoryCloseBtn" aria-label="বন্ধ করুন">×</button>
+            </div>
+            <div class="sp-ai-history-list" id="spAiHistoryList"></div>
+        </div>
+
+        <!-- Status -->
+
+        <div
+            class="sp-ai-status"
+            id="spAiStatus"
+        >
+            ✨ কী জানতে চান? প্রশ্ন করুন।
+        </div>
+
+
+        <!-- Chat Messages -->
+
+        <div
+            class="sp-ai-messages"
+            id="spAiMessages"
+        >
+
+            <div class="sp-ai-message assistant">
+
+                আসসালামু আলাইকুম! 👋
+
+                আমি Smart Pekua AI।
+
+                পেকুয়ার বিভিন্ন তথ্য, হাসপাতাল, ডাক্তার, রক্তদাতা, Smart Pekua অ্যাপ এবং সাধারণ জ্ঞান সম্পর্কে আমাকে প্রশ্ন করতে পারেন।
+
+            </div>
+
+        </div>
+
+
+        <!-- Suggested Questions -->
+
+        <div
+            class="sp-ai-suggestions"
+            id="spAiSuggestions"
+        >
+
+            <button
+                type="button"
+                data-question="উপজেলা স্বাস্থ্য কমপ্লেক্সের ফোন নম্বর কত?"
+            >
+                🏥 হাসপাতালের নম্বর
+            </button>
+
+            <button
+                type="button"
+                data-question="Smart Pekua অ্যাপের ডেভেলপার কে?"
+            >
+                👨‍💻 অ্যাপের ডেভেলপার
+            </button>
+
+            <button
+                type="button"
+                data-question="Smart Pekua অ্যাপে কী কী সেবা পাওয়া যায়?"
+            >
+                📂 পেকুয়ার সেবা
+            </button>
+
+        </div>
+
+
+        <!-- Input Form -->
+
+        <form
+            class="sp-ai-input-area"
+            id="spAiForm"
+        >
+
+            <input
+                type="text"
+                class="sp-ai-input"
+                id="spAiInput"
+                placeholder="আপনার প্রশ্ন লিখুন..."
+                autocomplete="off"
+                required
+            >
+
+            <button
+                type="submit"
+                class="sp-ai-send"
+                id="spAiSendBtn"
+                aria-label="প্রশ্ন পাঠান"
+            >
+                ➤
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================
+JavaScript
+========================== -->
+
+<script src="js/script.js"></script>
+
+<script
+    src="js/notices.js"
+    type="module">
+</script>
+
+<script
+    type="module"
+    src="js/notification-ui.js">
+</script>
+
+<script src="js/theme.js"></script>
+
+
+<!-- ==========================
+Notification Sheet
+========================== -->
+
+<div
+    id="notificationOverlay"
+    class="notification-overlay">
+</div>
+
+<div
+    id="notificationSheet"
+    class="notification-sheet"
+>
+
+    <div class="notification-header">
+
+        <h2>🔔 নোটিফিকেশন</h2>
+
+        <div class="notification-header-actions">
+
+            <button
+                id="markAllRead"
+                class="mark-all-read">
+                সব পড়া হয়েছে
+            </button>
+
+            <button
+                id="closeNotification"
+                class="notification-close">
+                ×
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="push-subscribe-card" style="margin:12px 14px;padding:13px;border:1px solid #dbe7e1;border-radius:14px;background:#f3faf6;">
+        <div style="font-weight:700;color:#075e3b;margin-bottom:5px;">📲 নতুন আপডেট সঙ্গে সঙ্গে পেতে চান?</div>
+        <div id="pushPermissionText" style="font-size:13px;color:#52645b;margin-bottom:9px;">নোটিফিকেশন চালু করলে Smart Pekua-এর জরুরি আপডেট ও নতুন নোটিশ পাবেন।</div>
+        <button id="enablePushButton" type="button" style="border:0;border-radius:9px;padding:10px 15px;background:#075e3b;color:#fff;font-weight:700;">নোটিফিকেশন চালু করুন</button>
+    </div>
+
+    <div
+        id="notificationList"
+        class="notification-list">
+
+        <div class="notification-item unread">
+
+            <div class="notification-icon">
+                📢
+            </div>
+
+            <div class="notification-content">
+
+                <h3>Smart Pekua</h3>
+
+                <p>
+                    Smart Pekua-তে আপনাকে স্বাগতম।
+                </p>
+
+                <span>
+                    এখন
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Production: Firebase App Check uses the configured reCAPTCHA Enterprise provider. Do not expose a debug token here. -->
+<!-- ==========================
+SMART PEKUA AI JAVASCRIPT
+========================== -->
+
+<script
+    type="module"
+    src="js/smart-pekua-ai.js">
+</script>
+
+
+<!-- ==========================
+Other JavaScript
+========================== -->
+
+<script
+    type="module"
+    src="js/advertisements.js">
+</script>
+
+<script type="module" src="js/push-notification.js"></script>
+
+<!-- Firestore App Version & Update Manager -->
+<script
+    type="module"
+    src="js/app-version-public.js">
+</script>
+
+</body>
+</html>

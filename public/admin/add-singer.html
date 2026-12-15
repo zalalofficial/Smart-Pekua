@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>নতুন আঞ্চলিক শিল্পী</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/add-singer.css">
+
+</head>
+  
+  <body>
+
+<!-- ==========================
+     Header
+========================== -->
+
+<header class="dashboard-header">
+
+    <div class="header-left">
+
+        <img
+            src="../images/logo.png"
+            class="logo"
+            alt="Smart Pekua">
+
+        <div>
+
+            <h1>নতুন আঞ্চলিক শিল্পী</h1>
+
+            <p>Smart Pekua Admin</p>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="admin-singers.html"
+        class="back-btn">
+
+        ← Back
+
+    </a>
+
+</header>
+
+
+<!-- ==========================
+     Form
+========================== -->
+
+<div class="page-content">
+
+<form id="singerForm">
+
+
+    <!-- Page / Channel Name -->
+
+    <div class="form-group">
+
+        <label for="pageName">
+            পেজ / চ্যানেলের নাম
+        </label>
+
+        <input
+            type="text"
+            id="pageName"
+            placeholder="যেমন: সিডি ভিশন"
+            required>
+
+    </div>
+
+
+    <!-- Admin / Director Name -->
+
+    <div class="form-group">
+
+        <label for="adminName">
+            অ্যাডমিন / পরিচালক-এর নাম
+        </label>
+
+        <input
+            type="text"
+            id="adminName"
+            placeholder="যেমন: মোঃ অমুক">
+
+    </div>
+
+
+    <!-- Category -->
+
+    <div class="form-group">
+
+        <label for="category">
+            ক্যাটাগরি
+        </label>
+
+        <input
+            type="text"
+            id="category"
+            placeholder="যেমন: শিল্পী / পরিচালক">
+
+    </div>
+
+
+    <!-- Location -->
+
+    <div class="form-group">
+
+        <label for="location">
+            এলাকা
+        </label>
+
+        <input
+            type="text"
+            id="location"
+            placeholder="যেমন: পেকুয়া, কক্সবাজার">
+
+    </div>
+
+
+    <!-- Phone -->
+
+    <div class="form-group">
+
+        <label for="phone">
+            ফোন
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="01XXXXXXXXX">
+
+    </div>
+
+
+    <!-- Image -->
+
+    <div class="form-group">
+
+        <label for="image">
+            ছবির নাম
+        </label>
+
+        <input
+            type="text"
+            id="image"
+            placeholder="zalal-khan-rony.jpg">
+
+        <small>
+
+            ছবিটি রাখুন:
+
+            <b>images/singers/</b>
+
+        </small>
+
+    </div>
+
+
+    <!-- Facebook -->
+
+    <div class="form-group">
+
+        <label for="facebook">
+            Facebook পেজ
+        </label>
+
+        <input
+            type="url"
+            id="facebook"
+            placeholder="https://facebook.com/...">
+
+    </div>
+
+
+    <!-- YouTube -->
+
+    <div class="form-group">
+
+        <label for="youtube">
+            YouTube চ্যানেল
+        </label>
+
+        <input
+            type="url"
+            id="youtube"
+            placeholder="https://youtube.com/...">
+
+    </div>
+
+
+    <!-- WhatsApp -->
+
+    <div class="form-group">
+
+        <label for="whatsapp">
+            WhatsApp
+        </label>
+
+        <input
+            type="tel"
+            id="whatsapp"
+            placeholder="01XXXXXXXXX">
+
+    </div>
+
+
+    <!-- Description -->
+
+    <div class="form-group">
+
+        <label for="description">
+            বিস্তারিত পরিচিতি
+        </label>
+
+        <textarea
+            id="description"
+            rows="5"
+            placeholder="পেজ / চ্যানেল সম্পর্কে বিস্তারিত লিখুন..."></textarea>
+
+    </div>
+
+
+    <!-- Save -->
+
+    <button
+        type="submit"
+        class="save-btn">
+
+        💾 Save Creator
+
+    </button>
+
+
+</form>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script
+    type="module"
+    src="js/add-singer.js">
+</script>
+
+</body>
+
+</html>

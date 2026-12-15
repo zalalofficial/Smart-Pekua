@@ -1,0 +1,441 @@
+/* =========================================
+   SMART PEKUA
+   Kazi Office Details
+========================================= */
+
+.kazi-details-page {
+    padding: 18px 15px 110px;
+}
+
+
+/* =========================================
+   Details Card
+========================================= */
+
+.kazi-details-card {
+    position: relative;
+
+    background: #fff;
+
+    border-radius: 24px;
+
+    padding: 18px;
+
+    border: 1px solid #e8e8e8;
+
+    box-shadow:
+        0 6px 22px rgba(0, 0, 0, .08);
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   Image
+========================================= */
+
+.kazi-details-image-box {
+    width: 100%;
+    height: 210px;
+
+    margin-bottom: 18px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #f4f7fa;
+}
+
+
+.kazi-details-image {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   Favorite
+========================================= */
+
+.kazi-details-favorite {
+    position: absolute;
+
+    top: 195px;
+    right: 28px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid #fff;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .12);
+
+    font-size: 21px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Title
+========================================= */
+
+.kazi-details-card h2 {
+    margin: 5px 45px 6px;
+
+    color: #222;
+
+    font-size: 22px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+}
+
+
+.kazi-person-name {
+    margin: 0 0 10px;
+
+    color: #666;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   Service Badge
+========================================= */
+
+.kazi-service-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Information
+========================================= */
+
+.kazi-info-section {
+    margin-top: 22px;
+
+    padding: 4px 0;
+
+    text-align: left;
+}
+
+
+.kazi-info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 5px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+.kazi-info-item:last-child {
+    border-bottom: none;
+}
+
+
+.kazi-info-icon {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #F3F8FD;
+
+    font-size: 20px;
+}
+
+
+.kazi-info-item div:last-child {
+    min-width: 0;
+}
+
+
+.kazi-info-item span {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #888;
+
+    font-size: 11px;
+}
+
+
+.kazi-info-item strong {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   Buttons
+========================================= */
+
+.kazi-details-buttons {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.kazi-details-buttons a {
+    min-height: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    border-radius: 13px;
+
+    text-decoration: none !important;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.kazi-details-call {
+    background: #E8F5E9;
+
+    color: #2E7D32;
+}
+
+
+.kazi-details-map {
+    background: #FFF3E0;
+
+    color: #EF6C00;
+}
+
+
+/* =========================================
+   Loading
+========================================= */
+
+.kazi-details-loading {
+    padding: 55px 20px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   Error
+========================================= */
+
+.kazi-details-error {
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, .06);
+}
+
+
+.kazi-error-icon {
+    margin-bottom: 10px;
+
+    font-size: 42px;
+}
+
+
+.kazi-details-error h3 {
+    margin: 0 0 7px;
+
+    color: #333;
+
+    font-size: 17px;
+}
+
+
+.kazi-details-error p {
+    margin: 0 0 20px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+.kazi-back-list-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    border-radius: 22px;
+
+    background: #EAF4FF;
+
+    color: #1E88E5;
+
+    text-decoration: none !important;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Very Small Screen
+========================================= */
+
+@media (max-width: 380px) {
+
+    .kazi-details-page {
+        padding: 15px 12px 105px;
+    }
+
+
+    .kazi-details-card {
+        padding: 14px;
+
+        border-radius: 21px;
+    }
+
+
+    .kazi-details-image-box {
+        height: 175px;
+
+        border-radius: 17px;
+    }
+
+
+    .kazi-details-favorite {
+        top: 160px;
+        right: 23px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 19px;
+    }
+
+
+    .kazi-details-card h2 {
+        margin-left: 35px;
+        margin-right: 35px;
+
+        font-size: 19px;
+    }
+
+
+    .kazi-info-item {
+        gap: 9px;
+
+        padding: 11px 3px;
+    }
+
+
+    .kazi-info-icon {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+
+        font-size: 18px;
+    }
+
+
+    .kazi-details-buttons a {
+        min-height: 43px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   Larger Screen
+========================================= */
+
+@media (min-width: 600px) {
+
+    .kazi-details-page {
+        max-width: 650px;
+
+        margin: 0 auto;
+    }
+
+}

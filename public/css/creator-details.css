@@ -1,0 +1,429 @@
+/* ==========================
+   Smart Pekua
+   Creator Details
+========================== */
+
+
+/* ==========================
+   Details Card
+========================== */
+
+.creator-details-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+
+    margin-bottom:25px;
+
+}
+
+
+/* ==========================
+   Creator Image
+========================== */
+
+.creator-details-image{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    display:block;
+
+    margin-bottom:20px;
+
+    background:#EAF3FF;
+
+}
+
+
+/* ==========================
+   Page / Channel Name
+========================== */
+
+.creator-page-name{
+
+    margin:0;
+
+    text-align:center;
+
+    color:#222;
+
+    font-size:28px;
+
+    line-height:1.4;
+
+    font-weight:bold;
+
+}
+
+
+/* ==========================
+   Admin / Director
+========================== */
+
+.creator-admin-name{
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:16px;
+
+    margin-top:8px;
+
+    margin-bottom:20px;
+
+}
+
+
+.creator-admin-name strong{
+
+    color:#1976D2;
+
+}
+
+
+/* ==========================
+   Information Items
+========================== */
+
+.creator-detail-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:#F7F9FC;
+
+    border-radius:13px;
+
+    padding:13px 15px;
+
+    margin-bottom:10px;
+
+    color:#444;
+
+    font-size:16px;
+
+    line-height:1.6;
+
+}
+
+
+/* ==========================
+   Social Buttons
+========================== */
+
+.creator-detail-links{
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:20px;
+
+}
+
+
+.detail-social{
+
+    flex:1;
+
+    min-width:110px;
+
+    padding:13px 10px;
+
+    border-radius:12px;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    transition:.2s;
+
+}
+
+
+.detail-social:active{
+
+    transform:scale(.95);
+
+}
+
+
+/* Facebook */
+
+.detail-social.facebook{
+
+    background:#1877F2;
+
+}
+
+
+/* YouTube */
+
+.detail-social.youtube{
+
+    background:#FF0000;
+
+}
+
+
+/* WhatsApp */
+
+.detail-social.whatsapp{
+
+    background:#25D366;
+
+}
+
+
+/* ==========================
+   Description
+========================== */
+
+.creator-description{
+
+    margin-top:22px;
+
+    background:#F7F9FC;
+
+    border-radius:16px;
+
+    padding:18px;
+
+}
+
+
+.creator-description h2{
+
+    margin:0 0 10px;
+
+    color:#1976D2;
+
+    font-size:20px;
+
+}
+
+
+.creator-description p{
+
+    margin:0;
+
+    color:#555;
+
+    font-size:15px;
+
+    line-height:1.9;
+
+}
+
+
+/* ==========================
+   Loading
+========================== */
+
+.details-loading{
+
+    text-align:center;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:35px 20px;
+
+    color:#777;
+
+    font-size:17px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.07);
+
+}
+
+
+/* ==========================
+   Error
+========================== */
+
+.details-error{
+
+    text-align:center;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:35px 20px;
+
+    color:#777;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.07);
+
+}
+
+
+/* ==========================
+   Back Button
+========================== */
+
+.back-to-creators{
+
+    display:inline-block;
+
+    background:#1E88E5;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    padding:11px 18px;
+
+    border-radius:11px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+}
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:600px){
+
+    .creator-details-card{
+
+        padding:15px;
+
+        border-radius:20px;
+
+    }
+
+
+    .creator-details-image{
+
+        height:220px;
+
+        border-radius:16px;
+
+    }
+
+
+    .creator-page-name{
+
+        font-size:24px;
+
+    }
+
+
+    .creator-admin-name{
+
+        font-size:15px;
+
+    }
+
+
+    .creator-detail-item{
+
+        font-size:14px;
+
+        padding:12px;
+
+    }
+
+
+    .detail-social{
+
+        font-size:14px;
+
+        padding:12px 8px;
+
+    }
+
+
+    .creator-description{
+
+        padding:15px;
+
+    }
+
+
+    .creator-description h2{
+
+        font-size:19px;
+
+    }
+
+
+    .creator-description p{
+
+        font-size:14px;
+
+    }
+
+}
+
+
+/* ==========================
+   Small Screen
+========================== */
+
+@media(max-width:360px){
+
+    .creator-details-image{
+
+        height:190px;
+
+    }
+
+
+    .creator-page-name{
+
+        font-size:21px;
+
+    }
+
+
+    .creator-detail-links{
+
+        flex-direction:column;
+
+    }
+
+
+    .detail-social{
+
+        width:100%;
+
+        box-sizing:border-box;
+
+    }
+
+}

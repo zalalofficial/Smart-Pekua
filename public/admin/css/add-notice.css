@@ -1,0 +1,401 @@
+/* =================================
+   SMART PEKUA
+   Add Notice Page
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fb;
+    color: #222;
+}
+
+
+/* =================================
+   Page Header
+================================= */
+
+.page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.page-header h1 {
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e88e5;
+}
+
+.back-btn {
+    position: absolute;
+    left: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: #1565c0;
+    text-decoration: none;
+
+    font-size: 28px;
+
+    border-radius: 50%;
+}
+
+.back-btn:active {
+    background: #e3f2fd;
+}
+
+
+/* =================================
+   Main Content
+================================= */
+
+.page-content {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 25px 16px 60px;
+}
+
+
+/* =================================
+   Page Intro
+================================= */
+
+.notice-intro {
+    margin-bottom: 25px;
+}
+
+.notice-intro h2 {
+    margin: 0 0 8px;
+
+    font-size: 24px;
+    color: #222;
+}
+
+.notice-intro p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #777;
+}
+
+
+/* =================================
+   Form Card
+================================= */
+
+.notice-form {
+    background: #ffffff;
+
+    padding: 22px;
+
+    border: 1px solid #e1e5ea;
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =================================
+   Form Group
+================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #333;
+}
+
+
+/* =================================
+   Inputs
+================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d6dbe1;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1e88e5;
+
+    box-shadow:
+        0 0 0 3px rgba(30, 136, 229, 0.12);
+}
+
+
+/* =================================
+   Textarea
+================================= */
+
+.form-group textarea {
+    min-height: 180px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+
+/* =================================
+   Image Path
+================================= */
+
+.image-help {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #888;
+}
+
+
+/* =================================
+   Status
+================================= */
+
+.status-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.status-row select {
+    flex: 1;
+}
+
+
+/* =================================
+   Save Button
+================================= */
+
+.save-notice-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 14px 18px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: #1e88e5;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 12px rgba(30, 136, 229, 0.25);
+
+    transition: 0.2s;
+}
+
+.save-notice-btn:hover {
+    background: #1565c0;
+}
+
+.save-notice-btn:active {
+    transform: scale(0.98);
+}
+
+.save-notice-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =================================
+   Success Message
+================================= */
+
+.success-message {
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #e8f5e9;
+    color: #2e7d32;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =================================
+   Error Message
+================================= */
+
+.error-message {
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #ffebee;
+    color: #c62828;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 600px) {
+
+    .page-header {
+        min-height: 60px;
+        padding: 10px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .back-btn {
+        left: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .page-content {
+        padding: 22px 14px 50px;
+    }
+
+    .notice-intro h2 {
+        font-size: 22px;
+    }
+
+    .notice-intro p {
+        font-size: 14px;
+    }
+
+    .notice-form {
+        padding: 17px 14px;
+
+        border-radius: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px;
+
+        font-size: 14px;
+    }
+
+    .form-group textarea {
+        min-height: 160px;
+    }
+
+    .save-notice-btn {
+        padding: 13px;
+
+        font-size: 15px;
+    }
+}
+
+
+/* =================================
+   Very Small Screen
+================================= */
+
+@media (max-width: 380px) {
+
+    .page-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .notice-form {
+        padding: 14px 11px;
+    }
+
+    .page-header h1 {
+        font-size: 19px;
+    }
+}
