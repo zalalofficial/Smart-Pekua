@@ -253,12 +253,21 @@ window.addEventListener(
 // =========================================
 
 async function getRootRegistration() {
-    return await navigator.serviceWorker.register(
+    await navigator.serviceWorker.register(
         "/service-worker.js",
         { scope: "/" }
     );
-}
 
+    const registration = await navigator.serviceWorker.ready;
+
+    if (!registration.active) {
+        throw new Error(
+            "Service Worker এখনো সক্রিয় হয়নি। পেজটি আবার লোড করুন।"
+        );
+    }
+
+    return registration;
+}
 async function enableWebPush() {
     try {
         if (!messagingSupported || !messaging) {
