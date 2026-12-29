@@ -14,6 +14,7 @@ on:
       - 'js/native-app-info.js'
       - 'js/native-auth.js'
       - 'scripts/**'
+      - 'public/**'
       - '.github/workflows/build-android.yml'
       - 'google-services.json'
 
@@ -53,46 +54,15 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Download Smart Pekua website source
+      - name: Copy website source from this repository
         shell: bash
         run: |
           set -e
-
-          mkdir -p source
-
-          curl --retry 3 --retry-delay 5 -fL \
-            'https://github.com/zalalofficial/Smart-Pekua/releases/download/android-source-v1/SmartPekua.zip' \
-            -o source/SmartPekua.zip
-
-          unzip -q source/SmartPekua.zip -d source/extracted
-
-          WEBSITE_DIR="source/extracted/SmartPekua/public"
-
-          if [ ! -d "$WEBSITE_DIR" ]; then
-            echo "ERROR: Public folder not found."
-            find source/extracted -maxdepth 4 -type d
-            exit 1
-          fi
-
           mkdir -p www
-          cp -a "$WEBSITE_DIR/." www/
-
-          for file in \
-            www/index.html \
-            www/more.html \
-            www/version.json \
-            www/js/app-version-public.js
-          do
-            if [ ! -f "$file" ]; then
-              echo "ERROR: Missing required file: $file"
-              exit 1
-            fi
+          cp -a public/. www/
+          for file in www/index.html www/more.html www/version.json www/js/app-version-public.js; do
+            test -f "$file" || { echo "ERROR: Missing $file"; exit 1; }
           done
-
-          test -d www/js
-          test -d www/css
-
-          echo "Smart Pekua website source verified."
 
       - name: Install Capacitor and native plugins
         run: npm install --no-audit --no-fund
@@ -147,12 +117,19 @@ jobs:
           key: smart-pekua-debug-keystore-v1
 
       - name: Generate Android Debug Keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
           set -e
 
           mkdir -p "$HOME/.android"
 
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          fi
+
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            echo "::warning::নতুন keystore তৈরি হচ্ছে, পুরোনো APK-এর উপর update নাও হতে পারে"
             keytool -genkeypair -v \
               -keystore "$HOME/.android/debug.keystore" \
               -storepass android \
@@ -163,6 +140,23 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
           fi
+
+      - name: Back up keystore (encrypted, one time)
+        env:
+          PASS: ${{ secrets.KEYSTORE_PASSPHRASE }}
+        run: |
+          if [ -n "$PASS" ]; then
+            gpg --batch --pinentry-mode loopback --passphrase "$PASS" -c \
+              -o keystore.gpg "$HOME/.android/debug.keystore"
+          fi
+
+      - name: Upload encrypted keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-backup
+          path: keystore.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Show fixed Android SHA-1 and Facebook Key Hash
         run: |
