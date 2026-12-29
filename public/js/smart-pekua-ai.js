@@ -98,6 +98,7 @@ function setHistoryVisible(show) {
 function restoreChat(id) {
   const item = readSavedChats().find(x => x.id === id);
   if (!item) return;
+  stopSpeaking();
   activeChatId = item.id;
   activeMessages = item.messages.slice(-100);
   messages.textContent = "";
@@ -111,6 +112,7 @@ function restoreChat(id) {
 }
 function startNewChat() {
   if (busy) return;
+  stopSpeaking();
   activeChatId = makeChatId();
   activeMessages = [{ role: "assistant", text: "আসসালামু আলাইকুম! 👋\nআমি Smart Pekua AI। পেকুয়ার বিভিন্ন তথ্য ও সাধারণ জ্ঞান সম্পর্কে আমাকে প্রশ্ন করতে পারেন।" }];
   messages.textContent = "";
@@ -586,6 +588,7 @@ function openChat() {
   setTimeout(() => input?.focus(), 120);
 }
 function closeChat() {
+  stopSpeaking();
   overlay?.classList.remove("show"); overlay?.setAttribute("aria-hidden", "true");
   document.body.classList.remove("sp-ai-lock-scroll");
 }
@@ -755,28 +758,106 @@ function addAnswerTools(bubble, text) {
   const tools = document.createElement("div"); tools.className = "sp-ai-answer-tools";
   const make = (label, title, handler) => { const b=document.createElement("button"); b.type="button"; b.textContent=label; b.title=title; b.addEventListener("click", handler); tools.appendChild(b); };
   make("📋", "উত্তর কপি করুন", async () => { try { await navigator.clipboard.writeText(text); statusBox.textContent="উত্তর কপি করা হয়েছে।"; } catch(e) { statusBox.textContent="কপি করা যায়নি; ফোনের ব্রাউজার অনুমতি পরীক্ষা করুন।"; } });
-  make("🔊", "উত্তর শুনুন", () => speakText(text));
+  make("🔊", "উত্তর শুনুন / থামান", e => speakText(text, e.currentTarget));
   make("↗", "উত্তর শেয়ার করুন", async () => { try { if (navigator.share) { await navigator.share({title:"Smart Pekua AI", text}); } else { const wa = "https://wa.me/?text=" + encodeURIComponent(text); const win = window.open(wa, "_blank", "noopener,noreferrer"); if (!win) { await navigator.clipboard.writeText(text); statusBox.textContent="শেয়ার উইন্ডো খোলা যায়নি; উত্তর কপি করা হয়েছে।"; } else statusBox.textContent="WhatsApp-এ শেয়ার করার জন্য প্রস্তুত।"; } } catch(e) { if (e?.name !== "AbortError") { try { await navigator.clipboard.writeText(text); statusBox.textContent="সরাসরি শেয়ার সম্ভব হয়নি; উত্তর কপি করা হয়েছে।"; } catch(_) { statusBox.textContent="শেয়ার করা যায়নি।"; } } } });
   bubble.appendChild(tools);
 }
-function speakText(text) {
-  if (!("speechSynthesis" in window)) { if(statusBox) statusBox.textContent="এই ডিভাইসে উত্তর পড়ে শোনানোর সুবিধা নেই।"; return; }
-  window.speechSynthesis.cancel();
-  const clean = String(text).replace(/\[\[\/?CARD\]\]/g, "").replace(/\*\*/g, "");
-  speakingUtterance = new SpeechSynthesisUtterance(clean); speakingUtterance.lang="bn-BD"; speakingUtterance.rate=0.92;
-  window.speechSynthesis.speak(speakingUtterance);
+// ---------------- ভয়েস আউটপুট ----------------
+const nativePlugin = name => window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.[name] : null;
+let speechRun = 0, speechAudio = null, speakingButton = null, ttsModel = null;
+
+function stopSpeaking() {
+  speechRun++;
+  speechAudio?.pause(); speechAudio = null;
+  window.speechSynthesis?.cancel();
+  nativePlugin("TextToSpeech")?.stop().catch(() => {});
+  if (speakingButton) { speakingButton.textContent = "🔊"; speakingButton = null; }
 }
+
+async function speakText(text, button) {
+  const same = button === speakingButton;
+  stopSpeaking();
+  if (same) return;
+  const run = speechRun;
+  speakingButton = button; button.textContent = "⏹️";
+  const done = () => { if (run === speechRun) stopSpeaking(); };
+  const clean = String(text).split("📚")[0]
+    .replace(/\[\[\/?CARD\]\]|\*\*|#+|https?:\/\/\S+|^ছবি[:：].*$/gm, "")
+    .replace(/\p{Extended_Pictographic}/gu, "").trim().slice(0, 3000);
+  if (statusBox) statusBox.textContent = "ভয়েস তৈরি হচ্ছে… থামাতে ⏹️ চাপুন।";
+  try {
+    // স্বাভাবিক AI ভয়েস (Gemini TTS)
+    ttsModel ||= getGenerativeModel(ai, {
+      model: "gemini-3.8-flash-lite-tts",
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Sulafat" } } } }
+    });
+    const part = (await ttsModel.generateContent(clean)).response.inlineDataParts()?.[0];
+    if (!part) throw new Error("অডিও পাওয়া যায়নি");
+    if (run !== speechRun) return;
+    speechAudio = new Audio(`data:${part.inlineData.mimeType};base64,${part.inlineData.data}`);
+    speechAudio.onended = done;
+    await speechAudio.play();
+    if (statusBox) statusBox.textContent = "";
+  } catch (error) {
+    console.warn("Gemini TTS failed:", error);
+    if (run !== speechRun) return;
+    if (statusBox) statusBox.textContent = "ফোনের বাংলা ভয়েসে পড়া হচ্ছে।";
+    const native = nativePlugin("TextToSpeech");
+    if (native) {
+      try { await native.speak({ text: clean, lang: "bn-BD", rate: 1 }); }
+      catch (e) { if (statusBox) statusBox.textContent = "ফোনে বাংলা ভয়েস ইনস্টল করা নেই।"; }
+      done();
+    } else if ("speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = "bn-BD";
+      utterance.voice = speechSynthesis.getVoices().find(v => /^bn[-_]BD/i.test(v.lang)) || null;
+      utterance.onend = utterance.onerror = done;
+      speakingUtterance = utterance;
+      speechSynthesis.speak(utterance);
+    } else {
+      if (statusBox) statusBox.textContent = "এই ডিভাইসে পড়ে শোনানো যাচ্ছে না।";
+      done();
+    }
+  }
+}
+
+// ---------------- মাইক্রোফোন ----------------
 function setupVoiceInput() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const mic = document.createElement("button"); mic.type="button"; mic.id="spAiMicBtn"; mic.className="sp-ai-mic"; mic.textContent="🎤"; mic.title="কথা বলে প্রশ্ন করুন"; mic.setAttribute("aria-label","কথা বলে প্রশ্ন করুন");
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = document.createElement("button"); mic.type = "button"; mic.id = "spAiMicBtn"; mic.className = "sp-ai-mic"; mic.textContent = "🎤"; mic.title = "কথা বলে প্রশ্ন করুন"; mic.setAttribute("aria-label", "কথা বলে প্রশ্ন করুন");
   form?.insertBefore(mic, sendBtn);
-  if (!SpeechRecognition) { mic.addEventListener("click",()=>{ if(statusBox) statusBox.textContent="আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।"; }); return; }
-  recognition = new SpeechRecognition(); recognition.lang="bn-BD"; recognition.interimResults=false; recognition.maxAlternatives=1;
-  recognition.onstart=()=>{ mic.classList.add("listening"); mic.textContent="🔴"; if(statusBox) statusBox.textContent="শুনছি… এখন কথা বলুন।"; };
-  recognition.onend=()=>{ mic.classList.remove("listening"); mic.textContent="🎤"; };
-  recognition.onerror=(e)=>{ if(statusBox) statusBox.textContent=e.error==="not-allowed"?"মাইক্রোফোন ব্যবহারের অনুমতি দিন।":"ভয়েস ইনপুট কাজ করেনি; আবার চেষ্টা করুন।"; };
-  recognition.onresult=(e)=>{ const spoken=e.results?.[0]?.[0]?.transcript || ""; if(input) input.value=spoken; if(spoken.trim()) sendQuestion(spoken); };
-  mic.addEventListener("click",()=>{ try { recognition.start(); } catch(e) { try { recognition.stop(); } catch(_) {} } });
+  const say = message => { if (statusBox) statusBox.textContent = message; };
+  const idle = () => { mic.classList.remove("listening"); mic.textContent = "🎤"; };
+  const listening = () => { mic.classList.add("listening"); mic.textContent = "🔴"; say("শুনছি… এখন কথা বলুন।"); };
+  const heard = spoken => { if (spoken?.trim()) sendQuestion(spoken); };
+  let active = false;
+  mic.addEventListener("click", async () => {
+    if (busy) return;
+    stopSpeaking();
+    const native = nativePlugin("SpeechRecognition");
+    if (native) {
+      if (active) return;
+      active = true;
+      try {
+        if (!(await native.available()).available) return say("ফোনে Google voice typing চালু নেই।");
+        if ((await native.requestPermissions()).speechRecognition !== "granted") return say("মাইক্রোফোনের অনুমতি দিন।");
+        listening();
+        const result = await native.start({ language: "bn-BD", maxResults: 1, popup: true, partialResults: false });
+        say("");
+        heard(result?.matches?.[0]);
+      } catch (error) { say("কথা বোঝা যায়নি; আবার চেষ্টা করুন।"); }
+      finally { active = false; idle(); }
+      return;
+    }
+    if (!Recognition) return say("এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।");
+    if (active) return recognition.stop();
+    recognition = new Recognition(); recognition.lang = "bn-BD";
+    recognition.onstart = () => { active = true; listening(); };
+    recognition.onend = () => { active = false; idle(); };
+    recognition.onerror = e => say(e.error === "not-allowed" ? "মাইক্রোফোন ব্যবহারের অনুমতি দিন।" : "ভয়েস ইনপুট কাজ করেনি; আবার চেষ্টা করুন।");
+    recognition.onresult = e => heard(e.results?.[0]?.[0]?.transcript);
+    try { recognition.start(); } catch (error) { say("মাইক্রোফোন চালু করা যায়নি।"); }
+  });
 }
 
 function answerCharacters(text) {
@@ -854,6 +935,7 @@ function setBusy(value, message = "") {
 async function sendQuestion(question) {
   const clean = String(question || "").trim();
   if (!clean || busy) return;
+  stopSpeaking();
   addMessage(clean, "user"); if (input) input.value = "";
   suggestions?.remove(); setBusy(true, "অ্যাপের তথ্য খোঁজা হচ্ছে…");
   const loading = addMessage("আপনার প্রশ্ন বুঝে তথ্য খুঁজছি…", "assistant loading");
@@ -907,6 +989,8 @@ async function sendQuestion(question) {
 }
 
 // ---------------- Events ----------------
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopSpeaking(); });
+window.addEventListener("pagehide", stopSpeaking);
 setupVoiceInput();
 openBtn?.addEventListener("click", openChat);
 newChatBtn?.addEventListener("click", startNewChat);
