@@ -206,6 +206,11 @@ if (!manifest.includes('android.permission.POST_NOTIFICATIONS')) {
   );
 }
 
+if (!manifest.includes('android.permission.RECORD_AUDIO')) {
+  manifest = manifest.replace(/<manifest\b[^>]*>/, match =>
+    `${match}\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>\n    </queries>`);
+}
+
 const channelMeta =
   '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="smart-pekua-updates" />';
 
@@ -381,26 +386,20 @@ for (const [folder, size] of Object.entries(iconSizes)) {
   const dir = path.join(resDir, folder);
   fs.mkdirSync(dir, { recursive: true });
 
-  for (const iconName of [
-    'ic_launcher.png',
-    'ic_launcher_round.png'
-  ]) {
+  for (const iconName of ['ic_launcher.png', 'ic_launcher_round.png']) {
     execFileSync(imageTool, [
-      logoFile,
-      '-thumbnail', `${Math.round(size * 0.78)}x${Math.round(size * 0.78)}`,
-      '-background', '#075e3b',
-      '-gravity', 'center',
-      '-extent', `${size}x${size}`,
+      logoFile, '-filter', 'Lanczos', '-resize', `${size}x${size}`,
+      '-background', 'none', '-gravity', 'center', '-extent', `${size}x${size}`,
       path.join(dir, iconName)
     ]);
   }
 
+  // Adaptive icon: 108dp ক্যানভাস, লোগো 66dp নিরাপদ অংশে
+  const canvas = size * 108 / 48;
+  const inner = Math.round(size * 66 / 48);
   execFileSync(imageTool, [
-    logoFile,
-    '-thumbnail', '260x260',
-    '-background', 'none',
-    '-gravity', 'center',
-    '-extent', '432x432',
+    logoFile, '-filter', 'Lanczos', '-resize', `${inner}x${inner}`,
+    '-background', 'none', '-gravity', 'center', '-extent', `${canvas}x${canvas}`,
     path.join(dir, 'ic_launcher_foreground.png')
   ]);
 }
@@ -460,7 +459,7 @@ let colorsXml = fs.existsSync(colorsFile)
 if (!colorsXml.includes('name="ic_launcher_background"')) {
   colorsXml = colorsXml.replace(
     '</resources>',
-    '    <color name="ic_launcher_background">#075E3B</color>\n</resources>'
+    '    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>'
   );
 }
 
