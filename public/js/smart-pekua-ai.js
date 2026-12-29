@@ -865,9 +865,6 @@ async function sendQuestion(question) {
     const hostedOrigin = ["smartpekua.netlify.app", "localhost", "127.0.0.1", "appassets.androidplatform.net"].includes(host);
     const packagedAndroidOrigin = protocol === "file:" || (host === "localhost" && ["capacitor:", "ionic:"].includes(protocol));
     if (!hostedOrigin && !packagedAndroidOrigin) throw new Error("অনুমোদিত Smart Pekua ঠিকানা থেকে AI ব্যবহার করুন।");
-    const token = await getToken(appCheck);
-    if (!token?.token) throw new Error("App Check Token পাওয়া যায়নি। APK-তে এই বার্তা এলে Android WebView-এর জন্য Firebase App Check সেটআপ প্রয়োজন।");
-
     await refreshAppVersion();
     const direct = directAppAnswer(clean);
     if (direct) { loading?.remove(); await addAnimatedAnswer(direct); setBusy(false, ""); return; }
@@ -882,6 +879,9 @@ async function sendQuestion(question) {
     if (directAmbulance) { loading?.remove(); await addAnimatedAnswer(directAmbulance); setBusy(false, ""); return; }
     const directUnion = directUnionContactAnswer(clean, allGroups);
     if (directUnion) { loading?.remove(); await addAnimatedAnswer(directUnion); setBusy(false, ""); return; }
+
+    const token = await getToken(appCheck);
+    if (!token?.token) throw new Error("App Check Token পাওয়া যায়নি। APK-তে এই বার্তা এলে Android WebView-এর জন্য Firebase App Check সেটআপ প্রয়োজন।");
 
     const payload = JSON.stringify(relevant);
     const sourceList = [...new Set(relevant.map(x => x.source).filter(Boolean))];
