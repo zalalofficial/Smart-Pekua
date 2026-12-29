@@ -144,8 +144,8 @@ service cloud.firestore {
     }
 
     match /advertisements/{document} {
-      allow read: if true;
-      allow create: if true;
+      allow read: if isAdmin() || resource.data.status == "Approved";
+      allow create: if isAdmin() || request.resource.data.status == "Pending";
       allow update, delete: if isAdmin();
     }
 
