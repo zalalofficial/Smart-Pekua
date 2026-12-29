@@ -75,7 +75,7 @@ function renderHospitals(data) {
 
 <img src="../images/hospitals/${hospital.image && hospital.image.trim() ? hospital.image : "hospital-default.jpg"}"
 class="hospital-image"
-onerror="this.src='../images/hospital-default.jpg'">
+onerror="this.src='../images/pekua.jpg'">
 
 <div class="hospital-body">
 

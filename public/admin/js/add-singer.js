@@ -80,7 +80,7 @@ form.addEventListener("submit", async (e) => {
 
 
         window.location.href =
-            "admin-singers.html";
+            "admin-regional-singers.html";
 
 
     } catch (error) {

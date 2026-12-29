@@ -1,58 +1,18 @@
-import { auth } from "./firebase.js";
+// Admin পেজের login guard
+import { auth, db } from "../../js/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
-import {
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+const toLogin = () => window.location.replace("login.html");
 
-
-// ======================================
-// Admin Authentication Protection
-// ======================================
-
-let currentAdmin = null;
-
-onAuthStateChanged(auth, (user) => {
-
-  if (!user) {
-    window.location.replace("login.html");
-    return;
-  }
-
-  currentAdmin = user;
-
-  console.log("Admin authenticated:", user.email);
-
-});
-
-
-// ======================================
-// Get Current Admin
-// ======================================
-
-export function getCurrentAdmin() {
-  return currentAdmin;
-}
-
-
-// ======================================
-// Admin Logout
-// ======================================
-
-export async function adminLogout() {
+onAuthStateChanged(auth, async (user) => {
+  if (!user) return toLogin();
 
   try {
-
-    await signOut(auth);
-
-    window.location.replace("login.html");
-
+    const snap = await getDoc(doc(db, "admins", user.uid));
+    if (!snap.exists() || snap.data().role !== "admin") toLogin();
   } catch (error) {
-
-    console.error("Admin Logout Error:", error);
-
-    alert("Logout করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
-
+    if (error.code === "permission-denied") toLogin();
+    else console.error("Admin check:", error);
   }
-
-}
+});
