@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>পেকুয়া আল-বারাকা হাসপাতাল | Smart Pekua</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hospital-details.css">
+<style>.details-image{width:100%;max-width:100%;border-radius:14px}</style>
 </head>
 
 <body>
 
 <header class="page-header">
-<a href="hospital.html">←</a>
+<a href="hospitals.html">←</a>
 <h1>🏥 হাসপাতালের তথ্য</h1>
 </header>
 
@@ -69,5 +71,14 @@ window.location.href
 
 </div>
 
+<script>
+function sharePage(title, url) {
+    if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => alert("লিংক কপি হয়েছে"));
+    }
+}
+</script>
 </body>
 </html>

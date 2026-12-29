@@ -122,7 +122,7 @@ self.addEventListener("notificationclick", (event) => {
 // SMART PEKUA OFFLINE CACHE
 // =========================================
 
-const CACHE_NAME = "smart-pekua-v6";
+const CACHE_NAME = "smart-pekua-v7";
 
 const OFFLINE_FILES = [
     "./",
@@ -154,7 +154,7 @@ const OFFLINE_FILES = [
     "./images/icon-512.png",
 
     // Font
-    "./assets/fonts/Adorsholipi.ttf"
+    "./assets/fonts/AdorshoLipi.ttf"
 ];
 
 
@@ -257,58 +257,25 @@ self.addEventListener("fetch", event => {
         return;
     }
 
+    // আগে নেটওয়ার্ক থেকে নতুন ফাইল, ইন্টারনেট না থাকলে cache
     event.respondWith(
-
-        caches.match(request)
-
-            .then(cachedResponse => {
-
-                if (cachedResponse) {
-                    return cachedResponse;
+        fetch(request)
+            .then(response => {
+                if (response.status === 200) {
+                    const copy = response.clone();
+                    event.waitUntil(
+                        caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
+                    );
                 }
-
-                return fetch(request)
-
-                    .then(networkResponse => {
-
-                        if (
-                            networkResponse &&
-                            networkResponse.status === 200
-                        ) {
-
-                            const responseClone =
-                                networkResponse.clone();
-
-                            caches.open(CACHE_NAME)
-                                .then(cache => {
-
-                                    cache.put(
-                                        request,
-                                        responseClone
-                                    );
-
-                                });
-
-                        }
-
-                        return networkResponse;
-
-                    })
-
-                    .catch(() => {
-
-                        if (
-                            request.destination === "document"
-                        ) {
-
-                            return caches.match("./index.html");
-
-                        }
-
-                    });
-
+                return response;
             })
-
+            .catch(async () => {
+                const cached = await caches.match(request);
+                if (cached) return cached;
+                if (request.destination === "document") {
+                    return caches.match("./index.html");
+                }
+                return Response.error();
+            })
     );
-
 });
