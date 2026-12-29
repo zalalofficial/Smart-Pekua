@@ -327,6 +327,7 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ steps.app_version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           TAG="v$VERSION"
