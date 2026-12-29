@@ -39,7 +39,7 @@ document.querySelectorAll(".union-card img").forEach(img => {
 
     img.onerror = function () {
 
-        this.src = "images/no-image.png";
+        this.src = "images/logo.png";
 
     };
 

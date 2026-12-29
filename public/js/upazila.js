@@ -62,8 +62,8 @@ function renderUpazila(data) {
 
 <img
 class="upazila-image"
-src="${item.image || 'images/upazila/default.jpg'}"
-onerror="this.src='images/upazila/default.jpg'">
+src="${item.image || 'images/pekua.jpg'}"
+onerror="this.src='images/pekua.jpg'">
 
 <div class="upazila-content">
 

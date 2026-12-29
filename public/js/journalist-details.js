@@ -188,7 +188,7 @@ function showJournalistDetails(
 
     const image =
         journalist.image ||
-        "images/default-journalist.png";
+        "images/avatar.png";
 
 
     detailsBox.innerHTML = `

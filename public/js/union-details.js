@@ -1123,7 +1123,7 @@ container.innerHTML = `
 
 <img src="${union.cover || union.image}"
 class="union-cover"
-onerror="this.src='images/default-cover.jpg'">
+onerror="this.src='images/pekua.jpg'">
 
 <div class="union-profile">
 

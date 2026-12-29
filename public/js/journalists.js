@@ -202,7 +202,7 @@ function showJournalists(list) {
 
         const image =
             journalist.image ||
-            "images/default-journalist.png";
+            "images/avatar.png";
 
 
         card.innerHTML = `

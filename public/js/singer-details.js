@@ -363,7 +363,7 @@ function showError(message){
             <br><br>
 
             <a
-                href="singers.html"
+                href="regional-singers.html"
                 class="back-to-creators">
 
                 ← আঞ্চলিক শিল্পী-এ ফিরে যান
