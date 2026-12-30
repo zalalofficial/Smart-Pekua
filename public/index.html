@@ -11,7 +11,9 @@
 
 <title>Smart Pekua</title>
 
+  <link rel="stylesheet" href="css/citizen-services.css">
 <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home-redesign.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/advertisement.css">
 <link rel="stylesheet" href="css/navigation.css">
@@ -132,6 +134,22 @@ Header
             <p>পেকুয়ার সকল তথ্য ও সেবা</p>
         </div>
 
+      
+<button
+  type="button"
+  class="header-search-toggle"
+  id="headerSearchToggle"
+  aria-label="সার্চ খুলুন"
+  aria-expanded="false">
+
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="10.8" cy="10.8" r="6.8"/>
+    <path d="m16 16 5 5"/>
+  </svg>
+
+</button>
+
+      
         <div
             class="notify"
             id="notifyButton"
@@ -144,17 +162,14 @@ Header
         </div>
 
     </div>
-
-    <div class="search-area">
-
-        <input
-            type="text"
-            id="homeSearch"
-            class="search-box"
-            placeholder="🔍 সেবা খুঁজুন...">
-
-    </div>
-
+<div class="search-area" id="headerSearchArea">
+    <input
+        type="search"
+        id="homeSearch"
+        placeholder="পেকুয়ার তথ্য খুঁজুন..."
+        autocomplete="off"
+    >
+</div>
 </header>
 
 
@@ -213,102 +228,177 @@ Smart Pekua Moving Notice
 
 </div>
 
-
+<!-- ALL POPULAR SERVICES -->
+<div class="section-header">
+  <h2>⭐ জনপ্রিয় সেবা</h2>
+  <a href="services.html">সব দেখুন</a>
+</div>
+  
 <!-- ==========================
 SMART PEKUA AI
 Moving Notice-এর নিচে
 ========================== -->
 
-<section class="sp-ai-section">
+<!-- QUICK EMERGENCY ACCESS -->
+<section class="home-quick-access">
+  <div class="quick-access-heading">
+    <div>
+      <h2>🚨 জরুরি সেবা</h2>
+      <p>প্রয়োজনে দ্রুত প্রয়োজনীয় সেবা খুঁজুন</p>
+    </div>
+  </div>
 
-    <button
-        type="button"
-        class="sp-ai-card"
-        id="spAiOpenBtn"
-        aria-label="Smart Pekua AI চালু করুন"
-    >
-        <div class="sp-ai-topline">
-            <div class="sp-ai-brand">
-                <div class="sp-ai-icon" aria-hidden="true">✦</div>
-                <div class="sp-ai-info">
-                    <h2>Smart Pekua AI</h2>
-                    <p>আপনার স্মার্ট সহকারী</p>
-                </div>
-            </div>
-            <span class="sp-ai-live">AI সহকারী</span>
-        </div>
-        <div class="sp-ai-prompt">
-            <span class="sp-ai-prompt-text">পেকুয়া বা যেকোনো বিষয়ে আমাকে জিজ্ঞাসা করুন...</span>
-            <span class="sp-ai-prompt-arrow" aria-hidden="true">➤</span>
-        </div>
-    </button>
-
+  <div class="quick-access-grid">
+    <a href="ambulances.html" class="quick-access-item">
+      <span class="quick-icon" style="--qc:#e53935;--qb:#ffebee">🚑</span>
+      <span>অ্যাম্বুলেন্স</span>
+    </a>
+    <a href="blood-donors.html" class="quick-access-item">
+      <span class="quick-icon" style="--qc:#d81b60;--qb:#fce4ec">🩸</span>
+      <span>রক্তদাতা</span>
+    </a>
+    <a href="hospitals.html" class="quick-access-item">
+      <span class="quick-icon" style="--qc:#1976d2;--qb:#e3f2fd">🏥</span>
+      <span>হাসপাতাল</span>
+    </a>
+    <a href="emergency.html" class="quick-access-item">
+      <span class="quick-icon" style="--qc:#ef6c00;--qb:#fff3e0">☎️</span>
+      <span>জরুরি নম্বর</span>
+    </a>
+  </div>
 </section>
 
+<!-- CATEGORY 1: EMERGENCY -->
+<section class="home-service-category">
+  <div class="home-category-heading">
+    <span>🚨</span>
+    <div>
+      <h3>জরুরি ও স্বাস্থ্যসেবা</h3>
+      <p>জরুরি প্রয়োজনে প্রয়োজনীয় যোগাযোগ</p>
+    </div>
+  </div>
 
-<!-- ==========================
-Popular Services
-========================== -->
+  <div class="container premium-services">
+    <a href="hospitals.html" class="card"><div class="icon" style="--icon-color:#e53935;--icon-bg:#ffebee"><svg viewBox="0 0 48 48"><path d="M9 42V12h30v30M5 42h38M17 12V6h14v6M20 19h8M24 15v8M15 29h5v6h-5zM28 29h5v6h-5zM21 42V31h6v11"/></svg></div><h3>হাসপাতাল</h3></a>
 
-<div class="section-header">
+    <a href="ambulances.html" class="card"><div class="icon" style="--icon-color:#f04438;--icon-bg:#fff0ed"><svg viewBox="0 0 48 48"><path d="M5 17h24v19H5zM29 23h8l7 8v5H29zM34 23v8h10M16 21v11M10.5 26.5h11"/><circle cx="13" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg></div><h3>অ্যাম্বুলেন্স</h3></a>
 
-    <h2>⭐ জনপ্রিয় সেবা</h2>
+    <a href="blood-donors.html" class="card"><div class="icon" style="--icon-color:#d81b60;--icon-bg:#fce4ec"><svg viewBox="0 0 48 48"><path d="M24 5C20 12 11 22 11 30a13 13 0 0 0 26 0C37 22 28 12 24 5Z M18 31a6 6 0 0 0 6 6"/></svg></div><h3>রক্তদাতা</h3></a>
 
-    <a href="services.html">
-        সব দেখুন
+    <a href="doctors.html" class="card"><div class="icon" style="--icon-color:#1976d2;--icon-bg:#e3f2fd"><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="7"/><path d="M10 42v-5a14 14 0 0 1 28 0v5M19 25l5 7 5-7M35 12h8M39 8v8"/></svg></div><h3>ডাক্তার</h3></a>
+
+    <a href="police.html" class="card"><div class="icon" style="--icon-color:#283593;--icon-bg:#e8eaf6"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 10-6 16-15 20C15 39 9 33 9 23V11zM15 19h18l-2-7H17zM19 25h10M24 19v12"/></svg></div><h3>থানা - পুলিশ</h3></a>
+
+    <a href="fire.html" class="card"><div class="icon" style="--icon-color:#ef6c00;--icon-bg:#fff3e0"><svg viewBox="0 0 48 48"><path d="M5 18h25v18H5zM30 24h8l6 7v5H30zM10 14h18M13 10h12M20 22v9M16 26h8"/><circle cx="14" cy="37" r="4"/><circle cx="37" cy="37" r="4"/></svg></div><h3>ফায়ার সার্ভিস</h3></a>
+
+    <a href="emergency.html" class="card"><div class="icon" style="--icon-color:#d32f2f;--icon-bg:#ffebee"><svg viewBox="0 0 48 48"><path d="M24 5 43 40H5zM24 17v11M24 34v1"/></svg></div><h3>জরুরি নম্বর</h3></a>
+  </div>
+</section>
+
+<!-- CATEGORY 2: LOCAL SERVICES -->
+<section class="home-service-category">
+  <div class="home-category-heading">
+    <span>🏛️</span>
+    <div>
+      <h3>স্থানীয় ও নাগরিক সেবা</h3>
+      <p>পেকুয়ার প্রশাসনিক ও প্রয়োজনীয় সেবা</p>
+    </div>
+  </div>
+
+  <div class="container premium-services">
+    <a href="upazila-details.html" class="card"><div class="icon" style="--icon-color:#16834b;--icon-bg:#e8f5e9"><svg viewBox="0 0 48 48"><path d="M5 17 24 7l19 10zM8 40h32M11 20v17M19 20v17M29 20v17M37 20v17M6 43h36"/></svg></div><h3>উপজেলা</h3></a>
+
+    <a href="union.html" class="card"><div class="icon" style="--icon-color:#00897b;--icon-bg:#e0f2f1"><svg viewBox="0 0 48 48"><path d="m5 22 19-15 19 15M10 20v22h28V20M19 42V29h10v13M15 25h5v5h-5zM28 25h5v5h-5z"/></svg></div><h3>ইউনিয়ন পরিষদ</h3></a>
+
+    <a href="lawyer.html" class="card"><div class="icon" style="--icon-color:#7b1fa2;--icon-bg:#f3e5f5"><svg viewBox="0 0 48 48"><path d="M24 7v33M13 13h22M8 17l-6 13h12L8 17zM40 17l-6 13h12L40 17zM16 42h16M18 10l6-4 6 4"/></svg></div><h3>আইনজীবী</h3></a>
+
+    <a href="kazi-offices.html" class="card"><div class="icon" style="--icon-color:#8e24aa;--icon-bg:#f3e5f5"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7"/><circle cx="32" cy="15" r="7"/><path d="M5 40v-5a12 12 0 0 1 24 0v5M26 29a12 12 0 0 1 17 11"/></svg></div><h3>কাজী অফিস</h3></a>
+
+    <a href="electricity.html" class="card"><div class="icon" style="--icon-color:#f9a825;--icon-bg:#fffde7"><svg viewBox="0 0 48 48"><path d="M27 5 12 27h11l-2 16 15-23H25z"/></svg></div><h3>পল্লী বিদ্যুৎ</h3></a>
+  </div>
+</section>
+
+<!-- CATEGORY 3: EDUCATION AND INFORMATION -->
+<section class="home-service-category">
+  <div class="home-category-heading">
+    <span>📚</span>
+    <div>
+      <h3>শিক্ষা, সংবাদ ও তথ্য</h3>
+      <p>শিক্ষা ও স্থানীয় তথ্যের প্রয়োজনীয় ঠিকানা</p>
+    </div>
+  </div>
+
+  <div class="container premium-services">
+    <a href="school.html" class="card"><div class="icon" style="--icon-color:#3949ab;--icon-bg:#e8eaf6"><svg viewBox="0 0 48 48"><path d="M5 19 24 7l19 12M9 20v21h30V20M17 41V28h14v13M15 23h4M29 23h4"/></svg></div><h3>শিক্ষা প্রতিষ্ঠান</h3></a>
+
+    <a href="exam-results.html" class="card"><div class="icon" style="--icon-color:#1565c0;--icon-bg:#e3f2fd"><svg viewBox="0 0 48 48"><path d="M9 6h30v36H9zM16 15h16M16 23h5M16 32h5M27 29l4 4 7-9"/></svg></div><h3>পরীক্ষার ফলাফল</h3></a>
+
+    <a href="news.html" class="card"><div class="icon" style="--icon-color:#1976d2;--icon-bg:#e3f2fd"><svg viewBox="0 0 48 48"><path d="M7 8h34v32H7zM13 15h10v10H13zM28 15h7M28 21h7M13 31h22M13 35h22"/></svg></div><h3>খবর</h3></a>
+
+    <a href="journalists.html" class="card"><div class="icon" style="--icon-color:#e65100;--icon-bg:#fff3e0"><svg viewBox="0 0 48 48"><path d="M7 10h34v29H7zM13 16h11v10H13zM29 17h7M29 22h7M13 32h23M13 36h23"/></svg></div><h3>সাংবাদিক</h3></a>
+
+    <a href="content-creators.html" class="card"><div class="icon" style="--icon-color:#d81b60;--icon-bg:#fce4ec"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="5"/><path d="m20 18 12 6-12 7zM13 6l-5 5M35 6l5 5"/></svg></div><h3>কন্টেন্ট ক্রিয়েটর</h3></a>
+
+    <a href="regional-singers.html" class="card"><div class="icon" style="--icon-color:#c2185b;--icon-bg:#fce4ec"><svg viewBox="0 0 48 48"><path d="M19 34V9l23-4v25M19 17l23-4"/><circle cx="12" cy="35" r="7"/><circle cx="35" cy="30" r="7"/></svg></div><h3>আঞ্চলিক গানের শিল্পী</h3></a>
+  </div>
+</section>
+
+<!-- CATEGORY 4: TRAVEL AND OTHERS -->
+<section class="home-service-category">
+  <div class="home-category-heading">
+    <span>🚌</span>
+    <div>
+      <h3>যাতায়াত, ভ্রমণ ও অন্যান্য</h3>
+      <p>পেকুয়ায় চলাচল ও দৈনন্দিন প্রয়োজন</p>
+    </div>
+  </div>
+
+  <div class="container premium-services">
+    <a href="hotel.html" class="card"><div class="icon" style="--icon-color:#b8860b;--icon-bg:#fff8e1"><svg viewBox="0 0 48 48"><path d="M7 42V8h34v34M5 42h38M14 15h7v7h-7zM28 15h7v7h-7zM14 28h7v7h-7zM28 28h7v14h-7z"/></svg></div><h3>হোটেল</h3></a>
+
+    <a href="bus.html" class="card"><div class="icon" style="--icon-color:#0288d1;--icon-bg:#e1f5fe"><svg viewBox="0 0 48 48"><rect x="7" y="6" width="34" height="36" rx="7"/><path d="M7 25h34M13 12h22v10H13zM14 32h4M30 32h4"/><circle cx="15" cy="42" r="3"/><circle cx="33" cy="42" r="3"/></svg></div><h3>বাস কাউন্টার</h3></a>
+
+    <a href="tourist.html" class="card"><div class="icon" style="--icon-color:#2e7d32;--icon-bg:#e8f5e9"><svg viewBox="0 0 48 48"><path d="M24 44s16-16 16-27a16 16 0 1 0-32 0c0 11 16 27 16 27z"/><circle cx="24" cy="17" r="6"/></svg></div><h3>দর্শনীয় স্থান</h3></a>
+
+    <a href="rent-a-car.html" class="card"><div class="icon" style="--icon-color:#0097a7;--icon-bg:#e0f7fa"><svg viewBox="0 0 48 48"><path d="m7 28 4-12h26l4 12v10H7zM5 28h38M14 16l4-7h12l4 7"/><circle cx="15" cy="36" r="4"/><circle cx="33" cy="36" r="4"/></svg></div><h3>রেন্ট-এ কার</h3></a>
+  </div>
+</section>
+<!-- END HOME SERVICE CATEGORIES -->
+
+    
+<!-- SMART PEKUA — CITIZEN SERVICES -->
+<section class="sp-home-citizen">
+
+  <div class="sp-home-citizen-heading">
+    <div>
+      <span>🏛️ নাগরিক সুবিধা</span>
+      <h2>নাগরিক ও ইউনিয়ন সেবা</h2>
+      <p>প্রয়োজনীয় সরকারি সেবার তথ্য ও নির্দেশনা</p>
+    </div>
+    <span class="sp-home-citizen-badge">গুরুত্বপূর্ণ</span>
+  </div>
+
+  <div class="sp-home-citizen-grid">
+
+    <a href="nid-service.html" class="sp-home-citizen-card">
+      <span class="sp-home-citizen-icon" style="--cc:#1976d2;--cb:#e3f2fd;">🪪</span>
+      <span class="sp-home-citizen-title">জাতীয় পরিচয়পত্র</span>
+      <small>NID আবেদন ও সংশোধন</small>
+      <span class="sp-home-citizen-arrow">বিস্তারিত দেখুন →</span>
     </a>
 
-</div>
-
-
-<!-- ==========================
-Service Cards
-========================== -->
-
-<div class="container">
-
-    <a href="hospitals.html" class="card">
-        <div class="icon">🏥</div>
-        <h3>হাসপাতাল</h3>
+    <a href="birth-registration.html" class="sp-home-citizen-card">
+      <span class="sp-home-citizen-icon" style="--cc:#00897b;--cb:#e0f2f1;">📜</span>
+      <span class="sp-home-citizen-title">জন্ম নিবন্ধন</span>
+      <small>নতুন আবেদন ও সংশোধন</small>
+      <span class="sp-home-citizen-arrow">বিস্তারিত দেখুন →</span>
     </a>
 
-    <a href="ambulances.html" class="card">
-        <div class="icon">🚑</div>
-        <h3>অ্যাম্বুলেন্স</h3>
-    </a>
-
-    <a href="blood-donors.html" class="card">
-        <div class="icon">🩸</div>
-        <h3>রক্তদাতা</h3>
-    </a>
-
-    <a href="doctors.html" class="card">
-        <div class="icon">👨‍⚕️</div>
-        <h3>ডাক্তার</h3>
-    </a>
-
-    <a href="police.html" class="card">
-        <div class="icon">👮</div>
-        <h3>থানা - পুলিশ</h3>
-    </a>
-
-    <a href="fire.html" class="card">
-        <div class="icon">🚒</div>
-        <h3>ফায়ার সার্ভিস</h3>
-    </a>
-
-    <a href="upazila-details.html" class="card">
-        <div class="icon">🏛️</div>
-        <h3>উপজেলা</h3>
-    </a>
-
-    <a href="union.html" class="card">
-        <div class="icon">🏘️</div>
-        <h3>ইউনিয়ন পরিষদ</h3>
-    </a>
-
-</div>
-
+  </div>
+</section>
+<!-- END CITIZEN SERVICES -->
+  
+<!-- END PREMIUM SERVICE CARDS -->
 
 <!-- ==========================
 All Services Card
@@ -456,13 +546,57 @@ Support Banner
 <!-- ==========================
 Floating Support Button
 ========================== -->
+<!-- FLOATING SMART PEKUA AI BUTTON -->
+<button type="button" id="spAiFabBtn"
+    aria-label="Smart Pekua AI চালু করুন"
+    onclick="event.stopPropagation();
+      var o=document.getElementById('spAiOverlay');
+      o.classList.add('show');
+      o.setAttribute('aria-hidden','false');
+      document.body.classList.add('sp-ai-lock-scroll');">
+    <span>✦</span>
+</button>
 
-<a href="support.html" class="fab">
-    💬
-</a>
-
-
-
+<style>
+#spAiFabBtn{
+  position:fixed !important; right:18px !important; left:auto !important;
+  bottom:96px !important; z-index:9999 !important;
+  width:58px !important; height:58px !important; padding:0;
+  border:1px solid rgba(255,255,255,.25); border-radius:50% !important;
+  background:radial-gradient(circle at 80% 15%,rgba(65,160,255,.55),transparent 45%),
+    linear-gradient(135deg,#071a36,#0b3260 52%,#075b83) !important;
+  color:#fff; cursor:pointer; display:grid; place-items:center;
+  animation:spGlow 2.4s ease-in-out infinite;
+}
+/* ঘুরন্ত রিং */
+#spAiFabBtn::after{
+  content:""; position:absolute; inset:-5px; border-radius:50%;
+  background:conic-gradient(#22d3ee,#1689e8,#a855f7,transparent 75%,#22d3ee);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:spSpin 2.5s linear infinite; pointer-events:none;
+}
+/* ছড়িয়ে পড়া তরঙ্গ */
+#spAiFabBtn::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  border:2px solid #38bdf8; animation:spWave 2s ease-out infinite;
+  pointer-events:none;
+}
+#spAiFabBtn span{
+  font-size:28px; line-height:1; text-shadow:0 0 10px #7dd3fc;
+  animation:spStar 2.4s ease-in-out infinite;
+}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@keyframes spWave{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@keyframes spGlow{
+  0%,100%{box-shadow:0 6px 18px rgba(8,47,91,.4),0 0 8px #1689e8}
+  50%{box-shadow:0 6px 18px rgba(8,47,91,.4),0 0 24px #38bdf8}
+}
+@keyframes spStar{
+  0%,100%{transform:scale(.85) rotate(0)}
+  50%{transform:scale(1.15) rotate(90deg)}
+}
+</style>
 <!-- ==========================
 Bottom Navigation
 ========================== -->
@@ -519,7 +653,7 @@ SMART PEKUA AI CHAT WINDOW
         <div class="sp-ai-header">
 
             <div class="sp-ai-header-icon">
-                🤖
+                ✦
             </div>
 
             <div class="sp-ai-header-info">
@@ -766,7 +900,46 @@ Other JavaScript
     type="module"
     src="js/app-version-public.js">
 </script>
+<script>
+(function () {
+    function setupHeaderSearch() {
+        const header = document.querySelector('.app-header');
+        const toggle = document.getElementById('headerSearchToggle');
+        const searchArea = document.getElementById('headerSearchArea');
+        const searchInput = document.getElementById('homeSearch');
 
-<script src="js/app-ux.js"></script>
+        if (!header || !toggle || !searchArea || !searchInput) {
+            console.error('Smart Pekua: Search elements missing');
+            return;
+        }
+
+        toggle.addEventListener('click', function () {
+            const opened = header.classList.toggle('search-open');
+
+            toggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+
+            if (opened) {
+                searchInput.focus();
+            } else {
+                searchInput.blur();
+            }
+        });
+
+        searchInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                header.classList.remove('search-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                searchInput.blur();
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupHeaderSearch);
+    } else {
+        setupHeaderSearch();
+    }
+})();
+</script>
 </body>
 </html>
