@@ -22,7 +22,7 @@ async function load() {
             const d = item.data();
             const ref = doc(db, "blood_requests", item.id);
             const card = document.createElement("article");
-            card.textContent = `🩸 ${d.group}\n📍 ${d.place}\n📅 ${d.needDate}\n📞 ${d.phone}\nঅবস্থা: ${d.status}\n`;
+            card.textContent = `🩸 ${d.group} · ${d.bags || "?"} ব্যাগ\n👤 ${d.name || "—"}\n📝 ${d.patient || "—"}\n📍 ${d.place}\n📅 ${d.needDate}\n📞 ${d.phone}\nঅবস্থা: ${d.status}\n`;
             if (d.status !== "Approved") card.append(action("✅ Approve", () => updateDoc(ref, { status: "Approved" })));
             card.append(action("🗑 মুছুন", async () => { if (confirm("মুছবেন?")) await deleteDoc(ref); }));
             list.append(card);
