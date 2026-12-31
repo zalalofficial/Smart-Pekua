@@ -1,72 +1,53 @@
+
 import { auth } from "./firebase.js";
 
 import {
-
-signInWithEmailAndPassword
-
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 const form = document.getElementById("loginForm");
-
 const message = document.getElementById("loginMessage");
 
-form.addEventListener("submit", async (e) => {
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-const email = document.getElementById("email").value.trim();
+  message.style.color = "#1976D2";
+  message.textContent = "লগইন হচ্ছে...";
 
-const password = document.getElementById("password").value;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
 
-message.style.color = "#1976D2";
-message.textContent = "লগইন হচ্ছে...";
+    message.style.color = "#2E7D32";
+    message.textContent = "Login সফল হয়েছে";
 
-try{
+    // Only allow this fixed internal destination.
+    const params = new URLSearchParams(window.location.search);
+    const destination = params.get("next");
 
-await signInWithEmailAndPassword(auth,email,password);
+    const target = destination === "center"
+      ? "center.html"
+      : "dashboard.html";
 
-message.style.color = "#2E7D32";
-message.textContent = "✅ Login সফল হয়েছে";
+    setTimeout(() => {
+      window.location.replace(target);
+    }, 500);
 
-setTimeout(()=>{
+  } catch (error) {
+    console.error("Admin login error:", error);
 
-window.location.href="dashboard.html";
+    const messages = {
+      "auth/invalid-email": "Email সঠিক নয়",
+      "auth/user-not-found": "Admin পাওয়া যায়নি",
+      "auth/wrong-password": "Password ভুল",
+      "auth/invalid-credential": "Email অথবা Password ভুল",
+      "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে, পরে আবার চেষ্টা করুন"
+    };
 
-},700);
-
-}catch(error){
-
-console.log(error);
-
-let text = "❌ Login ব্যর্থ হয়েছে";
-
-switch(error.code){
-
-case "auth/invalid-email":
-text = "❌ Email সঠিক নয়";
-break;
-
-case "auth/user-not-found":
-text = "❌ Admin পাওয়া যায়নি";
-break;
-
-case "auth/wrong-password":
-text = "❌ Password ভুল";
-break;
-
-case "auth/invalid-credential":
-text = "❌ Email অথবা Password ভুল";
-break;
-
-case "auth/too-many-requests":
-text = "❌ অনেকবার চেষ্টা করা হয়েছে, পরে আবার চেষ্টা করুন";
-break;
-
-}
-
-message.style.color = "#D32F2F";
-message.textContent = text;
-
-}
-
+    message.style.color = "#D32F2F";
+    message.textContent =
+      messages[error.code] || "Login ব্যর্থ হয়েছে";
+  }
 });
