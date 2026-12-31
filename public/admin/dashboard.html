@@ -1,406 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="bn">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Smart Pekua Admin Dashboard</title>
-
-<link rel="stylesheet" href="css/dashboard.css">
-
+<link rel="stylesheet" href="css/dashboard-home.css">
 <script type="module" src="js/admin-auth.js"></script>
 </head>
-
 <body>
 
-<header class="dashboard-header">
-
-<div class="header-left">
-
-<img src="../images/logo.png" class="logo">
-
-<div>
-
-<h1>Smart Pekua</h1>
-
-<p>Admin Dashboard</p>
-
-</div>
-
-</div>
-
-<button id="logoutBtn" class="logout-btn">
-
-🚪 Logout
-
-</button>
-
+<header class="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <div class="brand"><img src="../images/logo.png" alt="Smart Pekua"><h1>Smart Pekua</h1></div>
+      <button id="logoutBtn" type="button">লগআউট</button>
+    </div>
+    <div class="admin-card">
+      <div class="avatar" id="adminInitial">অ</div>
+      <div class="admin-info">
+        <strong id="adminName">লোড হচ্ছে...</strong>
+        <span id="adminEmail"></span>
+        <small id="adminRole"></small>
+      </div>
+    </div>
+  </div>
 </header>
 
-<!-- =========================================
-     Dashboard Statistics
-========================================= -->
+<main>
+  <section class="stats">
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><strong id="statBloodDonors">—</strong><span>রক্তদাতা</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><strong id="statHospitals">—</strong><span>হাসপাতাল</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 7 0 0 1 16 0"/></svg><strong id="statDoctors">—</strong><span>ডাক্তার</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4zM7 16v3M17 16v3M3 12h18"/></svg><strong id="statAmbulances">—</strong><span>অ্যাম্বুলেন্স</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4zM7 16v3M17 16v3M3 12h18"/></svg><strong id="statRentCars">—</strong><span>গাড়ি ভাড়া</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg><strong id="statCreators">—</strong><span>ক্রিয়েটর</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><strong id="statSingers">—</strong><span>শিল্পী</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 7 0 0 1 16 0"/></svg><strong id="statJournalists">—</strong><span>সাংবাদিক</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg><strong id="statNotices">—</strong><span>নোটিশ</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7z"/></svg><strong id="statAdvertisements">—</strong><span>বিজ্ঞাপন</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><strong id="statComplaints">—</strong><span>অভিযোগ</span></div>
+    <div class="stat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><strong id="statSubmissions">—</strong><span>তথ্য</span></div>
+  </section>
 
-<section class="dashboard-stats">
+  <div class="pending">
+    <a href="admin-complaints.html"><strong id="pendingComplaintsDashboard">—</strong> অভিযোগ বাকি</a>
+    <a href="submissions.html"><strong id="pendingSubmissionsDashboard">—</strong> তথ্য বাকি</a>
+  </div>
 
-    <div class="stat-card">
-        <div class="stat-icon">🩸</div>
-        <div class="stat-info">
-            <span>রক্তদাতা</span>
-            <strong id="statBloodDonors">—</strong>
-        </div>
+  <section>
+    <h2>জনসেবা তথ্য</h2>
+    <div class="menu">
+      <a href="admin-blood-donors.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span>রক্তদাতা</span></a>
+      <a href="blood-requests.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span>রক্তের অনুরোধ</span></a>
+      <a href="admin-hospitals.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>হাসপাতাল</span></a>
+      <a href="admin-doctors.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 7 0 0 1 16 0"/></svg><span>ডাক্তার</span></a>
+      <a href="admin-ambulances.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4zM7 16v3M17 16v3M3 12h18"/></svg><span>অ্যাম্বুলেন্স</span></a>
+      <a href="admin-rent-a-cars.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4zM7 16v3M17 16v3M3 12h18"/></svg><span>রেন্ট-এ কার</span></a>
     </div>
+  </section>
 
-
-    <div class="stat-card">
-        <div class="stat-icon">🏥</div>
-        <div class="stat-info">
-            <span>হাসপাতাল</span>
-            <strong id="statHospitals">—</strong>
-        </div>
+  <section>
+    <h2>গণমাধ্যম ও প্রতিভা</h2>
+    <div class="menu">
+      <a href="admin-content-creators.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg><span>কন্টেন্ট ক্রিয়েটর</span></a>
+      <a href="admin-regional-singers.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>আঞ্চলিক শিল্পী</span></a>
+      <a href="admin-journalists.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 7 0 0 1 16 0"/></svg><span>সাংবাদিক</span></a>
     </div>
+  </section>
 
-
-    <div class="stat-card">
-        <div class="stat-icon">👨‍⚕️</div>
-        <div class="stat-info">
-            <span>ডাক্তার</span>
-            <strong id="statDoctors">—</strong>
-        </div>
+  <section>
+    <h2>আবেদন ও প্রচার</h2>
+    <div class="menu">
+      <a href="admin-complaints.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>অভিযোগ</span></a>
+      <a href="submissions.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7z"/></svg><span>তথ্য পাঠানো</span></a>
+      <a href="advertisements.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7z"/></svg><span>বিজ্ঞাপন</span></a>
+      <a href="admin-notices.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg><span>নোটিশ</span></a>
+      <a href="notifications.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg><span>পুশ নোটিফিকেশন</span></a>
     </div>
+  </section>
 
-
-    <div class="stat-card">
-        <div class="stat-icon">🚑</div>
-        <div class="stat-info">
-            <span>অ্যাম্বুলেন্স</span>
-            <strong id="statAmbulances">—</strong>
-        </div>
+  <section>
+    <h2>সিস্টেম</h2>
+    <div class="menu">
+      <a href="account-management.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 7 0 0 1 16 0"/></svg><span>অ্যাকাউন্ট</span></a>
+      <a href="app-version.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg><span>অ্যাপ ভার্সন</span></a>
+      <a href="settings.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span>সেটিংস</span></a>
+      <a href="../index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg><span>ইউজার অ্যাপ</span></a>
     </div>
+  </section>
 
-
-    <div class="stat-card">
-        <div class="stat-icon">🚗</div>
-        <div class="stat-info">
-            <span>রেন্ট-এ কার</span>
-            <strong id="statRentCars">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">🎥</div>
-        <div class="stat-info">
-            <span>কন্টেন্ট ক্রিয়েটর</span>
-            <strong id="statCreators">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">🎤</div>
-        <div class="stat-info">
-            <span>আঞ্চলিক শিল্পী</span>
-            <strong id="statSingers">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">📰</div>
-        <div class="stat-info">
-            <span>সাংবাদিক</span>
-            <strong id="statJournalists">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">📢</div>
-        <div class="stat-info">
-            <span>নোটিশ</span>
-            <strong id="statNotices">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">📣</div>
-        <div class="stat-info">
-            <span>বিজ্ঞাপন</span>
-            <strong id="statAdvertisements">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">📝</div>
-        <div class="stat-info">
-            <span>অভিযোগ</span>
-            <strong id="statComplaints">—</strong>
-        </div>
-    </div>
-
-
-    <div class="stat-card">
-        <div class="stat-icon">📤</div>
-        <div class="stat-info">
-            <span>তথ্য পাঠানো</span>
-            <strong id="statSubmissions">—</strong>
-        </div>
-    </div>
-
-</section>
-
-<!-- =========================================
-     Pending Alerts
-========================================= -->
-
-<section class="pending-alerts">
-
-    <a href="admin-complaints.html" class="pending-alert-card">
-
-        <div class="pending-alert-icon">
-            ⚠️
-        </div>
-
-        <div class="pending-alert-content">
-
-            <span class="pending-alert-title">
-                Pending Complaints
-            </span>
-
-            <strong id="pendingComplaintsDashboard">
-                0
-            </strong>
-
-            <small>
-                অপেক্ষমাণ অভিযোগ
-            </small>
-
-        </div>
-
-        <div class="pending-alert-arrow">
-            →
-        </div>
-
-    </a>
-
-
-    <a href="submissions.html" class="pending-alert-card">
-
-        <div class="pending-alert-icon">
-            📤
-        </div>
-
-        <div class="pending-alert-content">
-
-            <span class="pending-alert-title">
-                Pending Submissions
-            </span>
-
-            <strong id="pendingSubmissionsDashboard">
-                0
-            </strong>
-
-            <small>
-                অপেক্ষমাণ তথ্য
-            </small>
-
-        </div>
-
-        <div class="pending-alert-arrow">
-            →
-        </div>
-
-    </a>
-
-</section>
-
-<div class="dashboard-container">
-
-<a href="admin-complaints.html" class="dashboard-card">
-
-<div class="icon">📝</div>
-
-<h3>অভিযোগ</h3>
-
-<p>Complaints</p>
-
-</a>
-
-<a href="submissions.html" class="dashboard-card">
-
-<div class="icon">📤</div>
-
-<h3>তথ্য পাঠানো</h3>
-
-<p>Submissions</p>
-
-</a>
-
-<a href="admin-blood-donors.html" class="dashboard-card">
-
-<div class="icon">🩸</div>
-
-<h3>রক্তদাতা</h3>
-
-<p>Blood Donors</p>
-
-</a>
-
-<a href="admin-hospitals.html" class="dashboard-card">
-
-<div class="icon">🏥</div>
-
-<h3>হাসপাতাল</h3>
-
-<p>Hospitals</p>
-
-</a>
-
-<a href="admin-doctors.html" class="dashboard-card">
-
-<div class="icon">👨‍⚕️</div>
-
-<h3>ডাক্তার</h3>
-
-<p>Doctors</p>
-
-</a>
-
-<a href="admin-ambulances.html" class="dashboard-card">
-
-<div class="icon">🚑</div>
-
-<h3>অ্যাম্বুলেন্স</h3>
-
-<p>Ambulance</p>
-
-</a>
-
-<a href="admin-rent-a-cars.html" class="dashboard-card">
-
-<div class="icon">🚗</div>
-
-<h3>রেন্ট-এ কার</h3>
-
-<p>Rent-a Car</p>
-
-</a>
-
-<a href="admin-content-creators.html" class="dashboard-card">
-
-<div class="icon">🎥</div>
-
-<h3>কন্টেন্ট ক্রিয়েটর</h3>
-
-<p>Content Creators</p>
-
-</a>
-
-<a href="admin-regional-singers.html" class="dashboard-card">
-
-<div class="icon">🎤</div>
-
-<h3>আঞ্চলিক শিল্পী</h3>
-
-<p>Regional Singers</p>
-
-</a>
-
-<a href="admin-journalists.html" class="dashboard-card">
-
-<div class="icon">📰</div>
-
-<h3>সাংবাদিক</h3>
-
-<p>Journalists</p>
-
-</a>
-
-<a href="notifications.html" class="dashboard-card">
-
-<div class="icon">🔔</div>
-
-<h3>Push Notification</h3>
-
-<p>সব ব্যবহারকারীকে বার্তা পাঠান</p>
-
-</a>
-
-  
-<!-- USER ACCOUNT MANAGEMENT -->
-
-<a href="account-management.html" class="dashboard-card">
-
-    <div class="icon">👤</div>
-
-    <h3>ব্যবহারকারী অ্যাকাউন্ট</h3>
-
-    <p>Account Management & Deletion Requests</p>
-
-</a>
-
-<!-- APP VERSION MANAGEMENT -->
-
-<a href="app-version.html" class="dashboard-card">
-
-<div class="icon">📱</div>
-
-<h3>App Version Management</h3>
-
-<p>অ্যাপ ভার্সন ও APK আপডেট নিয়ন্ত্রণ</p>
-
-</a>
-
-<a href="admin-notices.html" class="dashboard-card">
-
-<div class="icon">📢</div>
-
-<h3>নোটিশ</h3>
-
-<p>Notices</p>
-
-</a>
-
-<a href="advertisements.html" class="dashboard-card">
-
-<div class="icon">📣</div>
-
-<h3>বিজ্ঞাপন</h3>
-
-<p>Advertisements</p>
-
-</a>
-
-<a href="settings.html" class="dashboard-card">
-
-<div class="icon">⚙️</div>
-
-<h3>Settings</h3>
-
-<p>System</p>
-
-</a>
-
-<a href="../index.html" class="dashboard-card">
-
-<div class="icon">📱</div>
-
-<h3>User App</h3>
-
-<p>Open App</p>
-
-</a>
-
-</div>
+</main>
 
 <script type="module" src="js/dashboard.js"></script>
-
 </body>
-
 </html>
