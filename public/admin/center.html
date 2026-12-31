@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075e3b">
+  <title>Admin Center | Smart Pekua</title>
+  <link rel="stylesheet" href="css/admin-center.css">
+</head>
+
+<body class="auth-pending">
+
+  <div id="authLoading" class="auth-loading">
+    <div class="loader"></div>
+    <p>অ্যাডমিন অনুমতি যাচাই হচ্ছে...</p>
+  </div>
+
+  <div class="admin-shell" id="adminShell">
+
+    <header class="admin-header">
+      <div class="brand">
+        <img src="../images/logo.png" alt="Smart Pekua">
+        <div>
+          <h1>Smart Pekua</h1>
+          <small>Administrator Center</small>
+        </div>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn">
+        লগআউট
+      </button>
+    </header>
+
+    <main class="admin-main">
+
+      <section class="welcome-card">
+        <div>
+          <span class="welcome-label">ADMINISTRATOR</span>
+          <h2>স্বাগতম, অ্যাডমিন</h2>
+          <p id="adminEmail">অনুমতি যাচাই সম্পন্ন</p>
+        </div>
+        <div class="shield">🛡️</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>অ্যাডমিন কন্ট্রোল</h2>
+          <span>মূল ব্যবস্থাপনা</span>
+        </div>
+
+        <div class="module-grid">
+
+          <a class="module-card" href="dashboard.html">
+            <span class="module-icon">📊</span>
+            <strong>ড্যাশবোর্ড</strong>
+            <small>সিস্টেমের সার্বিক অবস্থা</small>
+          </a>
+
+          <a class="module-card" href="account-management.html">
+            <span class="module-icon">👥</span>
+            <strong>অ্যাকাউন্ট ম্যানেজমেন্ট</strong>
+            <small>ব্যবহারকারী ও অ্যাকাউন্ট</small>
+          </a>
+
+          <a class="module-card" href="admin-notices.html">
+            <span class="module-icon">📢</span>
+            <strong>নোটিশ ম্যানেজমেন্ট</strong>
+            <small>নোটিশ তৈরি ও পরিচালনা</small>
+          </a>
+
+          <a class="module-card" href="notifications.html">
+            <span class="module-icon">🔔</span>
+            <strong>পুশ নোটিফিকেশন</strong>
+            <small>ব্যবহারকারীদের বার্তা পাঠান</small>
+          </a>
+
+          <a class="module-card" href="admin-blood-donors.html">
+            <span class="module-icon">🩸</span>
+            <strong>রক্তদাতা</strong>
+            <small>রক্তদাতার তথ্য পরিচালনা</small>
+          </a>
+
+          <a class="module-card" href="admin-hospitals.html">
+            <span class="module-icon">🏥</span>
+            <strong>হাসপাতাল</strong>
+            <small>হাসপাতালের তথ্য</small>
+          </a>
+
+          <a class="module-card" href="admin-doctors.html">
+            <span class="module-icon">👨‍⚕️</span>
+            <strong>ডাক্তার</strong>
+            <small>ডাক্তারের তথ্য</small>
+          </a>
+
+          <a class="module-card" href="admin-complaints.html">
+            <span class="module-icon">📩</span>
+            <strong>অভিযোগ</strong>
+            <small>ব্যবহারকারীর অভিযোগ</small>
+          </a>
+
+          <a class="module-card" href="submissions.html">
+            <span class="module-icon">📝</span>
+            <strong>তথ্য জমা</strong>
+            <small>নতুন তথ্য যাচাই</small>
+          </a>
+
+          <a class="module-card" href="advertisements.html">
+            <span class="module-icon">📣</span>
+            <strong>বিজ্ঞাপন</strong>
+            <small>বিজ্ঞাপন পরিচালনা</small>
+          </a>
+
+          <a class="module-card" href="app-version.html">
+            <span class="module-icon">📱</span>
+            <strong>অ্যাপ আপডেট</strong>
+            <small>ভার্সন ও আপডেট তথ্য</small>
+          </a>
+
+          <a class="module-card" href="settings.html">
+            <span class="module-icon">⚙️</span>
+            <strong>সেটিংস</strong>
+            <small>বর্তমান Admin সেটিংস</small>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>উন্নত ব্যবস্থাপনা</h2>
+          <span>পরবর্তী মডিউল</span>
+        </div>
+
+        <div class="coming-grid">
+          <div class="coming-card">
+            <span>📁</span>
+            <strong>GitHub File Manager</strong>
+            <small>ফাইল দেখা, সম্পাদনা ও Commit</small>
+            <em>প্রস্তুত করা হবে</em>
+          </div>
+
+          <div class="coming-card">
+            <span>🗂️</span>
+            <strong>Media Manager</strong>
+            <small>ছবি ও মিডিয়া ব্যবস্থাপনা</small>
+            <em>প্রস্তুত করা হবে</em>
+          </div>
+
+          <div class="coming-card">
+            <span>🛡️</span>
+            <strong>Security Center</strong>
+            <small>অ্যাডমিন অনুমতি ও নিরাপত্তা</small>
+            <em>প্রস্তুত করা হবে</em>
+          </div>
+
+          <div class="coming-card">
+            <span>📜</span>
+            <strong>Activity Log</strong>
+            <small>অ্যাডমিন কার্যক্রমের ইতিহাস</small>
+            <em>প্রস্তুত করা হবে</em>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Smart Pekua Admin Center<br>
+        <span>Secure Administration Panel</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/admin-center.js"></script>
+</body>
+</html>
