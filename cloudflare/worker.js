@@ -103,7 +103,13 @@ async function googleFetch(env, url, options = {}) {
   const raw = await response.text();
   let data = {};
   try { data = raw ? JSON.parse(raw) : {}; } catch {}
-  if (!response.ok) throw new Error("Google API request ব্যর্থ (HTTP " + response.status + ").");
+  if (!response.ok) {
+    const detail = data?.error || data;
+    const error = new Error("Google API request ব্যর্থ (HTTP " + response.status + ").");
+    error.httpStatus = response.status;
+    error.apiError = detail;
+    throw error;
+  }
   return data;
 }
 async function verifyFirebaseIdToken(token, env) {
@@ -200,6 +206,7 @@ async function sendNotification(request, env, origin) {
   const rows = await googleFetch(env,queryUrl,{method:"POST",body:JSON.stringify(query)});
   const entries = (rows||[]).filter(x=>x.document).map(x=>({name:x.document.name, ...fromFields(x.document.fields)})).filter(x=>typeof x.token==="string" && x.token.length>20);
   let successCount=0, failureCount=0, stale=[];
+  const fcmDiagnostics = [];
   for(let i=0;i<entries.length;i+=20){
     const batch=entries.slice(i,i+20);
     const results=await Promise.all(batch.map(async entry=>{
@@ -208,6 +215,14 @@ async function sendNotification(request, env, origin) {
         return {ok:true};
       } catch(e) {
         const msg=String(e.message||"");
+        const diagnostic = {
+          platform: cleanText(entry.platform || "unknown", 40),
+          httpStatus: Number(e.httpStatus || (msg.match(/HTTP (\\d{3})/) || [])[1] || 0),
+          errorCode: cleanText(e.apiError?.status || e.apiError?.code || "UNKNOWN", 100),
+          errorMessage: cleanText(e.apiError?.message || msg, 500)
+        };
+        console.error("Smart Pekua FCM send failed:", JSON.stringify(diagnostic));
+        if (fcmDiagnostics.length < 20) fcmDiagnostics.push(diagnostic);
         if(msg.includes("HTTP 404") || msg.includes("HTTP 400")) stale.push(entry.name);
         return {ok:false};
       }
@@ -220,6 +235,11 @@ async function sendNotification(request, env, origin) {
   }
   const updateUrl = "https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/notifications/"+id+"?updateMask.fieldPaths=pushSuccessCount&updateMask.fieldPaths=pushFailureCount";
   await googleFetch(env,updateUrl,{method:"PATCH",body:JSON.stringify({fields:{pushSuccessCount:{integerValue:String(successCount)},pushFailureCount:{integerValue:String(failureCount)}}})});
+  console.log("Smart Pekua FCM send summary:", JSON.stringify({
+    tokenCount: entries.length, successCount, failureCount,
+    platforms: [...new Set(entries.map(x => cleanText(x.platform || "unknown", 40)))],
+    failureDiagnostics: fcmDiagnostics
+  }));
   return json(200,{success:true,notificationId:id,tokenCount:entries.length,successCount,failureCount,removedInvalidTokens:stale.length,message:entries.length?"নোটিফিকেশন পাঠানোর কাজ শেষ হয়েছে।":"বার্তাটি সংরক্ষিত হয়েছে; কোনো ডিভাইস এখনো Push চালু করেনি।"},origin);
 }
 export default {
