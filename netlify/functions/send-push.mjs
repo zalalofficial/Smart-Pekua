@@ -281,24 +281,38 @@ function cleanNotificationDetails(type, input) {
 export default async function handler(request, context) {
   const origin = request.headers.get("origin") || "";
 
-  const allowedOrigin = (
+  const siteOrigin = (
     process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
   ).replace(/\/$/, "");
 
-  if (origin !== allowedOrigin) {
+  // Exact origins only: public website + Capacitor Android WebView.
+  // Capacitor Android's default local origin is https://localhost.
+  const allowedOrigins = new Set([
+    siteOrigin,
+    "https://localhost",
+    "capacitor://localhost"
+  ]);
+
+  const responseOrigin = allowedOrigins.has(origin)
+    ? origin
+    : siteOrigin;
+
+  if (!allowedOrigins.has(origin)) {
     return jsonResponse(
       403,
       {
         success: false,
-        message: "এই ওয়েবসাইট থেকে অনুরোধ অনুমোদিত নয়।"
+        message: "এই অ্যাপ বা ওয়েবসাইট থেকে অনুরোধ অনুমোদিত নয়।"
       },
-      allowedOrigin
+      responseOrigin
     );
   }
 
   if (request.method === "OPTIONS") {
-    return jsonResponse(200, { success: true }, allowedOrigin);
+    return jsonResponse(200, { success: true }, responseOrigin);
   }
+
+  const allowedOrigin = responseOrigin;
 
   if (request.method !== "POST") {
     return jsonResponse(
