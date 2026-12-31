@@ -3,6 +3,11 @@ name: Build Smart Pekua Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'GitHub Release প্রকাশ করো (শুধু পরীক্ষার জন্য টিক দেবেন না)'
+        type: boolean
+        default: false
 
   push:
     branches: [android-fcm]
@@ -324,6 +329,7 @@ jobs:
           retention-days: 14
 
       - name: Prepare GitHub Release APK
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         shell: bash
         env:
           VERSION: ${{ steps.app_version.outputs.version }}
@@ -346,6 +352,7 @@ jobs:
           fi
 
       - name: Publish APK to GitHub Releases
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.app_version.outputs.version }}
