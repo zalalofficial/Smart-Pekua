@@ -22,9 +22,35 @@ async function load() {
             const d = item.data();
             const ref = doc(db, "blood_requests", item.id);
             const card = document.createElement("article");
-            card.textContent = `🩸 ${d.group} · ${d.bags || "?"} ব্যাগ\n👤 ${d.name || "—"}\n📝 ${d.patient || "—"}\n📍 ${d.place}\n📅 ${d.needDate}\n📞 ${d.phone}\nঅবস্থা: ${d.status}\n`;
-            if (d.status !== "Approved") card.append(action("✅ Approve", () => updateDoc(ref, { status: "Approved" })));
-            card.append(action("🗑 মুছুন", async () => { if (confirm("মুছবেন?")) await deleteDoc(ref); }));
+            const el = (tag, className, ...children) => {
+                const node = document.createElement(tag);
+                node.className = className;
+                node.append(...children);
+                return node;
+            };
+            const approved = d.status === "Approved";
+            const title = el("div", "title",
+                el("strong", "", d.bags ? `${d.bags} ব্যাগ রক্ত` : "রক্ত দরকার"),
+                el("span", "", `📅 ${d.needDate}`));
+            const top = el("div", "top", el("span", "group", d.group), title,
+                el("span", approved ? "status ok" : "status", approved ? "অনুমোদিত" : "অপেক্ষমাণ"));
+            const call = el("a", "", "📞 কল");
+            call.href = "tel:" + String(d.phone).replace(/[^\d+]/g, "");
+            const actions = el("div", "actions", call);
+            if (!approved) {
+                const approve = action("✅ Approve", () => updateDoc(ref, { status: "Approved" }));
+                approve.className = "approve";
+                actions.append(approve);
+            }
+            const remove = action("🗑 মুছুন", async () => { if (confirm("মুছবেন?")) await deleteDoc(ref); else remove.disabled = false; });
+            remove.className = "remove";
+            actions.append(remove);
+            const body = el("div", "body",
+                el("span", "", `📍 ${d.place}`),
+                el("span", "", `👤 ${d.name || "—"} · ${d.phone}`));
+            if (d.patient) body.append(el("div", "note", d.patient));
+            body.append(actions);
+            card.append(top, body);
             list.append(card);
         });
     } catch (error) {
