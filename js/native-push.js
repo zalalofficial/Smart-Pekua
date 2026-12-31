@@ -6,6 +6,7 @@
 
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
+import { LocalNotifications } from '@capacitor/local-notifications';
 
 import { initializeApp } from 'firebase/app';
 import {
@@ -154,12 +155,51 @@ if (
 
     await PushNotifications.addListener(
       'pushNotificationReceived',
-      (notification) => {
+      async (notification) => {
 
         console.log(
           'Smart Pekua notification received:',
           notification
         );
+
+        // Android does not automatically show FCM notification payloads
+        // in the system tray while the app is foregrounded.
+        // Convert the received foreground push into a visible local notification.
+        try {
+          let permission = await LocalNotifications.checkPermissions();
+
+          if (permission.display !== 'granted') {
+            permission = await LocalNotifications.requestPermissions();
+          }
+
+          if (permission.display !== 'granted') {
+            console.warn('Local notification permission is not granted.');
+            return;
+          }
+
+          const data = notification.data || {};
+          const title = notification.title || data.title || 'Smart Pekua';
+          const body = notification.body || data.body || 'নতুন বিজ্ঞপ্তি এসেছে।';
+
+          await LocalNotifications.schedule({
+            notifications: [{
+              id: Date.now() % 2147483647,
+              title,
+              body,
+              schedule: {
+                at: new Date(Date.now() + 700)
+              },
+              channelId: CHANNEL_ID,
+              extra: data
+            }]
+          });
+
+        } catch (error) {
+          console.error(
+            'Foreground notification display failed:',
+            error
+          );
+        }
       }
     );
 
