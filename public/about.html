@@ -715,7 +715,7 @@
         <!-- Footer -->
         <footer class="about-footer">
 
-            <strong>© 2026 Smart Pekua</strong>
+<strong id="adminSecretEntry">© 2026 Smart Pekua</strong>
 
             <br>
 
@@ -752,6 +752,32 @@
     </nav>
 
     <script src="js/theme.js"></script>
+
+  <script>
+(() => {
+  const secret = document.getElementById("adminSecretEntry");
+
+  if (!secret) return;
+
+  let taps = 0;
+  let resetTimer;
+
+  secret.addEventListener("click", () => {
+    taps++;
+
+    clearTimeout(resetTimer);
+
+    resetTimer = setTimeout(() => {
+      taps = 0;
+    }, 2500);
+
+    if (taps >= 7) {
+      taps = 0;
+      window.location.href = "admin/login.html?next=center";
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
