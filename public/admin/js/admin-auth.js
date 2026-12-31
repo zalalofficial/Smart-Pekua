@@ -1,18 +1,38 @@
-// Admin পেজের login guard
+// Shared Admin Guard — fail closed on every verification failure.
 import { auth, db } from "../../js/firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+// Prevent protected page content from flashing before authorization completes.
+document.documentElement.style.visibility = "hidden";
 
 const toLogin = () => window.location.replace("login.html");
 
 onAuthStateChanged(auth, async (user) => {
-  if (!user) return toLogin();
+  if (!user) {
+    toLogin();
+    return;
+  }
 
   try {
-    const snap = await getDoc(doc(db, "admins", user.uid));
-    if (!snap.exists() || snap.data().role !== "admin") toLogin();
+    const snapshot = await getDoc(doc(db, "admins", user.uid));
+
+    if (!snapshot.exists() || snapshot.data()?.role !== "admin") {
+      await signOut(auth);
+      toLogin();
+      return;
+    }
+
+    document.documentElement.style.visibility = "visible";
   } catch (error) {
-    if (error.code === "permission-denied") toLogin();
-    else console.error("Admin check:", error);
+    console.error("Admin verification failed:", error);
+
+    try {
+      await signOut(auth);
+    } catch (signOutError) {
+      console.error("Unable to clear unauthorized session:", signOutError);
+    }
+
+    toLogin();
   }
 });
