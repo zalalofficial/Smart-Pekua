@@ -1,0 +1,35 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f8fafc; color: #0f172a; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+.top { background: #14284b; color: #fff; padding: 20px; }
+.top-inner, main { max-width: 720px; margin: 0 auto; }
+.top-row, .brand { display: flex; align-items: center; gap: 10px; }
+.top-row { justify-content: space-between; margin-bottom: 14px; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+h1 { font-size: 20px; }
+#logoutBtn { min-height: 44px; padding: 0 14px; border: 1px solid #93a4c3; border-radius: 10px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+
+.admin-card { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; background: #fff; color: #0f172a; }
+.avatar { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: 700; }
+.admin-info { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.admin-info strong { font-size: 18px; }
+.admin-info span { font-size: 13px; color: #475569; }
+.admin-info small { font-size: 12px; font-weight: 600; color: #166534; }
+
+main { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #e2e8f0; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+.stat { display: flex; flex-direction: column; align-items: center; padding: 10px 2px; background: #fff; text-align: center; }
+.stat svg { width: 18px; height: 18px; color: #1d4ed8; }
+.stat strong { font-size: 19px; }
+.stat span { font-size: 11px; color: #475569; }
+
+.pending { display: flex; gap: 10px; }
+.pending a { flex: 1; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 13px; }
+.pending strong { font-size: 20px; color: #b45309; }
+
+h2 { margin-bottom: 6px; font-size: 14px; color: #334155; }
+.menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+.menu a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 10px; font-size: 12px; text-align: center; }
+.menu a:active { background: #eff6ff; }
+.menu svg { color: #1d4ed8; }
