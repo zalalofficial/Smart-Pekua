@@ -255,9 +255,11 @@ function validProfile() {
     match /blood_requests/{document} {
       allow read: if isAdmin() || resource.data.status == "Approved";
       allow create: if request.resource.data.keys().hasOnly(
-          ["group", "place", "needDate", "phone", "status", "createdAt"])
+          ["group", "place", "needDate", "phone", "status", "createdAt",
+           "name", "bags", "patient"])
         && request.resource.data.keys().hasAll(
-          ["group", "place", "needDate", "phone", "status", "createdAt"])
+          ["group", "place", "needDate", "phone", "status", "createdAt",
+           "name", "bags", "patient"])
         && request.resource.data.group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
         && request.resource.data.place is string
         && request.resource.data.place.size() <= 120
@@ -265,6 +267,13 @@ function validProfile() {
         && request.resource.data.needDate.size() == 10
         && request.resource.data.phone is string
         && request.resource.data.phone.size() <= 20
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.bags is int
+        && request.resource.data.bags >= 1
+        && request.resource.data.bags <= 20
+        && request.resource.data.patient is string
+        && request.resource.data.patient.size() <= 200
         && request.resource.data.status == "Pending"
         && request.resource.data.createdAt == request.time;
       allow update, delete: if isAdmin();
