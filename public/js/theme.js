@@ -31,3 +31,9 @@ if (darkModeBtn) {
     });
 
 }
+// অ্যাপের ভেতরের ব্রাউজার ও pull-to-refresh লোড
+if (!document.querySelector('script[src$="app-shell.js"]')) {
+    const shell = document.createElement("script");
+    shell.src = "js/app-shell.js";
+    document.head.appendChild(shell);
+}
