@@ -252,6 +252,24 @@ function validProfile() {
       allow write: if isAdmin();
     }
 
+    match /blood_requests/{document} {
+      allow read: if isAdmin() || resource.data.status == "Approved";
+      allow create: if request.resource.data.keys().hasOnly(
+          ["group", "place", "needDate", "phone", "status", "createdAt"])
+        && request.resource.data.keys().hasAll(
+          ["group", "place", "needDate", "phone", "status", "createdAt"])
+        && request.resource.data.group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        && request.resource.data.place is string
+        && request.resource.data.place.size() <= 120
+        && request.resource.data.needDate is string
+        && request.resource.data.needDate.size() == 10
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.status == "Pending"
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
     match /submissions/{document} {
       allow create: if true;
       allow read, update, delete: if isAdmin();
