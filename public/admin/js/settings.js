@@ -1,169 +1,103 @@
 // =========================================
-// SMART PEKUA
-// Admin Settings
+// SMART PEKUA — SECURE ADMIN SETTINGS
 // =========================================
 
-import { auth } from "./firebase.js";
+import { auth, db } from "../../js/firebase.js";
 
 import {
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
-// =========================================
-// Elements
-// =========================================
+const adminEmail = document.getElementById("adminEmail");
+const adminUid = document.getElementById("adminUid");
+const adminRole = document.getElementById("adminRole");
+const authStatus = document.getElementById("authStatus");
+const logoutBtn = document.getElementById("logoutBtn");
 
-const adminEmail =
-    document.getElementById("adminEmail");
+let authorizedAdmin = false;
 
-const adminUid =
-    document.getElementById("adminUid");
+function redirectToLogin() {
+    window.location.replace("login.html");
+}
 
-const adminRole =
-    document.getElementById("adminRole");
-
-const authStatus =
-    document.getElementById("authStatus");
-
-const logoutBtn =
-    document.getElementById("logoutBtn");
-
-
-// =========================================
-// Authentication
-// =========================================
-
-onAuthStateChanged(auth, (user) => {
-
-    // -----------------------------------------
-    // Not logged in
-    // -----------------------------------------
+onAuthStateChanged(auth, async (user) => {
+    authorizedAdmin = false;
 
     if (!user) {
-
-        window.location.replace("login.html");
-
+        redirectToLogin();
         return;
-
     }
 
+    if (logoutBtn) logoutBtn.disabled = true;
 
-    // -----------------------------------------
-    // Admin Email
-    // -----------------------------------------
+    try {
+        const snapshot = await getDoc(doc(db, "admins", user.uid));
 
-    if (adminEmail) {
+        if (!snapshot.exists() || snapshot.data()?.role !== "admin") {
+            await signOut(auth);
+            redirectToLogin();
+            return;
+        }
 
-        adminEmail.textContent =
-            user.email || "Email পাওয়া যায়নি";
+        authorizedAdmin = true;
 
+        if (adminEmail) {
+            adminEmail.textContent = user.email || "Email পাওয়া যায়নি";
+        }
+
+        if (adminUid) {
+            adminUid.textContent = user.uid || "UID পাওয়া যায়নি";
+        }
+
+        if (adminRole) {
+            adminRole.textContent = "Admin";
+        }
+
+        if (authStatus) {
+            authStatus.textContent = "Authenticated";
+        }
+
+        if (logoutBtn) logoutBtn.disabled = false;
+    } catch (error) {
+        console.error("Settings Admin verification failed:", error);
+
+        try {
+            await signOut(auth);
+        } catch (signOutError) {
+            console.error("Unable to clear unauthorized session:", signOutError);
+        }
+
+        redirectToLogin();
     }
-
-
-    // -----------------------------------------
-    // Admin UID
-    // -----------------------------------------
-
-    if (adminUid) {
-
-        adminUid.textContent =
-            user.uid || "UID পাওয়া যায়নি";
-
-    }
-
-
-    // -----------------------------------------
-    // Role
-    // -----------------------------------------
-
-    if (adminRole) {
-
-        adminRole.textContent =
-            "Admin";
-
-    }
-
-
-    // -----------------------------------------
-    // Authentication Status
-    // -----------------------------------------
-
-    if (authStatus) {
-
-        authStatus.textContent =
-            "Authenticated";
-
-    }
-
 });
 
-
-// =========================================
-// Logout
-// =========================================
-
 if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+        if (!authorizedAdmin) return;
 
-    logoutBtn.addEventListener(
-        "click",
-        async () => {
+        const confirmed = confirm(
+            "আপনি কি Admin Panel থেকে Logout করতে চান?"
+        );
 
-            const confirmed =
-                confirm(
-                    "আপনি কি Admin Panel থেকে Logout করতে চান?"
-                );
+        if (!confirmed) return;
 
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = "⏳ Logout হচ্ছে...";
 
-            if (!confirmed) {
-
-                return;
-
-            }
-
-
-            logoutBtn.disabled =
-                true;
-
-
-            logoutBtn.textContent =
-                "⏳ Logout হচ্ছে...";
-
-
-            try {
-
-                await signOut(auth);
-
-
-                window.location.replace(
-                    "login.html"
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Admin Logout Error:",
-                    error
-                );
-
-
-                alert(
-                    "❌ Logout করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
-                );
-
-
-                logoutBtn.disabled =
-                    false;
-
-
-                logoutBtn.textContent =
-                    "🚪 Logout";
-
-            }
-
+        try {
+            await signOut(auth);
+            redirectToLogin();
+        } catch (error) {
+            console.error("Admin Logout Error:", error);
+            alert("❌ Logout করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+            logoutBtn.disabled = false;
+            logoutBtn.textContent = "🚪 Logout";
         }
-    );
-
+    });
 }
