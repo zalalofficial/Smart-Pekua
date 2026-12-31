@@ -32,6 +32,7 @@ import {
    SMART PEKUA NOTIFICATION MANAGEMENT
 ===================================== */
 
+// Android APK and Admin Center use the same Cloudflare notification backend.
 const SEND_ENDPOINT = "https://smart-pekua-notifications.zalal-khan-rony.workers.dev/send-notification";
 
 const form = document.getElementById("pushForm");
