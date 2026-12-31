@@ -1,20 +1,1336 @@
-/* Smart Pekua Home Refresh — visual-only layer */
-:root{--sp-blue:#1676c5;--sp-navy:#082d52;--sp-bg:#f4f8fc;--sp-ink:#172b3f}
-body{background:var(--sp-bg)}
-.app-header{padding:16px 18px 18px;border-radius:0 0 28px 28px;background:linear-gradient(135deg,#1269b4 0%,#218fe0 58%,#42a6ed 100%);box-shadow:0 9px 24px rgba(12,75,132,.18)}
-.logo-box{width:60px;height:60px;border:2px solid rgba(255,255,255,.75);box-shadow:0 5px 14px rgba(0,0,0,.12)}
-.title-box h1{font-weight:850;letter-spacing:-.4px;text-shadow:0 1px 2px #06477a30}
-.title-box p{opacity:.94}
-.notify{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.16);margin-left:8px}
-.search-area{margin-top:17px}.search-box{height:52px;padding:0 19px;border:1px solid #ffffff80;border-radius:18px;background:#fff;box-shadow:0 7px 18px rgba(4,48,89,.13);font-size:15px}
-.slider-container{margin:14px 15px 16px;border-radius:20px;box-shadow:0 8px 22px rgba(17,55,92,.12)}
-.slide{height:174px}
-.moving-notice{margin:0 15px 13px;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px rgba(14,64,110,.07)}
-.sp-ai-section{margin:14px 15px 24px}.sp-ai-card{min-height:154px;padding:18px;border-radius:24px;box-shadow:0 12px 28px rgba(8,47,91,.19);transition:transform .18s ease,box-shadow .18s ease}.sp-ai-card:active{transform:scale(.985);box-shadow:0 6px 16px rgba(8,47,91,.16)}
-.section-header{margin:22px 19px 14px;align-items:center}.section-header h2{font-size:21px;font-weight:850;color:#172b3f}.section-header a{font-size:14px;font-weight:700;color:#1476bd;text-decoration:none;padding:7px 11px;border-radius:12px;background:#e8f3fc}
-.container{padding:0 15px;gap:13px}.container .card{min-height:148px;border:1px solid #edf2f7;border-radius:22px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 20px rgba(21,55,86,.065);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .18s ease,box-shadow .18s ease}.container .card:active{transform:scale(.975)}.container .card .icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:#edf6ff;font-size:37px;margin:0}.container .card h3{margin:0;font-size:17px;font-weight:800;color:#172b3f;text-align:center}
-.all-services-card{margin:20px 15px;padding:19px 20px;border-radius:20px;background:linear-gradient(120deg,#0b4e87,#1688d4);box-shadow:0 8px 20px rgba(13,89,148,.17)}
-.advertisements-section,.latest-notices-section{margin-left:15px;margin-right:15px;border-radius:20px}.advertisements-title,.latest-notices-header h2{font-size:19px;font-weight:850}.advertisement-banner,.support-banner{margin:17px 15px;border-radius:20px;box-shadow:0 7px 20px rgba(20,55,85,.08)}
-.bottom-nav{border:1px solid #edf1f6;box-shadow:0 -5px 24px rgba(24,54,82,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-@media(max-width:380px){.slide{height:150px}.container .card{min-height:132px}.container .card .icon{width:58px;height:58px;font-size:33px}.section-header h2{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.sp-ai-card,.container .card{transition:none}}
+
+/* =========================================
+   SMART PEKUA — PREMIUM HOME REDESIGN
+   White & Green Edition
+   Existing HTML and JS compatible
+========================================= */
+
+:root {
+  --sp-green: #087a43;
+  --sp-green-dark: #075e35;
+  --sp-green-light: #e8f7ef;
+  --sp-bg: #f5f9f6;
+  --sp-text: #172a20;
+  --sp-muted: #708078;
+  --sp-border: #e5eee8;
+}
+
+html {
+  background: var(--sp-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sp-bg);
+  color: var(--sp-text);
+  padding-bottom: 95px;
+  font-family: "Noto Sans Bengali", sans-serif;
+}
+
+/* HEADER */
+
+.app-header {
+  background: #fff;
+  color: var(--sp-text);
+  padding: calc(13px + env(safe-area-inset-top)) 17px 10px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #edf8f1;
+  border: 2px solid #d9eee1;
+  overflow: hidden;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.title-box {
+  margin-left: 0;
+}
+
+.title-box h1 {
+  color: var(--sp-green-dark);
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.title-box p {
+  color: #52685c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notify {
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f0f8f3;
+  color: var(--sp-green);
+  font-size: 22px;
+}
+
+/* HERO BANNER */
+
+.slider-container {
+  width: calc(100% - 30px);
+  height: 175px;
+  margin: 9px 15px 15px;
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(14, 91, 52, .12);
+}
+
+.slider-track,
+.slide {
+  height: 175px;
+}
+
+.slide {
+  width: 100%;
+  object-fit: cover;
+}
+
+.dots {
+  bottom: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+}
+
+.active-dot {
+  background: #12c879;
+}
+
+/* MOVING NOTICE */
+
+.moving-notice {
+  width: calc(100% - 30px);
+  margin: 12px auto 15px;
+  height: 43px;
+  border-radius: 13px;
+  border: 1px solid #e3eee6;
+  border-left: 4px solid var(--sp-green);
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
+}
+
+.moving-notice-icon {
+  min-width: 42px;
+  height: 43px;
+  background: var(--sp-green);
+  font-size: 18px;
+}
+
+.moving-notice-text {
+  font-size: 12px;
+  color: #42564a;
+}
+
+/* AI CARD */
+
+.sp-ai-section {
+  margin: 15px 15px 13px;
+}
+
+.sp-ai-card {
+  min-height: 105px;
+  padding: 14px;
+  border: 1px solid #b9ebcc;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 95% 5%,
+      rgba(255,255,255,.75), transparent 35%),
+    linear-gradient(120deg, #d9f9e6, #b8f0ce);
+  color: #123d27;
+  box-shadow: 0 5px 16px rgba(13, 122, 66, .10);
+  gap: 10px;
+}
+
+.sp-ai-icon {
+  width: 43px;
+  height: 43px;
+  flex-basis: 43px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #078b4b, #0bc778);
+  border: 0;
+  color: #fff;
+  font-size: 24px;
+}
+
+.sp-ai-info h2 {
+  color: #075e35;
+  font-size: 17px;
+}
+
+.sp-ai-info p {
+  color: #365c46;
+  font-size: 11px;
+}
+
+.sp-ai-live {
+  color: #087b43;
+  background: rgba(255,255,255,.65);
+  border-color: #b7e9ca;
+}
+
+.sp-ai-live::before {
+  background: #10b96b;
+  box-shadow: 0 0 8px #10b96b;
+}
+
+.sp-ai-prompt {
+  background: rgba(255,255,255,.75);
+  color: #5b7163;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.sp-ai-prompt-arrow {
+  background: var(--sp-green);
+  color: #fff;
+  border-radius: 50%;
+}
+
+/* SEARCH */
+
+.search-area {
+  margin: 12px 15px 20px;
+}
+
+.search-box {
+  height: 49px;
+  padding: 0 17px;
+  border: 1px solid #dcebe1;
+  border-radius: 28px;
+  background: #fff;
+  color: #24382c;
+  font-size: 14px;
+  box-shadow: 0 3px 13px rgba(0,0,0,.045);
+}
+
+.search-box::placeholder {
+  color: #89978e;
+}
+
+/* SECTION HEADERS */
+
+.section-header {
+  margin: 20px 16px 12px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #172c20;
+  margin: 0;
+}
+
+.section-header a {
+  color: var(--sp-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* POPULAR SERVICE GRID */
+
+.container {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 15px 13px;
+}
+
+.container .card {
+  min-width: 0;
+  min-height: 91px;
+  box-sizing: border-box;
+  padding: 10px 4px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #e3ece6;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 9px rgba(0,0,0,.045);
+  text-decoration: none;
+  color: var(--sp-text);
+}
+
+.container .card .icon {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+.container .card h3 {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  font-weight: 800;
+  color: #263c2e;
+}
+
+.container .card:active {
+  transform: scale(.96);
+}
+
+/* ALL SERVICES */
+
+.all-services-card {
+  margin: 8px 15px 18px;
+  padding: 15px 17px;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #087a43, #10a65d);
+  box-shadow: 0 5px 14px rgba(8,122,67,.17);
+}
+
+.all-services-card h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.all-services-card p {
+  font-size: 12px;
+  margin: 0;
+  opacity: .9;
+}
+
+/* ADVERTISEMENTS */
+
+.advertisements-section,
+.latest-notices-section {
+  margin: 20px 15px;
+}
+
+.advertisements-header h2,
+.latest-notices-header h2 {
+  color: #20372a;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.latest-notices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.latest-notices-header a {
+  color: var(--sp-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* AD BANNER */
+
+.advertisement-banner {
+  margin: 16px 15px;
+  padding: 16px;
+  border-radius: 17px;
+  background: #e9f7ef;
+  border: 1px solid #ccebd8;
+  box-shadow: none;
+}
+
+.advertisement-text h2 {
+  color: #075e35;
+  font-size: 16px;
+}
+
+.advertisement-text p {
+  color: #52695a;
+  font-size: 12px;
+}
+
+.advertisement-btn {
+  border-radius: 25px;
+  background: var(--sp-green);
+}
+
+/* SUPPORT BANNER */
+
+.support-banner {
+  margin: 16px 15px 25px;
+  padding: 16px;
+  min-height: 0;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #087a43, #12a765);
+  box-shadow: 0 5px 16px rgba(8,122,67,.15);
+}
+
+.support-banner-text h2 {
+  font-size: 16px;
+}
+
+.support-banner-text p {
+  font-size: 12px;
+}
+
+.support-banner-btn {
+  font-size: 12px;
+  padding: 9px 11px;
+  color: var(--sp-green);
+}
+
+/* FLOATING SUPPORT */
+
+.fab {
+  width: 49px;
+  height: 49px;
+  right: 16px;
+  bottom: 92px;
+  border-radius: 16px;
+  background: var(--sp-green);
+  font-size: 23px;
+  box-shadow: 0 5px 15px rgba(8,122,67,.25);
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  left: 11px;
+  right: 11px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  width: auto;
+  height: 65px;
+  padding: 4px 5px;
+  border: 1px solid #e4eee7;
+  border-radius: 20px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 5px 22px rgba(0,0,0,.11);
+}
+
+.bottom-nav .nav-item {
+  height: 54px;
+  border-radius: 14px;
+}
+
+.bottom-nav .nav-item div {
+  font-size: 21px;
+}
+
+.bottom-nav .nav-item span {
+  font-size: 10px;
+}
+
+.bottom-nav .nav-item.active {
+  background: #e7f7ed;
+  color: var(--sp-green);
+}
+
+/* NOTICE LOADING / EMPTY STATES */
+
+.notice-loading,
+.public-advertisements-loading {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--sp-border);
+  color: #718278;
+  padding: 15px;
+  font-size: 12px;
+}
+
+/* DARK MODE COMPATIBILITY */
+
+.dark-mode {
+  background: #101a14;
+  color: #f0f7f2;
+}
+
+.dark-mode .app-header,
+.dark-mode .container .card,
+.dark-mode .search-box,
+.dark-mode .bottom-nav,
+.dark-mode .notice-loading,
+.dark-mode .public-advertisements-loading {
+  background: #18251d;
+  color: #f0f7f2;
+  border-color: #2b4033;
+}
+
+.dark-mode .title-box h1,
+.dark-mode .section-header h2,
+.dark-mode .container .card h3,
+.dark-mode .advertisements-header h2,
+.dark-mode .latest-notices-header h2 {
+  color: #e5f7eb;
+}
+
+.dark-mode .title-box p {
+  color: #a9c6b3;
+}
+
+.dark-mode .search-box::placeholder {
+  color: #91a89a;
+}
+
+.dark-mode .moving-notice {
+  background: #18251d;
+  border-color: #2b4033;
+}
+
+.dark-mode .moving-notice-text {
+  color: #c2d5c8;
+}
+
+.dark-mode .bottom-nav .nav-item.active {
+  background: #234331;
+  color: #5be09a;
+}
+
+.dark-mode .all-services-card {
+  background: linear-gradient(120deg, #075e35, #087a43);
+}
+
+.dark-mode .support-banner {
+  background: linear-gradient(120deg, #075e35, #087a43);
+}
+
+@media (max-width: 360px) {
+  .container {
+    gap: 7px;
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .container .card {
+    min-height: 84px;
+  }
+
+  .container .card .icon {
+    font-size: 26px;
+  }
+
+  .container .card h3 {
+    font-size: 10px;
+  }
+
+  .title-box h1 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container .card,
+  .bottom-nav .nav-item {
+    transition: none !important;
+  }
+}
+
+
+/* =================================
+   SMART PEKUA — PREMIUM SERVICE TILES
+================================= */
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  padding: 0 15px 15px;
+}
+
+.container .card {
+  position: relative;
+  min-width: 0;
+  height: 116px;
+  min-height: 116px;
+  padding: 13px 5px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #fff;
+  border: 1px solid #e5eee8;
+  border-radius: 19px;
+  box-shadow: 0 4px 13px rgba(23, 75, 44, .055);
+
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* পুরোনো উপরের রঙিন দাগ সরানো */
+.container .card::before {
+  display: none !important;
+}
+
+/* আইকনের ব্যাকগ্রাউন্ড */
+.container .card .icon {
+  width: 53px;
+  height: 53px;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 17px;
+  background: #edf8f1;
+  border: 1px solid #e0f0e5;
+
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* সার্ভিসের নাম */
+.container .card h3 {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  color: #234331;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Touch feedback */
+.container .card:active {
+  transform: scale(.95);
+  box-shadow: 0 2px 7px rgba(8, 122, 67, .10);
+}
+
+/* Dark mode */
+.dark-mode .container .card {
+  background: #19271f;
+  border-color: #2b4033;
+  box-shadow: 0 4px 13px rgba(0, 0, 0, .15);
+}
+
+.dark-mode .container .card .icon {
+  background: #243c2e;
+  border-color: #345542;
+}
+
+.dark-mode .container .card h3 {
+  color: #e4f5e9;
+}
+
+/* ছোট স্ক্রিন */
+@media (max-width: 360px) {
+  .container {
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .container .card {
+    height: 108px;
+    min-height: 108px;
+    border-radius: 16px;
+  }
+
+  .container .card .icon {
+    width: 47px;
+    height: 47px;
+    min-height: 47px;
+    font-size: 25px;
+  }
+
+  .container .card h3 {
+    font-size: 10px;
+  }
+}
+
+
+/* =====================================
+   PREMIUM SVG SERVICE ICONS
+===================================== */
+
+.premium-services .card {
+  height: 119px;
+  min-height: 119px;
+  gap: 9px;
+  border-radius: 19px;
+  background: #fff;
+  border: 1px solid #e5eee8;
+  box-shadow: 0 5px 15px rgba(20, 80, 45, .055);
+}
+
+.premium-services .card::before {
+  display: none !important;
+}
+
+.premium-services .card .icon {
+  width: 57px;
+  height: 57px;
+  min-height: 57px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eff9f2, #e3f4e9);
+  border: 1px solid #dcefe2;
+}
+
+.premium-services .card .icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #087a43;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.premium-services .card h3 {
+  color: #1d4930;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.premium-services .card:active {
+  transform: scale(.96);
+  box-shadow: 0 2px 8px rgba(8, 122, 67, .12);
+}
+
+/* Dark mode */
+.dark-mode .premium-services .card {
+  background: #19271f;
+  border-color: #2b4033;
+}
+
+.dark-mode .premium-services .card .icon {
+  background: #243c2e;
+  border-color: #345542;
+}
+
+.dark-mode .premium-services .card .icon svg {
+  stroke: #72d99b;
+}
+
+.dark-mode .premium-services .card h3 {
+  color: #e4f5e9;
+}
+
+@media (max-width: 360px) {
+  .premium-services {
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .premium-services .card {
+    height: 112px;
+    min-height: 112px;
+  }
+
+  .premium-services .card .icon {
+    width: 51px;
+    height: 51px;
+    min-height: 51px;
+  }
+
+  .premium-services .card .icon svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .premium-services .card h3 {
+    font-size: 11px;
+  }
+}
+
+
+/* FIX: SERVICE GRID TO AI CARD SPACING */
+
+.premium-services {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  align-content: start !important;
+  grid-auto-rows: auto;
+}
+
+.sp-ai-section {
+  margin: 12px 15px 16px !important;
+  padding-top: 0 !important;
+  min-height: 0 !important;
+}
+
+.sp-ai-card {
+  min-height: 125px;
+}
+
+/* Keep service and AI sections compact */
+.premium-services + .sp-ai-section {
+  margin-top: 12px !important;
+}
+
+
+/* SMART PEKUA — STICKY HEADER */
+
+.app-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 9990 !important;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, .97) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .055);
+}
+
+/* Dark mode */
+.dark-mode .app-header {
+  background: rgba(24, 37, 29, .97) !important;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .2);
+}
+
+
+/* SMART PEKUA — SOFT GREEN STICKY HEADER */
+
+.app-header {
+  background: #EAF7EF !important;
+  border-bottom: 1px solid #D5EBDD;
+  box-shadow: 0 4px 14px rgba(8, 122, 67, .08);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Dark mode */
+.dark-mode .app-header {
+  background: #1D3527 !important;
+  border-bottom: 1px solid #345641;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .20);
+}
+
+
+/* Rounded Bottom Header */
+
+.app-header {
+  border-radius: 0 0 18px 18px !important;
+  overflow: hidden;
+  border-bottom: 1px solid #D5EBDD;
+  box-shadow: 0 5px 16px rgba(8, 122, 67, .09);
+}
+
+.dark-mode .app-header {
+  border-bottom-color: #345641;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .22);
+}
+
+
+/* HEADER SEARCH BUTTON */
+
+.header-search-toggle {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5ebdd;
+  border-radius: 14px;
+  background: #f5fbf7;
+  color: #087a43;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header-search-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-search-toggle:active {
+  transform: scale(.93);
+  background: #e1f4e8;
+}
+
+/* HEADER SEARCH BAR */
+
+.app-header .search-area {
+  display: none !important;
+  width: 100%;
+  margin: 12px 0 5px !important;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-header.search-open .search-area {
+  display: block !important;
+  animation: headerSearchReveal .22s ease;
+}
+
+.app-header .search-box {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #cfe7d7;
+}
+
+@keyframes headerSearchReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DARK MODE */
+
+.dark-mode .header-search-toggle {
+  background: #263d2e;
+  color: #75dfa0;
+  border-color: #3b6248;
+}
+
+.dark-mode .app-header .search-box {
+  background: #18251d;
+  color: #fff;
+  border-color: #345641;
+}
+
+
+
+/* MATCHED HEADER ICON BUTTONS */
+
+.header-search-toggle,
+.app-header .notify {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  flex-shrink: 0;
+
+  display: grid !important;
+  place-items: center;
+
+  padding: 0 !important;
+  margin-left: 0;
+
+  border: 1px solid #d5ebdd !important;
+  border-radius: 14px !important;
+
+  background: #f5fbf7 !important;
+  color: #087a43 !important;
+
+  box-shadow: none !important;
+}
+
+/* Bell icon */
+.app-header .notify {
+  font-size: 21px;
+}
+
+/* Search SVG */
+.header-search-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Button interaction */
+.header-search-toggle:active,
+.app-header .notify:active {
+  background: #e1f4e8 !important;
+  transform: scale(.94);
+}
+
+/* Dark mode */
+.dark-mode .header-search-toggle,
+.dark-mode .app-header .notify {
+  background: #263d2e !important;
+  border-color: #3b6248 !important;
+  color: #75dfa0 !important;
+}
+
+/* HEADER SEARCH */
+.app-header .search-area {
+    display: none;
+    width: 100%;
+    padding: 10px 16px 14px;
+    box-sizing: border-box;
+}
+
+.app-header.search-open .search-area {
+    display: block !important;
+}
+
+.app-header .search-area input {
+    width: 100%;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid #d5ebdd;
+    border-radius: 13px;
+    background: #fff;
+    color: #183b29;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.dark-mode .app-header .search-area input {
+    background: #263d2e;
+    color: #fff;
+    border-color: #3b6248;
+}
+
+.header-search-toggle {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   SMART PEKUA - COLORFUL SERVICE ICONS
+   Only icon appearance changes
+========================================= */
+
+.premium-services .card .icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    background: var(--icon-bg, #eaf5ee);
+    color: var(--icon-color, #16834b);
+    transition: transform .25s ease, background .25s ease;
+}
+
+.premium-services .card .icon svg {
+    width: 31px;
+    height: 31px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.premium-services .card:active .icon {
+    transform: scale(.92);
+}
+
+/* Individual service colors */
+.premium-services .card:nth-child(1) {
+    --icon-color: #e53935;
+    --icon-bg: #ffebee;
+}
+.premium-services .card:nth-child(2) {
+    --icon-color: #f04438;
+    --icon-bg: #fff0ed;
+}
+.premium-services .card:nth-child(3) {
+    --icon-color: #d81b60;
+    --icon-bg: #fce4ec;
+}
+.premium-services .card:nth-child(4) {
+    --icon-color: #1976d2;
+    --icon-bg: #e3f2fd;
+}
+.premium-services .card:nth-child(5) {
+    --icon-color: #283593;
+    --icon-bg: #e8eaf6;
+}
+.premium-services .card:nth-child(6) {
+    --icon-color: #ef6c00;
+    --icon-bg: #fff3e0;
+}
+.premium-services .card:nth-child(7) {
+    --icon-color: #16834b;
+    --icon-bg: #e8f5e9;
+}
+.premium-services .card:nth-child(8) {
+    --icon-color: #00897b;
+    --icon-bg: #e0f2f1;
+}
+.premium-services .card:nth-child(9) {
+    --icon-color: #7b1fa2;
+    --icon-bg: #f3e5f5;
+}
+.premium-services .card:nth-child(10) {
+    --icon-color: #d81b60;
+    --icon-bg: #fce4ec;
+}
+.premium-services .card:nth-child(11) {
+    --icon-color: #1565c0;
+    --icon-bg: #e3f2fd;
+}
+.premium-services .card:nth-child(12) {
+    --icon-color: #e65100;
+    --icon-bg: #fff3e0;
+}
+.premium-services .card:nth-child(13) {
+    --icon-color: #3949ab;
+    --icon-bg: #e8eaf6;
+}
+.premium-services .card:nth-child(14) {
+    --icon-color: #f9a825;
+    --icon-bg: #fffde7;
+}
+.premium-services .card:nth-child(15) {
+    --icon-color: #8e24aa;
+    --icon-bg: #f3e5f5;
+}
+.premium-services .card:nth-child(16) {
+    --icon-color: #b8860b;
+    --icon-bg: #fff8e1;
+}
+.premium-services .card:nth-child(17) {
+    --icon-color: #0288d1;
+    --icon-bg: #e1f5fe;
+}
+.premium-services .card:nth-child(18) {
+    --icon-color: #1976d2;
+    --icon-bg: #e3f2fd;
+}
+.premium-services .card:nth-child(19) {
+    --icon-color: #c2185b;
+    --icon-bg: #fce4ec;
+}
+.premium-services .card:nth-child(20) {
+    --icon-color: #2e7d32;
+    --icon-bg: #e8f5e9;
+}
+.premium-services .card:nth-child(21) {
+    --icon-color: #0097a7;
+    --icon-bg: #e0f7fa;
+}
+.premium-services .card:nth-child(22) {
+    --icon-color: #d32f2f;
+    --icon-bg: #ffebee;
+}
+
+
+/* =====================================
+   SMART PEKUA - HOME QUICK ACCESS
+===================================== */
+
+.home-quick-access {
+    margin: 18px 15px 24px;
+    padding: 15px;
+    border: 1px solid #e8eee9;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(20, 70, 40, 0.045);
+}
+
+.quick-access-heading {
+    margin-bottom: 13px;
+}
+
+.quick-access-heading h2 {
+    margin: 0;
+    color: #183b29;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.quick-access-heading p {
+    margin: 4px 0 0;
+    color: #829087;
+    font-size: 11px;
+}
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.quick-access-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 3px;
+    border-radius: 13px;
+    background: #f8faf9;
+    color: #30473a;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.quick-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--qb);
+    color: var(--qc);
+    font-size: 23px;
+}
+
+.quick-access-item:active {
+    transform: scale(.96);
+}
+
+/* SERVICE CATEGORY HEADINGS */
+
+.home-service-category {
+    margin: 22px 0 25px;
+}
+
+.home-category-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 15px 13px;
+}
+
+.home-category-heading > span {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #edf7f0;
+    font-size: 20px;
+}
+
+.home-category-heading h3 {
+    margin: 0;
+    color: #183b29;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.home-category-heading p {
+    margin: 3px 0 0;
+    color: #829087;
+    font-size: 11px;
+}
+
+/* Individual icon colors */
+.premium-services .card .icon {
+    background: var(--icon-bg, #eaf5ee);
+    color: var(--icon-color, #16834b);
+}
+
+.premium-services .card .icon svg {
+    stroke: currentColor;
+    fill: none;
+}
+
+/* Small screen adjustment */
+@media (max-width: 360px) {
+    .home-quick-access {
+        padding: 12px;
+    }
+
+    .quick-access-grid {
+        gap: 5px;
+    }
+
+    .quick-access-item {
+        font-size: 9px;
+    }
+
+    .quick-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 21px;
+    }
+}
+
+/* =====================================
+   SMART PEKUA — FLOATING AI BUTTON
+===================================== */
+
+.sp-ai-fab {
+    position: fixed !important;
+    right: 16px !important;
+    bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px;
+    min-height: 60px;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    border: 0 !important;
+    border-radius: 20px !important;
+
+    background: linear-gradient(
+        145deg,
+        #087a43,
+        #075e35
+    ) !important;
+
+    color: #fff !important;
+    font-size: 32px;
+    font-weight: 700;
+
+    box-shadow:
+        0 6px 20px rgba(7, 94, 53, 0.28),
+        inset 0 1px 0 rgba(255,255,255,.25);
+
+    z-index: 9990;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sp-ai-fab span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.sp-ai-fab:active {
+    transform: scale(.93);
+}
+
+@media (max-width: 360px) {
+    .sp-ai-fab {
+        width: 54px !important;
+        height: 54px !important;
+        min-width: 54px;
+        min-height: 54px;
+        right: 13px !important;
+        bottom: calc(94px + env(safe-area-inset-bottom)) !important;
+    }
+}

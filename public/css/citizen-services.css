@@ -1,0 +1,475 @@
+
+/* =====================================
+   SMART PEKUA — CITIZEN SERVICE GUIDES
+   Isolated styles: does not change home UI
+===================================== */
+
+.sp-guide-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 16px;
+  background: #eaf7ef;
+  border-bottom: 1px solid #d5ebdd;
+  box-shadow: 0 3px 12px rgba(8,122,67,.08);
+}
+
+.sp-guide-back {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff;
+  color: #087a43;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.sp-guide-header h1 {
+  margin: 0;
+  color: #075e35;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.sp-guide-header p {
+  margin: 3px 0 0;
+  color: #62796b;
+  font-size: 11px;
+}
+
+.sp-guide {
+  width: min(100% - 28px, 680px);
+  margin: 15px auto 35px;
+  color: #20372a;
+}
+
+.sp-guide-hero {
+  padding: 22px 18px;
+  border: 1px solid #ccebd8;
+  border-radius: 21px;
+  background: linear-gradient(145deg,#e7f8ed,#d3f2df);
+  box-shadow: 0 5px 17px rgba(8,122,67,.08);
+  text-align: center;
+}
+
+.sp-guide-symbol {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 34px;
+}
+
+.sp-guide-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(8,122,67,.09);
+  color: #087a43;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sp-guide-hero h2 {
+  margin: 10px 0 7px;
+  color: #075e35;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.sp-guide-hero p {
+  margin: 0 auto 17px;
+  max-width: 500px;
+  color: #456351;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.sp-guide-primary {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #087a43;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sp-guide-hero small {
+  display: block;
+  margin-top: 10px;
+  color: #62796b;
+  font-size: 10px;
+}
+
+.sp-guide-section {
+  margin-top: 19px;
+  padding: 17px 14px;
+  border: 1px solid #e3eee6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(20,70,40,.035);
+}
+
+.sp-guide-section > h2 {
+  margin: 0 0 14px;
+  color: #075e35;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.sp-guide-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf2ee;
+}
+
+.sp-guide-card:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.sp-guide-card-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eaf7ef;
+  font-size: 22px;
+}
+
+.sp-guide-card h3 {
+  margin: 0 0 5px;
+  color: #214a32;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sp-guide-card p {
+  margin: 0 0 8px;
+  color: #63756a;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.sp-guide-card a,
+.sp-guide-help a {
+  color: #087a43;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sp-guide-list,
+.sp-guide-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: #455b4c;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.sp-guide-note {
+  margin: 13px 0 0;
+  padding: 11px;
+  border-left: 3px solid #e6a23c;
+  border-radius: 8px;
+  background: #fff8e9;
+  color: #795b27;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.sp-guide-help {
+  margin-top: 19px;
+  padding: 19px 16px;
+  border: 1px solid #ccebd8;
+  border-radius: 18px;
+  background: #eaf7ef;
+  text-align: center;
+}
+
+.sp-guide-help h2 {
+  margin: 0 0 8px;
+  color: #075e35;
+  font-size: 17px;
+}
+
+.sp-guide-help p {
+  margin: 8px 0;
+  color: #536b5c;
+  font-size: 12px;
+}
+
+.sp-guide-phone {
+  display: inline-block;
+  margin: 5px 0;
+  color: #087a43;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+}
+
+.sp-guide-disclaimer {
+  margin: 16px 4px;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Dark mode */
+.dark-mode .sp-guide-header {
+  background: #1d3527;
+  border-color: #345641;
+}
+
+.dark-mode .sp-guide-header h1,
+.dark-mode .sp-guide-section > h2,
+.dark-mode .sp-guide-help h2 {
+  color: #bcebd0;
+}
+
+.dark-mode .sp-guide-header p {
+  color: #a9c6b3;
+}
+
+.dark-mode .sp-guide-back,
+.dark-mode .sp-guide-section {
+  background: #18251d;
+  border-color: #2b4033;
+}
+
+.dark-mode .sp-guide-back,
+.dark-mode .sp-guide-card a,
+.dark-mode .sp-guide-help a {
+  color: #75dfa0;
+}
+
+.dark-mode .sp-guide-card h3 {
+  color: #d8f1e1;
+}
+
+.dark-mode .sp-guide-card p,
+.dark-mode .sp-guide-list,
+.dark-mode .sp-guide-steps {
+  color: #b5cbbd;
+}
+
+.dark-mode .sp-guide-card {
+  border-color: #2b4033;
+}
+
+.dark-mode .sp-guide-card-icon {
+  background: #243c2e;
+}
+
+.dark-mode .sp-guide-hero {
+  background: linear-gradient(145deg,#1d3527,#203e2d);
+  border-color: #345641;
+}
+
+.dark-mode .sp-guide-hero h2 {
+  color: #bcebd0;
+}
+
+.dark-mode .sp-guide-hero p,
+.dark-mode .sp-guide-hero small {
+  color: #c0d8c8;
+}
+
+.dark-mode .sp-guide-symbol {
+  background: #263d2e;
+}
+
+.dark-mode .sp-guide-tag {
+  background: #294c37;
+  color: #a8edc1;
+}
+
+.dark-mode .sp-guide-help {
+  background: #1d3527;
+  border-color: #345641;
+}
+
+.dark-mode .sp-guide-help p {
+  color: #b5cbbd;
+}
+
+.dark-mode .sp-guide-note {
+  background: #3b3321;
+  border-color: #b78a3c;
+  color: #f0d69e;
+}
+
+.dark-mode .sp-guide-disclaimer {
+  color: #9bb1a2;
+}
+
+@media (max-width: 360px) {
+  .sp-guide {
+    width: calc(100% - 22px);
+  }
+
+  .sp-guide-hero {
+    padding: 18px 13px;
+  }
+
+  .sp-guide-hero h2 {
+    font-size: 21px;
+  }
+
+  .sp-guide-section {
+    padding: 15px 12px;
+  }
+}
+
+
+/* HOME PAGE — CITIZEN SERVICES */
+
+.sp-home-citizen {
+  margin: 20px 15px 24px;
+  padding: 16px;
+  border: 1px solid #dcece1;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(20,70,40,.045);
+}
+
+.sp-home-citizen-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sp-home-citizen-heading h2 {
+  margin: 4px 0;
+  color: #075e35;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.sp-home-citizen-heading p {
+  margin: 0;
+  color: #829087;
+  font-size: 11px;
+}
+
+.sp-home-citizen-heading > div > span {
+  color: #087a43;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sp-home-citizen-badge {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #e8f7ef;
+  color: #087a43;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-home-citizen-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.sp-home-citizen-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px 11px;
+  border: 1px solid #e4eee7;
+  border-radius: 15px;
+  background: #fbfdfb;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+
+.sp-home-citizen-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--cb);
+  color: var(--cc);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.sp-home-citizen-title {
+  color: #214a32;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sp-home-citizen-card small {
+  margin-top: 4px;
+  color: #829087;
+  font-size: 10px;
+}
+
+.sp-home-citizen-arrow {
+  margin-top: 10px;
+  color: #087a43;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sp-home-citizen-card:active {
+  transform: scale(.97);
+}
+
+/* Dark mode */
+.dark-mode .sp-home-citizen {
+  background: #18251d;
+  border-color: #2b4033;
+}
+
+.dark-mode .sp-home-citizen-heading h2,
+.dark-mode .sp-home-citizen-title {
+  color: #d8f1e1;
+}
+
+.dark-mode .sp-home-citizen-heading p,
+.dark-mode .sp-home-citizen-card small {
+  color: #a9c6b3;
+}
+
+.dark-mode .sp-home-citizen-badge {
+  background: #294c37;
+  color: #a8edc1;
+}
+
+.dark-mode .sp-home-citizen-card {
+  background: #1d2d23;
+  border-color: #345641;
+}
+
+.dark-mode .sp-home-citizen-arrow {
+  color: #75dfa0;
+}
