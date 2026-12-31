@@ -122,7 +122,7 @@ self.addEventListener("notificationclick", (event) => {
 // SMART PEKUA OFFLINE CACHE
 // =========================================
 
-const CACHE_NAME = "smart-pekua-v7";
+const CACHE_NAME = "smart-pekua-v8";
 
 const OFFLINE_FILES = [
     "./",
@@ -253,13 +253,27 @@ self.addEventListener("fetch", event => {
     const url = new URL(request.url);
 
     // External website / Firebase cache করবে না
+    // Firebase SDK (version-সহ URL) অফলাইনের জন্য cache
+    if (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/")) {
+        event.respondWith(
+            caches.open(CACHE_NAME).then(async cache => {
+                const saved = await cache.match(request);
+                if (saved) return saved;
+                const response = await fetch(request);
+                if (response.ok) await cache.put(request, response.clone());
+                return response;
+            })
+        );
+        return;
+    }
+
     if (url.origin !== self.location.origin) {
         return;
     }
 
     // আগে নেটওয়ার্ক থেকে নতুন ফাইল, ইন্টারনেট না থাকলে cache
     event.respondWith(
-        fetch(request)
+        fetch(request, { cache: "no-cache" })
             .then(response => {
                 if (response.status === 200) {
                     const copy = response.clone();
