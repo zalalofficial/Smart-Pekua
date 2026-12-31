@@ -171,19 +171,9 @@ onAuthStateChanged(auth, async (user) => {
 
         const adminData = adminSnapshot.data();
 
-        const allowedRoles = [
-            "admin",
-            "super-admin",
-            "super_admin",
-            "superadmin"
-        ];
-
-        if (!allowedRoles.includes(adminData.role)) {
-
-            currentVersion.textContent =
-                "এই পেজ ব্যবহারের জন্য তোমার Admin অনুমতি নেই।";
-
-            versionForm.style.display = "none";
+        if (adminData.role !== "admin") {
+            await (await import("https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js")).signOut(auth);
+            window.location.replace("login.html");
             return;
         }
 
