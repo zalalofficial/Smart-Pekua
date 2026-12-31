@@ -20,10 +20,24 @@ async function load() {
         $("requests").textContent = items.length ? "" : "এখন কোনো অনুরোধ নেই।";
         items.forEach(d => {
             const card = document.createElement("article");
-            const call = el("a", "📞 " + d.phone);
+            const box = (className, ...children) => {
+                const node = el("div", "");
+                node.className = className;
+                node.append(...children);
+                return node;
+            };
+            const group = el("span", d.group);
+            group.className = "br-group";
+            const title = box("", el("strong", d.bags ? `${d.bags.toLocaleString("bn-BD")} ব্যাগ রক্ত দরকার` : "রক্ত দরকার"),
+                el("span", "📅 " + new Date(d.needDate + "T00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long" })));
+            const call = el("a", "📞 কল করুন: " + d.phone);
             call.className = "call";
             call.href = "tel:" + d.phone.replace(/[^\d+]/g, "");
-            card.append(el("strong", "🩸 " + d.group), el("span", "📍 " + d.place), el("span", "📅 " + d.needDate), call);
+            const body = box("br-body", el("span", "📍 " + d.place));
+            if (d.name) body.append(el("span", "👤 যোগাযোগ: " + d.name));
+            if (d.patient) body.append(box("br-note", el("span", d.patient)));
+            body.append(call);
+            card.append(box("br-top", group, title), body);
             $("requests").append(card);
         });
     } catch (error) {
@@ -39,6 +53,9 @@ $("requestForm").addEventListener("submit", async event => {
     try {
         if (!navigator.onLine) throw new Error("offline");
         await addDoc(collection(db, "blood_requests"), {
+            name: $("name").value.trim(),
+            bags: Number($("bags").value),
+            patient: $("patient").value.trim(),
             group: $("group").value,
             place: $("place").value.trim(),
             needDate: $("needDate").value,
