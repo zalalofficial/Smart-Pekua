@@ -14,7 +14,6 @@ import {
     query,
     orderBy,
     limit,
-    doc,
     deleteDoc,
     updateDoc,
     writeBatch,
