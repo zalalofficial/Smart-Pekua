@@ -2,7 +2,8 @@
 import { auth, db } from "../../js/firebase.js";
 
 import {
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 import {
@@ -172,7 +173,7 @@ onAuthStateChanged(auth, async (user) => {
         const adminData = adminSnapshot.data();
 
         if (adminData.role !== "admin") {
-            await (await import("https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js")).signOut(auth);
+            await signOut(auth);
             window.location.replace("login.html");
             return;
         }
