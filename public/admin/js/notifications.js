@@ -32,7 +32,7 @@ import {
    SMART PEKUA NOTIFICATION MANAGEMENT
 ===================================== */
 
-const SEND_ENDPOINT = "/.netlify/functions/send-push";
+const SEND_ENDPOINT = "https://smartpekua.netlify.app/.netlify/functions/send-push";
 
 const form = document.getElementById("pushForm");
 const sendButton = document.getElementById("sendPushBtn");
@@ -492,7 +492,23 @@ form.addEventListener("submit", async event => {
             body: JSON.stringify(payload)
         });
 
-        const result = await response.json();
+        const responseText = await response.text();
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            const preview = responseText
+                .replace(/<[^>]*>/g, " ")
+                .replace(/\\s+/g, " ")
+                .trim()
+                .slice(0, 180);
+
+            throw new Error(
+                "সার্ভার JSON পাঠায়নি (HTTP " + response.status + "). " +
+                (preview || "Netlify Function চালু/ডেপ্লয় আছে কি না পরীক্ষা করুন।")
+            );
+        }
 
         if (!response.ok || result.success === false) {
             throw new Error(
