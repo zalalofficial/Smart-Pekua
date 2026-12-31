@@ -9,6 +9,8 @@ import {
 import {
     collection,
     getDocs,
+    doc,
+    getDoc,
     query,
     orderBy,
     limit,
@@ -31,7 +33,6 @@ import {
    SMART PEKUA NOTIFICATION MANAGEMENT
 ===================================== */
 
-const ADMIN_EMAIL = "jkrrony77@gmail.com";
 const SEND_ENDPOINT = "/.netlify/functions/send-push";
 
 const form = document.getElementById("pushForm");
@@ -349,29 +350,37 @@ function buildNotificationDetails(type) {
 
 let currentAdmin = null;
 
-function isAuthorizedAdmin(user) {
-    return Boolean(
-        user &&
-        user.email &&
-        user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-    );
-}
-
 onAuthStateChanged(auth, async user => {
-    if (!isAuthorizedAdmin(user)) {
-        currentAdmin = null;
+    currentAdmin = null;
 
-        showStatus("অ্যাডমিন অনুমতি পাওয়া যায়নি। লগইন করুন।", "error");
-
-        window.location.href = "login.html";
+    if (!user) {
+        window.location.replace("login.html");
         return;
     }
 
-    currentAdmin = user;
+    try {
+        const adminSnapshot = await getDoc(doc(db, "admins", user.uid));
 
-    showStatus("অ্যাডমিন হিসেবে লগইন করা হয়েছে।", "success");
+        if (!adminSnapshot.exists() || adminSnapshot.data()?.role !== "admin") {
+            await signOut(auth);
+            window.location.replace("login.html");
+            return;
+        }
 
-    loadNotificationHistory();
+        currentAdmin = user;
+        showStatus("অ্যাডমিন হিসেবে লগইন করা হয়েছে।", "success");
+        await loadNotificationHistory();
+    } catch (error) {
+        console.error("Notification admin verification failed:", error);
+
+        try {
+            await signOut(auth);
+        } catch (signOutError) {
+            console.error("Unable to clear unauthorized session:", signOutError);
+        }
+
+        window.location.replace("login.html");
+    }
 });
 
 
