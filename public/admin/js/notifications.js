@@ -32,7 +32,7 @@ import {
    SMART PEKUA NOTIFICATION MANAGEMENT
 ===================================== */
 
-const SEND_ENDPOINT = "https://smartpekua.netlify.app/.netlify/functions/send-push";
+const SEND_ENDPOINT = "https://smart-pekua-notifications.zalal-khan-rony.workers.dev/send-notification";
 
 const form = document.getElementById("pushForm");
 const sendButton = document.getElementById("sendPushBtn");
