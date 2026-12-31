@@ -12,7 +12,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 
 import {
-    getFirestore
+    getFirestore,
+    initializeFirestore,
+    persistentLocalCache,
+    persistentMultipleTabManager
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 import {
@@ -66,7 +69,17 @@ const appCheck = initializeAppCheck(app, {
    FIRESTORE
 ============================== */
 
-const db = getFirestore(app);
+// অফলাইন cache: ইন্টারনেট থাকলে সার্ভার থেকেই নতুন তথ্য আসে
+let db;
+try {
+    db = initializeFirestore(app, {
+        localCache: persistentLocalCache({
+            tabManager: persistentMultipleTabManager()
+        })
+    });
+} catch (error) {
+    db = getFirestore(app);
+}
 
 
 /* ==============================
