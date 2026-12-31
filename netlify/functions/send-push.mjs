@@ -5,7 +5,6 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
 
 const PROJECT_ID = "smart-pekua-abb44";
-const ADMIN_EMAILS = new Set(["jkrrony77@gmail.com"]);
 const DEFAULT_SITE_URL = "https://smartpekua.netlify.app";
 const recentSends = new Map();
 
@@ -338,18 +337,30 @@ export default async function handler(request, context) {
       true
     );
 
-    const email = String(decoded.email || "").toLowerCase();
+    // SERVER-SIDE ADMIN ROLE CHECK
+    // Use the same admins/{uid}.role contract as Admin Center.
+    const db = getFirestore(app);
 
-    if (!ADMIN_EMAILS.has(email)) {
+    const adminSnapshot = await db
+      .collection("admins")
+      .doc(decoded.uid)
+      .get();
+
+    if (
+      !adminSnapshot.exists ||
+      adminSnapshot.data()?.role !== "admin"
+    ) {
       return jsonResponse(
         403,
         {
           success: false,
-          message: "এই অ্যাকাউন্টের নোটিফিকেশন পাঠানোর অনুমতি নেই।"
+          message: "আপনার অ্যাডমিন অনুমতি নেই।"
         },
         allowedOrigin
       );
     }
+
+    const email = String(decoded.email || "").toLowerCase();
 
 
     /* INPUT */
@@ -427,8 +438,6 @@ export default async function handler(request, context) {
 
 
     /* FIRESTORE */
-
-    const db = getFirestore(app);
 
     const siteUrl = (
       process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL
