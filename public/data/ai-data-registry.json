@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Smart Pekua AI public data source registry. Only public app collections belong here.",
-  "refreshIntervalMs": 30000,
+  "refreshIntervalMs": 120000,
   "maxDocumentsPerCollection": 300,
   "collections": [
     {

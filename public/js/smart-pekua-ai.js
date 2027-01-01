@@ -297,7 +297,7 @@ let registryLoadedAt = 0;
 
 async function loadAiRegistry() {
   const now = Date.now();
-  if (registryCache && now - registryLoadedAt < 60000) return registryCache;
+  if (registryCache && now - registryLoadedAt < 300000) return registryCache;
   try {
     const response = await fetch(REGISTRY_URL, { cache: "no-cache" });
     if (!response.ok) throw new Error(`ai-data-registry.json: HTTP ${response.status}`);
@@ -431,6 +431,7 @@ const GUIDE_PAGES = [
   ["জন্ম নিবন্ধন", "birth-registration.html"], ["NID সেবা", "nid-service.html"], ["পরীক্ষার ফলাফল", "exam-results.html"]
 ];
 let staticSources = null;
+let bloodRequestsCache = null;
 
 async function readText(path) {
   const response = await fetch(new URL(path, import.meta.url), { cache: "no-cache" });
@@ -464,15 +465,21 @@ async function loadSchools() {
 
 async function loadBloodRequests() {
   const label = "রক্তের অনুরোধ";
+  const now = Date.now();
+  if (bloodRequestsCache && now - bloodRequestsCache.time < 120000) {
+    return { label, source: "Firestore/blood_requests", records: bloodRequestsCache.records, loadError: false };
+  }
   try {
     const { where } = await import("https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js");
     const snap = await getDocs(query(collection(db, "blood_requests"), where("status", "==", "Approved")));
     const today = new Date().toLocaleDateString("en-CA");
     const records = snap.docs.map(d => d.data()).filter(d => d.needDate >= today)
       .map(d => ({ বিভাগ: label, রক্তের_গ্রুপ: d.group, ব্যাগ: d.bags, স্থান: d.place, তারিখ: d.needDate, যোগাযোগ: d.name, phone: d.phone, রোগী: d.patient }));
+    bloodRequestsCache = { time: Date.now(), records };
     return { label, source: "Firestore/blood_requests", records, loadError: false };
   } catch (error) {
-    return { label, source: "Firestore/blood_requests", records: [], loadError: true };
+    console.warn("AI blood request read:", error);
+    return { label, source: "Firestore/blood_requests", records: bloodRequestsCache?.records || [], loadError: !bloodRequestsCache };
   }
 }
 
@@ -852,7 +859,7 @@ async function addAnimatedAnswer(text, who = "assistant") {
   // Reveal a few graphemes per frame for a smooth but reasonably quick effect.
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const step = reducedMotion ? chars.length : Math.max(2, Math.ceil(chars.length / 200));
-  const delay = 20;
+  const delay = 5;
   for (let i = 0; i < chars.length; i += step) {
     visible += chars.slice(i, i + step).join("");
     bubble.textContent = visible;
