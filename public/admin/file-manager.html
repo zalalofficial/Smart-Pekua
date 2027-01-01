@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075e3b"><title>GitHub File Manager | Smart Pekua</title><link rel="stylesheet" href="css/file-manager.css"></head>
+<body class="auth-pending">
+<div id="authLoading" class="auth-loading"><div class="loader"></div><p>অ্যাডমিন অনুমতি যাচাই হচ্ছে...</p></div>
+<main class="fm-shell">
+<header class="fm-header"><a href="center.html" class="back-link">← Admin Center</a><div><h1>📁 GitHub File Manager</h1><p>Smart-Pekua / android-fcm</p></div><button id="refreshBtn" class="secondary-btn" type="button">↻ রিফ্রেশ</button></header>
+<section class="fm-toolbar"><div class="crumb" id="breadcrumb">Repository Root</div><div class="toolbar-actions"><button id="newFileBtn" type="button">＋ ফাইল</button><button id="newFolderBtn" type="button">＋ ফোল্ডার</button><label class="upload-btn">↑ আপলোড<input id="uploadInput" type="file" hidden></label></div></section>
+<div id="status" class="status" role="status">Repository লোড হচ্ছে...</div>
+<section class="fm-layout"><div class="file-panel"><div class="panel-heading"><strong>Repository Files</strong><span id="itemCount"></span></div><div id="fileList" class="file-list"></div></div>
+<section class="editor-panel"><div class="panel-heading"><strong id="editorTitle">ফাইল নির্বাচন করুন</strong><span id="fileMeta"></span></div><div id="emptyEditor" class="empty-editor">বাম পাশ থেকে একটি ফাইল নির্বাচন করুন অথবা নতুন ফাইল তৈরি করুন।</div>
+<div id="editorArea" hidden><div class="editor-actions"><button id="saveBtn" type="button">💾 Save & Commit</button><button id="renameBtn" class="secondary-btn" type="button">নাম পরিবর্তন</button><button id="deleteBtn" class="danger-btn" type="button">মুছুন</button></div><textarea id="editor" spellcheck="false" aria-label="File content"></textarea><div id="binaryNotice" class="binary-notice" hidden>এটি বাইনারি/মিডিয়া ফাইল। টেক্সট এডিটর দিয়ে পরিবর্তন করা যাবে না; নতুন ফাইল আপলোড করে Replace করুন।</div><img id="imagePreview" class="image-preview" alt="Media preview" hidden></div>
+</section></section><footer>Secure Admin Access · Changes commit directly to android-fcm</footer></main><script type="module" src="js/file-manager.js"></script></body></html>

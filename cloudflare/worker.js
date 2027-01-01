@@ -164,6 +164,83 @@ async function registerToken(request, env, origin) {
   await googleFetch(env,url,{method:"PATCH",body:JSON.stringify({fields})});
   return json(200,{success:true,message:"এই ডিভাইসে Push Notification নিবন্ধিত হয়েছে।",platform:"android-apk"},origin);
 }
+
+const GITHUB_REPO = "zalalofficial/Smart-Pekua";
+const GITHUB_BRANCH = "android-fcm";
+function safeRepoPath(value) {
+  const path=String(value||"").replace(/^\/+|\/+$/g,"");
+  if(!path)return "";
+  if(path.length>500||path.includes("\\")||path.includes("\0"))throw new Error("ফাইলের পথ সঠিক নয়।");
+  const parts=path.split("/");
+  if(parts.some(part=>!part||part==="."||part===".."||part.length>180))throw new Error("ফাইলের পথ সঠিক নয়।");
+  return parts.join("/");
+}
+function githubEncodedPath(path){return path.split("/").map(encodeURIComponent).join("/");}
+async function githubApi(env,apiPath,options={}){
+  if(!env.GITHUB_TOKEN)throw new Error("Cloudflare Secret GITHUB_TOKEN সেট করা হয়নি।");
+  const response=await fetch("https://api.github.com"+apiPath,{method:options.method||"GET",headers:{
+    "Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",
+    ...(options.body?{"Content-Type":"application/json"}:{})
+  },...(options.body?{body:JSON.stringify(options.body)}:{})});
+  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{}
+  if(!response.ok){const error=new Error("GitHub API ব্যর্থ হয়েছে (HTTP "+response.status+"): "+cleanText(data.message||"অনুরোধ সম্পন্ন হয়নি।",180));error.httpStatus=response.status;throw error;}
+  return data;
+}
+async function githubAdmin(request,env,origin){
+  const auth=request.headers.get("authorization")||"",match=auth.match(/^Bearer\s+(.+)$/i);
+  if(!match)return {error:json(401,{success:false,message:"অ্যাডমিন লগইন প্রয়োজন।"},origin)};
+  const claims=await verifyFirebaseIdToken(match[1],env);
+  if(!(await isAdmin(env,claims.sub)))return {error:json(403,{success:false,message:"আপনার অ্যাডমিন অনুমতি নেই।"},origin)};
+  if(!env.GITHUB_TOKEN)return {error:json(503,{success:false,message:"GitHub সংযোগের Secret পাওয়া যায়নি।"},origin)};
+  return {claims};
+}
+async function githubFileManager(request,env,origin,action){
+  const access=await githubAdmin(request,env,origin);if(access.error)return access.error;
+  const input=await request.json(),path=safeRepoPath(input.path),base="/repos/"+GITHUB_REPO+"/contents",ref="?ref="+encodeURIComponent(GITHUB_BRANCH);
+  if(action==="list"){
+    const data=await githubApi(env,base+(path?"/"+githubEncodedPath(path):"")+ref);
+    const items=(Array.isArray(data)?data:[data]).map(x=>({name:x.name,path:x.path,type:x.type,size:x.size||0,sha:x.sha}));
+    return json(200,{success:true,path,items},origin);
+  }
+  if(action==="read"){
+    if(!path)return json(400,{success:false,message:"ফাইল নির্বাচন করুন।"},origin);
+    const data=await githubApi(env,base+"/"+githubEncodedPath(path)+ref);
+    if(data.type!=="file")return json(400,{success:false,message:"এটি সাধারণ ফাইল নয়।"},origin);
+    return json(200,{success:true,file:{name:data.name,path:data.path,size:data.size,sha:data.sha,encoding:data.encoding,content:data.content||""}},origin);
+  }
+  if(action==="save"){
+    if(!path)return json(400,{success:false,message:"ফাইলের নাম দিন।"},origin);
+    const content=String(input.contentBase64||"").replace(/\s/g,"");
+    if(content.length>8*1024*1024)return json(413,{success:false,message:"ফাইলটি খুব বড়। সর্বোচ্চ ৬ MB পর্যন্ত সমর্থিত।"},origin);
+    if(!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(content))return json(400,{success:false,message:"ফাইলের Base64 তথ্য সঠিক নয়।"},origin);
+    const body={message:cleanText(input.message||"Update "+path+" via Smart Pekua Admin",180),content,branch:GITHUB_BRANCH};
+    if(input.sha)body.sha=cleanText(input.sha,100);
+    else {try{const existing=await githubApi(env,base+"/"+githubEncodedPath(path)+ref);if(existing.type==="file")body.sha=existing.sha;}catch(error){if(error.httpStatus!==404)throw error;}}
+    const data=await githubApi(env,base+"/"+githubEncodedPath(path),{method:"PUT",body});
+    return json(200,{success:true,path,commitSha:data.commit?.sha||"",sha:data.content?.sha||"",message:"ফাইল GitHub-এ Commit হয়েছে।"},origin);
+  }
+  if(action==="delete"){
+    if(!path||!input.sha)return json(400,{success:false,message:"ফাইল ও SHA প্রয়োজন।"},origin);
+    const data=await githubApi(env,base+"/"+githubEncodedPath(path),{method:"DELETE",body:{
+      message:cleanText(input.message||"Delete "+path+" via Smart Pekua Admin",180),sha:cleanText(input.sha,100),branch:GITHUB_BRANCH
+    }});
+    return json(200,{success:true,path,commitSha:data.commit?.sha||"",message:"ফাইল মুছে Commit হয়েছে।"},origin);
+  }
+  if(action==="rename"){
+    const newPath=safeRepoPath(input.newPath);
+    if(!path||!newPath||path===newPath||!input.sha)return json(400,{success:false,message:"পুরোনো ও নতুন ফাইলের পথ সঠিকভাবে দিন।"},origin);
+    const source=await githubApi(env,base+"/"+githubEncodedPath(path)+ref);
+    if(source.type!=="file"||source.sha!==input.sha)return json(409,{success:false,message:"ফাইলটি পরিবর্তিত হয়েছে। তালিকা রিফ্রেশ করে আবার চেষ্টা করুন।"},origin);
+    if(typeof source.content!=="string"||source.encoding!=="base64")return json(400,{success:false,message:"এই ফাইলটি Rename করা যাচ্ছে না।"},origin);
+    await githubApi(env,base+"/"+githubEncodedPath(newPath),{method:"PUT",body:{message:"Rename "+path+" to "+newPath,content:source.content.replace(/\s/g,""),branch:GITHUB_BRANCH}});
+    try{
+      const removed=await githubApi(env,base+"/"+githubEncodedPath(path),{method:"DELETE",body:{message:"Remove old path after rename: "+path,sha:source.sha,branch:GITHUB_BRANCH}});
+      return json(200,{success:true,path:newPath,commitSha:removed.commit?.sha||"",message:"ফাইল Rename হয়েছে।"},origin);
+    }catch(error){return json(207,{success:true,partial:true,path:newPath,message:"নতুন নামে ফাইল তৈরি হয়েছে, তবে পুরোনো ফাইলটি মুছতে পারেনি। পুরোনো ফাইলটি আলাদাভাবে পরীক্ষা করুন।"},origin);}
+  }
+  return json(404,{success:false,message:"GitHub File Manager action পাওয়া যায়নি।"},origin);
+}
+
 function validDetails(type, details) {
   if (!details || typeof details !== "object" || Array.isArray(details)) return false;
   const phone = v => /^[0-9+\-\s()]{7,20}$/.test(String(v||""));
@@ -253,6 +330,11 @@ export default {
     try {
       if(path==="/register-token") return await registerToken(request,env,origin);
       if(path==="/send-notification") return await sendNotification(request,env,origin);
+      if(path==="/github/list") return await githubFileManager(request,env,origin,"list");
+      if(path==="/github/read") return await githubFileManager(request,env,origin,"read");
+      if(path==="/github/save") return await githubFileManager(request,env,origin,"save");
+      if(path==="/github/delete") return await githubFileManager(request,env,origin,"delete");
+      if(path==="/github/rename") return await githubFileManager(request,env,origin,"rename");
       return json(404,{success:false,message:"API endpoint পাওয়া যায়নি।"},origin);
     } catch(error) {
       console.error("Smart Pekua Worker error:",error);
