@@ -165,6 +165,83 @@ async function registerToken(request, env, origin) {
   return json(200,{success:true,message:"এই ডিভাইসে Push Notification নিবন্ধিত হয়েছে।",platform:"android-apk"},origin);
 }
 
+async function recordAppActivity(request, env, origin) {
+  const auth = request.headers.get("authorization") || "";
+  const match = auth.match(/^Bearer\\s+(.+)$/i);
+  if (!match) return json(401,{success:false,message:"Android Firebase login token পাওয়া যায়নি।"},origin);
+  const claims = await verifyFirebaseIdToken(match[1],env);
+  if (claims.firebase?.sign_in_provider !== "anonymous") return json(403,{success:false,message:"Android Anonymous login গ্রহণযোগ্য নয়।"},origin);
+  const input = await request.json();
+  const installationId = cleanText(input.installationId,80);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(installationId)) {
+    return json(400,{success:false,message:"Installation ID সঠিক নয়।"},origin);
+  }
+  const digest = await crypto.subtle.digest("SHA-256",utf8(installationId));
+  const key = [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  const docUrl = "https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/app_installations/"+key;
+  let previous = {};
+  try { const old = await googleFetch(env,docUrl); previous = fromFields(old.fields || {}); }
+  catch (error) { if (error.httpStatus !== 404) throw error; }
+  const now = new Date().toISOString();
+  const fields = firestoreFields({
+    platform:"android-apk",
+    firstSeen:previous.firstSeen || now,
+    lastSeen:now,
+    appVersion:cleanText(input.appVersion || "unknown",40),
+    build:cleanText(input.build || "",40),
+    osVersion:cleanText(input.osVersion || "unknown",80),
+    userAgent:cleanText(input.userAgent || "",350),
+    active:true
+  });
+  await googleFetch(env,docUrl,{method:"PATCH",body:JSON.stringify({fields})});
+  return json(200,{success:true,message:"App activity recorded."},origin);
+}
+async function getAppStatistics(request, env, origin) {
+  const auth = request.headers.get("authorization") || "";
+  const match = auth.match(/^Bearer\\s+(.+)$/i);
+  if (!match) return json(401,{success:false,message:"অ্যাডমিন লগইন প্রয়োজন।"},origin);
+  const claims = await verifyFirebaseIdToken(match[1],env);
+  if (!(await isAdmin(env,claims.sub))) return json(403,{success:false,message:"আপনার অ্যাডমিন অনুমতি নেই।"},origin);
+  const readCollection = async (collection) => {
+    let docs = [], pageToken = "", pages = 0;
+    do {
+      const url = "https://firestore.googleapis.com/v1/projects/"+PROJECT_ID+"/databases/(default)/documents/"+collection+"?pageSize=1000"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+      const result = await googleFetch(env,url);
+      docs.push(...(result.documents || []));
+      pageToken = result.nextPageToken || "";
+      pages++;
+    } while (pageToken && pages < 100);
+    return {docs,truncated:!!pageToken};
+  };
+  const [installsResult,tokensResult] = await Promise.all([
+    readCollection("app_installations"),
+    readCollection("push_notification_tokens")
+  ]);
+  const installs = installsResult.docs.map(doc=>({id:doc.name.split("/").pop(),...fromFields(doc.fields||{})}));
+  const tokens = tokensResult.docs.map(doc=>fromFields(doc.fields||{})).filter(x=>x.platform==="android-apk" && x.active!==false && !!x.token);
+  const now = Date.now(), day = 86400000;
+  const active = installs.filter(x=>Date.parse(x.lastSeen||"") >= now-30*day);
+  const versionCounts = {};
+  const daily = {};
+  for (let i=29;i>=0;i--) { const d=new Date(now-i*day); daily[d.toISOString().slice(0,10)]=0; }
+  for (const x of installs) {
+    const v=x.appVersion||"unknown"; versionCounts[v]=(versionCounts[v]||0)+1;
+    const d=String(x.firstSeen||"").slice(0,10);
+    if (Object.prototype.hasOwnProperty.call(daily,d)) daily[d]++;
+  }
+  const months = {};
+  for (const x of installs) { const m=String(x.firstSeen||"").slice(0,7); if(m) months[m]=(months[m]||0)+1; }
+  const recent = installs.slice().sort((a,b)=>Date.parse(b.lastSeen||0)-Date.parse(a.lastSeen||0)).slice(0,100).map(x=>({
+    id:x.id.slice(0,10),appVersion:x.appVersion||"unknown",osVersion:x.osVersion||"unknown",firstSeen:x.firstSeen||"",lastSeen:x.lastSeen||""
+  }));
+  return json(200,{success:true,stats:{
+    totalInstallations:installs.length,active30Days:active.length,inactive:Math.max(0,installs.length-active.length),
+    registeredAndroidPushDevices:tokens.length,versionCounts,dailyInstalls:daily,monthlyInstalls:months,recent,
+    collectedFrom:"2027-01-02",historicalCoverage:"নতুন APK আপডেটের পর থেকে নির্ভুল ইনস্টল/সক্রিয় তথ্য সংগ্রহ হবে।",
+    truncated:installsResult.truncated||tokensResult.truncated
+  }},origin);
+}
+
 const GITHUB_REPO = "zalalofficial/Smart-Pekua";
 const GITHUB_BRANCH = "android-fcm";
 function safeRepoPath(value) {
@@ -329,6 +406,8 @@ export default {
     const path = new URL(request.url).pathname.replace(/\/+$/,"");
     try {
       if(path==="/register-token") return await registerToken(request,env,origin);
+      if(path==="/app-activity") return await recordAppActivity(request,env,origin);
+      if(path==="/admin/app-stats") return await getAppStatistics(request,env,origin);
       if(path==="/send-notification") return await sendNotification(request,env,origin);
       if(path==="/github/list") return await githubFileManager(request,env,origin,"list");
       if(path==="/github/read") return await githubFileManager(request,env,origin,"read");
