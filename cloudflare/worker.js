@@ -167,7 +167,7 @@ async function registerToken(request, env, origin) {
 
 async function recordAppActivity(request, env, origin) {
   const auth = request.headers.get("authorization") || "";
-  const match = auth.match(/^Bearer\\s+(.+)$/i);
+  const match = auth.match(/^Bearer\s+(.+)$/i);
   if (!match) return json(401,{success:false,message:"Android Firebase login token পাওয়া যায়নি।"},origin);
   const claims = await verifyFirebaseIdToken(match[1],env);
   if (claims.firebase?.sign_in_provider !== "anonymous") return json(403,{success:false,message:"Android Anonymous login গ্রহণযোগ্য নয়।"},origin);
@@ -198,7 +198,7 @@ async function recordAppActivity(request, env, origin) {
 }
 async function getAppStatistics(request, env, origin) {
   const auth = request.headers.get("authorization") || "";
-  const match = auth.match(/^Bearer\\s+(.+)$/i);
+  const match = auth.match(/^Bearer\s+(.+)$/i);
   if (!match) return json(401,{success:false,message:"অ্যাডমিন লগইন প্রয়োজন।"},origin);
   const claims = await verifyFirebaseIdToken(match[1],env);
   if (!(await isAdmin(env,claims.sub))) return json(403,{success:false,message:"আপনার অ্যাডমিন অনুমতি নেই।"},origin);
