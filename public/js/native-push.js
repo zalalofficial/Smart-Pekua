@@ -15,7 +15,7 @@ import {
 } from 'firebase/auth';
 
 const SITE_URL = 'https://smartpekua.netlify.app';
-const REGISTER_URL = `${SITE_URL}/.netlify/functions/register-push-token`;
+const REGISTER_URL = 'https://smart-pekua-notifications.zalal-khan-rony.workers.dev/register-token';
 const CHANNEL_ID = 'smart-pekua-updates';
 
 const firebaseConfig = {
