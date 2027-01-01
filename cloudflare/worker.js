@@ -461,7 +461,9 @@ catch(error) {
   }
 
   return json(500, {
-    success: false,
-    message: safe
-  }, origin);
-}
+        success: false,
+        message: safe
+      }, origin);
+    }
+  }
+};
