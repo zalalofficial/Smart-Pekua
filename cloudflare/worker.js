@@ -365,9 +365,36 @@ async function sendNotification(request, env, origin) {
     const batch=entries.slice(i,i+20);
     const results=await Promise.all(batch.map(async entry=>{
       try {
-        await googleFetch(env,"https://fcm.googleapis.com/v1/projects/"+PROJECT_ID+"/messages:send",{method:"POST",body:JSON.stringify({message:{token:entry.token,notification:{title,body},data:{title,body,url:homeUrl,notificationId:id,targetUrl,type},android:{priority:"HIGH",notification:{channel_id:"smart-pekua-updates",sound:"default"}}}})});
-        return {ok:true};
-      } catch(e) {
+        await googleFetch(env,"https://fcm.googleapis.com/v1/projects/"+PROJECT_ID+"/messages:send",{
+  method:"POST",
+  body:JSON.stringify({
+    message:{
+      token:entry.token,
+      notification:{title,body},
+      data:{title,body,url:homeUrl,notificationId:id,targetUrl,type},
+      android:{
+        priority:"HIGH",
+        notification:{
+          channel_id:"smart-pekua-updates",
+          sound:"default"
+        }
+      },
+      webpush:{
+        headers:{TTL:"86400"},
+        notification:{
+          icon:SITE_ORIGIN+"/images/icon-192.png",
+          badge:SITE_ORIGIN+"/images/icon-192.png",
+          tag:"smart-pekua-"+id
+        },
+        fcmOptions:{
+          link:homeUrl
+        }
+      }
+    }
+  })
+});
+return {ok:true};
+     } catch(e) {
         const msg=String(e.message||"");
         const diagnostic = {
           platform: cleanText(entry.platform || "unknown", 40),
