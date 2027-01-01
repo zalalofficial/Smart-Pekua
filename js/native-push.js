@@ -70,11 +70,12 @@ if (
       }
       let appInfo = { version: 'unknown', build: '' };
       try { appInfo = await App.getInfo(); } catch {}
-      const osMatch = navigator.userAgent.match(/Android\\s([0-9.]+)/i);
+      const osMatch = navigator.userAgent.match(/Android\s([0-9.]+)/i);
       const idToken = await getIdToken(anonymousUser, true);
       const response = await fetch(ACTIVITY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
+        signal: AbortSignal.timeout(5000),
         body: JSON.stringify({
           installationId,
           appVersion: appInfo.version || 'unknown',
