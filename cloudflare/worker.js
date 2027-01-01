@@ -253,14 +253,48 @@ function safeRepoPath(value) {
   return parts.join("/");
 }
 function githubEncodedPath(path){return path.split("/").map(encodeURIComponent).join("/");}
-async function githubApi(env,apiPath,options={}){
-  if(!env.GITHUB_TOKEN)throw new Error("Cloudflare Secret GITHUB_TOKEN সেট করা হয়নি।");
-  const response=await fetch("https://api.github.com"+apiPath,{method:options.method||"GET",headers:{
-    "Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",
-    ...(options.body?{"Content-Type":"application/json"}:{})
-  },...(options.body?{body:JSON.stringify(options.body)}:{})});
-  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{}
-  if(!response.ok){const error=new Error("GitHub API ব্যর্থ হয়েছে (HTTP "+response.status+"): "+cleanText(data.message||"অনুরোধ সম্পন্ন হয়নি।",180));error.httpStatus=response.status;throw error;}
+
+async function githubApi(env, apiPath, options = {}) {
+  if (!env.GITHUB_TOKEN) {
+    throw new Error("Cloudflare Secret GITHUB_TOKEN সেট করা হয়নি।");
+  }
+
+  const response = await fetch("https://api.github.com" + apiPath, {
+    method: options.method || "GET",
+    headers: {
+      "Authorization": "Bearer " + env.GITHUB_TOKEN,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.body ? {"Content-Type": "application/json"} : {})
+    },
+    ...(options.body ? {body: JSON.stringify(options.body)} : {})
+  });
+
+  const raw = await response.text();
+  let data = {};
+
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {}
+
+  if (!response.ok) {
+    const detail = cleanText(
+      data.message || raw || "GitHub থেকে বিস্তারিত Error পাওয়া যায়নি।",
+      300
+    );
+
+    const error = new Error(
+      "GitHub API ব্যর্থ হয়েছে (HTTP " +
+      response.status + "): " + detail
+    );
+
+    error.httpStatus = response.status;
+    error.githubRequestId = response.headers.get("x-github-request-id") || "";
+    error.rateLimitRemaining = response.headers.get("x-ratelimit-remaining") || "";
+
+    throw error;
+  }
+
   return data;
 }
 async function githubAdmin(request,env,origin){
