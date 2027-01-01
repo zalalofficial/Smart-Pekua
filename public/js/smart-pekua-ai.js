@@ -425,11 +425,69 @@ function pickRelevant(groups, question, maxPerGroup = 18) {
   return result;
 }
 
+// পেজের লেখা, শিক্ষা প্রতিষ্ঠান ও রক্তের অনুরোধ
+const GUIDE_PAGES = [
+  ["ফায়ার সার্ভিস", "fire.html"], ["পুলিশ", "police.html"], ["বিদ্যুৎ", "electricity.html"],
+  ["জন্ম নিবন্ধন", "birth-registration.html"], ["NID সেবা", "nid-service.html"], ["পরীক্ষার ফলাফল", "exam-results.html"]
+];
+let staticSources = null;
+
+async function readText(path) {
+  const response = await fetch(new URL(path, import.meta.url), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.text();
+}
+
+async function loadPage([label, file]) {
+  try {
+    const page = new DOMParser().parseFromString(await readText(`../${file}`), "text/html");
+    page.querySelectorAll("script, style, nav").forEach(node => node.remove());
+    const text = page.body.textContent.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+    const records = (text.match(/[\s\S]{1,900}/g) || []).map(part => ({ বিভাগ: label, লেখা: part }));
+    return { label, source: file, records, loadError: false };
+  } catch (error) {
+    return { label, source: file, records: [], loadError: true };
+  }
+}
+
+async function loadSchools() {
+  const label = "শিক্ষা প্রতিষ্ঠান";
+  try {
+    const code = await readText("./schools.js");
+    const records = (code.match(/\{\s*id:[\s\S]*?\}/g) || []).map(block =>
+      Object.fromEntries([...block.matchAll(/(\w+):\s*"([^"]*)"/g)].map(m => [m[1], m[2]])));
+    return { label, source: "schools.js", records, loadError: !records.length };
+  } catch (error) {
+    return { label, source: "schools.js", records: [], loadError: true };
+  }
+}
+
+async function loadBloodRequests() {
+  const label = "রক্তের অনুরোধ";
+  try {
+    const { where } = await import("https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js");
+    const snap = await getDocs(query(collection(db, "blood_requests"), where("status", "==", "Approved")));
+    const today = new Date().toLocaleDateString("en-CA");
+    const records = snap.docs.map(d => d.data()).filter(d => d.needDate >= today)
+      .map(d => ({ বিভাগ: label, রক্তের_গ্রুপ: d.group, ব্যাগ: d.bags, স্থান: d.place, তারিখ: d.needDate, যোগাযোগ: d.name, phone: d.phone, রোগী: d.patient }));
+    return { label, source: "Firestore/blood_requests", records, loadError: false };
+  } catch (error) {
+    return { label, source: "Firestore/blood_requests", records: [], loadError: true };
+  }
+}
+
+async function loadExtraSources() {
+  if (!staticSources) staticSources = Promise.all([...GUIDE_PAGES.map(loadPage), loadSchools()]);
+  const [pages, requests] = await Promise.all([staticSources, loadBloodRequests()]);
+  return [...pages, requests];
+}
+
 async function getAllAppData(question) {
   const registry = await loadAiRegistry();
   const jobs = await Promise.all([
     ...JSON_FILES.map(([label, file]) => loadJson(label, file)),
-    ...registry.collections.map(source => loadCollection(source, registry))
+    ...registry.collections.map(source => loadCollection(source, registry)),
+    ...(await loadExtraSources())
   ]);
   const relevant = pickRelevant(jobs, question, 20);
   return {
@@ -793,8 +851,8 @@ async function addAnimatedAnswer(text, who = "assistant") {
   let visible = "";
   // Reveal a few graphemes per frame for a smooth but reasonably quick effect.
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const step = reducedMotion ? chars.length : chars.length > 300 ? chars.length : chars.length > 1600 ? 36 : chars.length > 900 ? 24 : chars.length > 450 ? 14 : 8;
-  const delay = chars.length > 900 ? 8 : 12;
+  const step = reducedMotion ? chars.length : Math.max(2, Math.ceil(chars.length / 200));
+  const delay = 20;
   for (let i = 0; i < chars.length; i += step) {
     visible += chars.slice(i, i + step).join("");
     bubble.textContent = visible;
