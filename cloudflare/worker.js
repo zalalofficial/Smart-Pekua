@@ -262,9 +262,10 @@ async function githubApi(env, apiPath, options = {}) {
   const response = await fetch("https://api.github.com" + apiPath, {
     method: options.method || "GET",
     headers: {
-      "Authorization": "Bearer " + env.GITHUB_TOKEN,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
+  "Authorization": "Bearer " + env.GITHUB_TOKEN,
+  "Accept": "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "Smart-Pekua-Admin-Worker",
       ...(options.body ? {"Content-Type": "application/json"} : {})
     },
     ...(options.body ? {body: JSON.stringify(options.body)} : {})
