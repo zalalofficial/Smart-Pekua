@@ -442,12 +442,26 @@ export default {
       if(path==="/github/delete") return await githubFileManager(request,env,origin,"delete");
       if(path==="/github/rename") return await githubFileManager(request,env,origin,"rename");
       return json(404,{success:false,message:"API endpoint পাওয়া যায়নি।"},origin);
-    } catch(error) {
-      console.error("Smart Pekua Worker error:",error);
-      const message = String(error?.message || "");
-      const safe = message.includes("FIREBASE_SERVICE_ACCOUNT_JSON") || message.includes("Service Account")
-        ? message : "সার্ভার থেকে অনুরোধ সম্পন্ন করা যায়নি। Worker secret ও Firebase permission পরীক্ষা করুন।";
-      return json(500,{success:false,message:safe},origin);
-    }
+    } 
+catch(error) {
+  console.error("Smart Pekua Worker error:", error);
+
+  const message = String(error?.message || "");
+  const status = Number(error?.httpStatus || 0);
+
+  let safe = "সার্ভার থেকে অনুরোধ সম্পন্ন করা যায়নি।";
+
+  if (
+    message.includes("FIREBASE_SERVICE_ACCOUNT_JSON") ||
+    message.includes("Service Account")
+  ) {
+    safe = message;
+  } else if (status >= 400 && status < 600) {
+    safe = message;
   }
-};
+
+  return json(500, {
+    success: false,
+    message: safe
+  }, origin);
+}
