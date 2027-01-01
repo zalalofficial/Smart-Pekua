@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e3b">
+<title>অ্যাপ পরিসংখ্যান | Smart Pekua</title>
+<style>
+:root{--green:#075e3b;--dark:#03452f;--bg:#f4f8f5;--text:#20352a;--muted:#75847a;--line:#e5eee7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri",Arial,sans-serif}
+body.auth-pending main{visibility:hidden}.loading{position:fixed;inset:0;display:grid;place-content:center;background:var(--bg);color:var(--green);z-index:5}body:not(.auth-pending) .loading{display:none}
+header{background:var(--dark);color:#fff;padding:17px 4%;display:flex;align-items:center;gap:12px}header a{color:#fff;text-decoration:none;font-size:13px}header h1{font-size:19px;margin:4px 0}header p{margin:0;color:#c8e9d5;font-size:11px}
+main{width:min(1050px,94%);margin:20px auto 40px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.toolbar small{color:var(--muted)}button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#fff;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px #173b2509}.card small{display:block;color:var(--muted);font-size:11px}.card strong{display:block;font-size:25px;margin-top:5px;color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.panel h2{font-size:15px;margin:0 0 12px}.muted{font-size:11px;color:var(--muted);line-height:1.6}.version-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.chart{height:130px;display:flex;align-items:end;gap:4px;padding-top:10px}.bar-wrap{height:100%;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:4px;min-width:0}.bar{width:100%;max-width:15px;background:#16a367;border-radius:4px 4px 0 0;min-height:2px}.bar-wrap small{font-size:8px;color:var(--muted);transform:rotate(-45deg);white-space:nowrap}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.notice{margin-top:13px;padding:12px;border-radius:12px;background:#fff8e8;color:#775719;font-size:11px;line-height:1.6}.error{color:#b42318}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.card{padding:12px}.card strong{font-size:22px}}
+</style>
+</head>
+<body class="auth-pending">
+<div class="loading" id="loading">অ্যাডমিন অনুমতি যাচাই হচ্ছে...</div>
+<header><div><a href="center.html">← Admin Center</a><h1>📈 অ্যাপ পরিসংখ্যান</h1><p>শুধু অনুমোদিত অ্যাডমিনের জন্য</p></div></header>
+<main>
+<div class="toolbar"><small id="updated">পরিসংখ্যান লোড হচ্ছে...</small><button id="refresh" type="button">↻ রিফ্রেশ</button></div>
+<section class="cards">
+<div class="card"><small>নতুন APK থেকে মোট ইনস্টল</small><strong id="total">—</strong></div>
+<div class="card"><small>গত ৩০ দিনে সক্রিয়</small><strong id="active">—</strong></div>
+<div class="card"><small>৩০ দিনে নিষ্ক্রিয়</small><strong id="inactive">—</strong></div>
+<div class="card"><small>Android Push নিবন্ধিত ডিভাইস*</small><strong id="tokens">—</strong></div>
+</section>
+<section class="grid">
+<div class="panel"><h2>অ্যাপ ভার্সন অনুযায়ী ইনস্টল</h2><div id="versions" class="muted">তথ্য পাওয়া যায়নি।</div></div>
+<div class="panel"><h2>গত ৩০ দিনের নতুন ইনস্টল</h2><div id="daily" class="chart"></div><p class="muted">প্রতিটি বার একটি দিনের নতুন ইনস্টল দেখায়।</p></div>
+</section>
+<section class="panel" style="margin-top:13px"><h2>সাম্প্রতিক সক্রিয় ডিভাইস</h2><div class="table-wrap"><table><thead><tr><th>ডিভাইস ID</th><th>অ্যাপ ভার্সন</th><th>Android</th><th>প্রথম দেখা</th><th>সর্বশেষ সক্রিয়</th></tr></thead><tbody id="recent"><tr><td colspan="5">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div></section>
+<div class="notice" id="coverage">ইনস্টল পরিসংখ্যান প্রস্তুত হচ্ছে...</div>
+<p class="muted">* Push নিবন্ধিত ডিভাইসের সংখ্যা FCM টোকেনের ভিত্তিতে; এটি মোট ইনস্টলের সমান নয়। ব্যক্তিগত ডিভাইস শনাক্তকরণের জন্য IMEI বা ফোনের সিরিয়াল নম্বর সংগ্রহ করা হয় না।</p>
+</main>
+<script type="module" src="js/app-statistics.js"></script>
+</body></html>
