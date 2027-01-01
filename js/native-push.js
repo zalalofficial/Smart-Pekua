@@ -7,6 +7,7 @@
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { App } from '@capacitor/app';
 
 import { initializeApp } from 'firebase/app';
 import {
@@ -17,6 +18,7 @@ import {
 
 const SITE_URL = 'https://smartpekua.netlify.app';
 const REGISTER_URL = 'https://smart-pekua-notifications.zalal-khan-rony.workers.dev/register-token';
+const ACTIVITY_URL = 'https://smart-pekua-notifications.zalal-khan-rony.workers.dev/app-activity';
 const CHANNEL_ID = 'smart-pekua-updates';
 
 const firebaseConfig = {
@@ -58,6 +60,34 @@ if (
       })
     );
   }
+
+  const recordAppActivity = async () => {
+    try {
+      let installationId = localStorage.getItem('smartpekua_installation_id');
+      if (!installationId) {
+        installationId = crypto.randomUUID();
+        localStorage.setItem('smartpekua_installation_id', installationId);
+      }
+      let appInfo = { version: 'unknown', build: '' };
+      try { appInfo = await App.getInfo(); } catch {}
+      const osMatch = navigator.userAgent.match(/Android\\s([0-9.]+)/i);
+      const idToken = await getIdToken(anonymousUser, true);
+      const response = await fetch(ACTIVITY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
+        body: JSON.stringify({
+          installationId,
+          appVersion: appInfo.version || 'unknown',
+          build: appInfo.build || '',
+          osVersion: osMatch ? osMatch[1] : 'unknown',
+          userAgent: navigator.userAgent
+        })
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      console.warn('Smart Pekua app activity could not be recorded:', error);
+    }
+  };
 
   const registerTokenOnServer = async (token) => {
 
@@ -280,6 +310,8 @@ if (
       const credential = await signInAnonymously(nativeAuth);
       anonymousUser = credential.user;
 
+      // Best-effort heartbeat; failures must never block notification setup.
+      await recordAppActivity();
       await setupListeners();
 
       await PushNotifications.createChannel({
